@@ -1,0 +1,21 @@
+# command: cargo run -q --release -- floor data/english.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+text: data/english.txt; chapter 6's model reads the first part of its first 90% (664122 bytes), then prices the held-out last 10% (73792 bytes), fixed; 0 to 8 bytes known, the best kept
+   read (bytes)  share  best known  bits a byte
+          10376   1/64           3        3.371
+          20753   1/32           3        3.021
+          41507   1/16           3        2.645
+          83015    1/8           4        2.291
+         166030    1/4           4        2.077
+         332061    1/2           5        1.927
+         664122    all           5        1.799
+the curve L = E + B / D^β, fitted by least squares (D in bytes):
+  the five largest sizes: E = 1.577 bits a byte, B = 372.8, β = 0.551; misses squared and added: 0.00040
+  the curve at each size: 2.641 2.303 2.072 1.915 1.808
+  all seven sizes: E = 1.153 bits a byte, B = 39.2, β = 0.309; misses squared and added: 0.00798
+  the curve at each size: 3.402 2.968 2.618 2.336 2.108 1.924 1.775
+Mitali's slip: 1.799 bits a byte after reading all 664122 bytes (5 known); the fit levels off at E = 1.577 (five sizes), 1.153 (seven), english.txt held-out

@@ -1,0 +1,30 @@
+# command: sh code/tools/taar-check.sh; sh code/ch17-what-no-model-can-learn/run.sh (Linux verification, at tag ch17)
+# machine: aarch64, 4 cores, 7 GiB, Ubuntu 26.04 LTS, Linux 7.0.0-28-generic (aarch64)
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# date: 2026-12-17
+# tag: ch17 = d6eb761 "ch17: tag refresh (later fixes, quiz engine)"
+# os: Linux aarch64, kernel 7.0.0-28-generic
+# python: Python 3.14.4
+# referees: gzip 1.14; bzip2, a block-sorting file compressor.  Version 1.0.8, 13-Jul-2019.; xz (XZ Utils) 5.8.3; *** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***
+# timing: measured on one machine with other programs running; a reader's numbers will differ
+
+== sh code/tools/taar-check.sh
+test result: ok. 133 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+taar 0.17.0: builds clean, std only, tests pass (rustc 1.100.1 (20ddd0171 2026-11-25))
+taar-check exit: 0 (9 s)
+
+== sh code/ch17-what-no-model-can-learn/run.sh
+ch17: all runs match the book (results/raw/ch17-*.txt)
+run.sh exit: 0 (26 s)
+
+== results/raw against the tag (header lines starting '# ' left out)
+ 10 files changed, 12 insertions(+), 12 deletions(-)
+-- results/raw/ch17-programs.txt
+-noise.bin                100000   110703   100063   100818   100064
++noise.bin                100000   110703   100048   100818   100064
+
+== timed lines on this machine (yours will differ)
+results/raw/ch17-byhand.txt:§17.1 one toss a line, HOME or AWAY, each half the time: log₂ 2 = 1 bit a line

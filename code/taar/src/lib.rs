@@ -39,17 +39,22 @@
 //! small network's layers in bins as it learns (`plane`). Chapter 16 sends
 //! binary digits down a wire that flips some of them, adds digits back on
 //! purpose so that the far end can find and mend the flips (`wire`), and
-//! trains the network with its slopes sent as signs (`signs`). It is
-//! learning code: not audited, and not meant for anyone's real data.
+//! trains the network with its slopes sent as signs (`signs`). Chapter 17
+//! follows a model's bits a byte as it reads more text and fits the curve's
+//! floor (`floor`), prints long texts from short programs (`printer`), and
+//! measures one text through every measure of the book, side by side
+//! (`bill`). It is learning code: not audited, and not meant for anyone's real data.
 
 #![forbid(unsafe_code)]
 
 pub mod arith;
+pub mod bill;
 pub mod bpe;
 pub mod context;
 pub mod data;
 pub mod distil;
 pub mod entropy;
+pub mod floor;
 pub mod huffman;
 pub mod kl;
 pub mod matcher;
@@ -59,6 +64,7 @@ pub mod net;
 pub mod netzip;
 pub mod plane;
 pub mod ppl;
+pub mod printer;
 pub mod quant;
 pub mod quiz;
 pub mod sample;

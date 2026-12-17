@@ -25,6 +25,11 @@ const COMMANDS: &[(&str, &str, Run)] = &[
         taar::entropy::main,
     ),
     (
+        "floor",
+        "bits a byte as a model reads more, and the floor (chapter 17)",
+        taar::floor::main,
+    ),
+    (
         "guess",
         "the next letter, given the letters before it (chapter 3)",
         taar::context::main,
@@ -65,6 +70,11 @@ const COMMANDS: &[(&str, &str, Run)] = &[
         taar::netzip::main,
     ),
     (
+        "bill",
+        "one text through every measure, side by side (chapter 17)",
+        taar::bill::main,
+    ),
+    (
         "bpe",
         "a tokenizer learned by merging pairs: BPE (chapter 11)",
         taar::bpe::main,
@@ -83,6 +93,11 @@ const COMMANDS: &[(&str, &str, Run)] = &[
         "quant",
         "a network stored in fewer bits a weight: KL and size (chapter 14)",
         taar::quant::main,
+    ),
+    (
+        "print",
+        "short programs that print long texts (chapter 17)",
+        taar::printer::main,
     ),
     (
         "quiz",

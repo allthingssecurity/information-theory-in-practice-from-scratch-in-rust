@@ -1,0 +1,139 @@
+# Chapter 17, "What no model can learn, and the close": the tutor's
+# questions.
+# Try it from code/: cargo run -q --release -- quiz ch17
+# Numbers: code/ch17-what-no-model-can-learn/byhand.py --answers, and
+# results/raw/ch17-*.txt.
+
+id: ch17-1
+ask: A season of IPL tosses, one line a toss, TOSS WON BY HOME or TOSS WON
+  BY AWAY, each half the time. Each line is 17 bytes. However much of the
+  season a model reads, what is the least it can pay, in bits a byte?
+hint: Everything in a line is fixed except one word, and that word is a fair
+  toss.
+hint: A fair toss is 1 bit, whoever is guessing. One line is 17 bytes.
+hint: 1 / 17.
+answer: About 0.0588 bits a byte: 1 bit for the toss in every 17-byte line.
+  No record of past seasons says how the next coin falls, so no model pays
+  less.
+accept: number 0.0588 ±0.002
+from: code/ch17-what-no-model-can-learn/byhand.py
+skill: I can say what part of a text no model can predict, and work out its bits by hand.
+
+id: ch17-2
+ask: Chapter 6's model read 1/64 of the toss text and then all of it, 64 times
+  as much. What happened to its bits a byte on the held-out tosses?
+  (a) they fell by half
+  (b) they fell to about 0
+  (c) they stayed at about 0.064 to 0.065
+hint: What can more records of past tosses tell about the next toss?
+hint: taar floor printed one row for each size; compare the first and the
+  last.
+answer: (c): 0.064 after 1/64 of the text and 0.065 after all of it. The
+  model learned the fixed words from the first few thousand bytes; the toss
+  stays 1 bit a line.
+accept: choice c
+from: results/raw/ch17-tosses.txt
+
+id: ch17-3
+ask: The toss text's own floor is 1/17 = 0.0588 bits a byte, but chapter 6's
+  model never goes below 0.064. Where do the extra bits come from?
+  (a) the model keeps one mark of the line for every byte, even a byte that
+  never comes, so a sure byte still costs a little
+  (b) the seed changes the tosses between runs
+  (c) the held-out tosses are harder than the rest
+hint: Chapter 6's rule: no byte may have chance 0 if it can come.
+hint: A sure byte gets at most 65,280 of the coder's 65,536 marks.
+answer: (a): 1 mark of 65,536 for each of 256 bytes costs log₂(65,536 /
+  65,280) = 0.00565 bits on each sure byte, 16 of them a line. That floor is
+  the model's own, not the text's.
+accept: choice a
+from: code/ch17-what-no-model-can-learn/byhand.py
+skill: I can tell a model's own floor from the text's floor in a measured curve.
+
+id: ch17-4
+ask: On the novel, three points of the curve, drawn against x = 1/√D (D in
+  units of 1/16 of the training text) are (1, 2.645), (0.5, 2.077) and
+  (0.25, 1.799). Draw the line through the first and the last. Where does it
+  meet x = 0, in bits a byte?
+hint: The slope is the fall in bits divided by the fall in x, from the first
+  point to the last.
+hint: (2.645 − 1.799) / (1 − 0.25) = 1.128 bits a byte for each unit of x.
+hint: Go on from the last point down to x = 0: 1.799 − 1.128 × 0.25.
+answer: About 1.517 bits a byte. x = 0 is endless text, so that height is the
+  floor this line points to. The computer's search over every β gives 1.577
+  on five points.
+accept: number 1.517 ±0.01
+from: code/ch17-what-no-model-can-learn/byhand.py
+skill: I can follow a learning curve's straight line to its floor by hand, and say what least squares chooses.
+
+id: ch17-5
+ask: Chinchilla's fit has a floor E = 1.69 nats a token. How many bits a token
+  is that?
+hint: A nat is the natural log's unit; one bit is ln 2 = 0.6931 nats.
+hint: Divide the nats by 0.6931.
+answer: About 2.44 bits a token, on Chinchilla's own text and its own
+  tokens, which are not bytes and not any other tokenizer's tokens.
+accept: number 2.44 ±0.02
+from: code/ch17-what-no-model-can-learn/byhand.py
+skill: I can read a published scaling law's floor in bits, and say what it is a floor of.
+
+id: ch17-6
+ask: taar print wrote 100,000 seeded bytes with a program of 137 bytes and a
+  seed. xz -9 makes the file 100,064 bytes. What does that say about the
+  file's shortest program?
+  (a) nothing: the shortest program is at most about 137 bytes and the seed,
+  and xz cannot find it
+  (b) the shortest program must be about 100,000 bytes
+  (c) xz would find it with a larger dictionary
+hint: Kolmogorov complexity is the length of the shortest program that prints
+  the text. Is there one shorter than 100,000 bytes?
+hint: A compressor can only find patterns of the kinds it looks for.
+answer: (a): a compressor gives an upper bound and can stop far above the
+  shortest program. No program can find the shortest program for every text.
+accept: choice a
+from: results/raw/ch17-programs.txt
+skill: I can say what Kolmogorov complexity is, and why no compressor can compute it.
+
+id: ch17-7
+ask: The 10,000 digits of π: each digit is one of 10. For a model that sees
+  every digit as equally likely, how many bytes at the least?
+hint: One digit of 10 equally likely is log₂ 10 = 3.3219 bits.
+hint: 10,000 × 3.3219 bits, then divide by 8.
+answer: About 4,152 bytes. taar ctx wrote 5,215 and xz 4,540; the program
+  that printed the digits is 638 bytes.
+accept: number 4152 ±5
+from: code/ch17-what-no-model-can-learn/byhand.py
+
+id: ch17-8
+ask: The Hindi bulletin is 1,041 tokens by cl100k_base. At ₹35.22 for 1,000
+  tokens, what does it cost, in rupees?
+hint: Rupees = tokens × the rate / 1,000.
+hint: 1,041 × 35.22 / 1,000.
+answer: About ₹36.66, against ₹7.75 for the English bulletin's 220 tokens:
+  4.73 times, for 1.20 times the bits of news.
+accept: number 36.66 ±0.05
+from: code/ch17-what-no-model-can-learn/byhand.py
+skill: I can follow one text from bits to bytes, tokens, rupees and a protected file, and say which step each number comes from.
+
+id: ch17-9
+ask: The English bulletin, coded by chapter 6's model, is 3,681 binary
+  digits. Chapter 16's Hamming(7,4) sends every 4 digits as 7, the last
+  block padded. How many digits go on the wire?
+hint: How many blocks of 4 hold 3,681 digits? Round up.
+hint: 3,681 / 4 = 920.25, so 921 blocks.
+answer: 6,447 digits (921 × 7), 806 bytes: about the size of the plain
+  bulletin's 799 bytes, and one flip in any block of 7 mends itself.
+accept: number 6447
+from: results/raw/ch17-bill.txt
+
+id: ch17-10
+ask: Section 17.2 drew a line by pencil through two of the novel's points.
+  The computer draws one through all of them by least squares. Of all the
+  lines it could draw, which one does it keep? One line.
+hint: For each point, the miss is how far it sits above or below the line.
+hint: Each miss is squared, so that a miss below does not cancel a miss
+  above, and then they are added.
+answer: The line whose misses, each squared and then added up, come to the
+  smallest total.
+accept: words squared|smallest|add up to least|adds up to least|add up to the least|adds up to the least|minimi
+from: code/taar/src/floor.rs

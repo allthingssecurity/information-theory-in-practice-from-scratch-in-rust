@@ -1,0 +1,66 @@
+# command: python3 code/ch17-what-no-model-can-learn/byhand.py --answers (Python 3.15.2)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# date: 2026-12-17
+§17.1 one toss a line, HOME or AWAY, each half the time: log₂ 2 = 1 bit a line
+§17.1 a line is 17 bytes: 1 / 17 = 0.0588 bits a byte, the text's own floor
+§17.1 chapter 6's coder keeps 1 mark of 65,536 for each of 256 bytes: a sure byte gets at most 65,280 marks, log₂(65,536 / 65,280) = 0.00565 bits
+§17.1 a line: 16 sure bytes × 0.00565 + the toss, log₂(65,536 / 32,640) = 1.0056: 1.0960 bits; / 17 = 0.0645 bits a byte (taar: 0.064 to 0.065, ch17-tosses.txt)
+§17.1 40,000 tosses × 1 bit = 40,000 bits = 5,000 bytes at the least; taar ctx wrote 5,516 (ch17-programs.txt)
+§17.1 the same 40,000 tosses drawn again in python3: 20,054 HOME; held-out tenth 2,078 HOME of 4,000 (0.519); the first 562 lines 0.502; all 36,000 0.499
+§17.2 sizes in units of 1/16 = 41,507 bytes: 1, 4, 16; x = 1/√D: 1, 0.5, 0.25
+§17.2 each doubling: 0.350, 0.376, 0.354, 0.214, 0.150, 0.128 bits a byte less
+§17.2 the curve on five sizes against the points: 2.641/2.645, 2.303/2.291, 2.072/2.077, 1.915/1.927, 1.808/1.799: the largest miss 0.012 (ch17-novel.txt)
+§17.2 the line through the ends: slope (2.645 − 1.799) / (1 − 0.25) = 1.128; at x = 0: 1.799 − 1.128 × 0.25 = 1.517 bits a byte
+§17.2 the middle point: 1.517 + 1.128 × 0.5 = 2.081, measured 2.077: a miss of 0.004
+§17.2 least squares on the same three points: E = 1.515, slope 1.129, misses squared and added 0.000010
+§17.2 every β from 0.001 to 2 on the five largest sizes: β = 0.552, E = 1.578, B = 376.6 (taar: β = 0.551, E = 1.577, B = 372.8, ch17-novel.txt)
+§17.2 all seven sizes: β = 0.310, E = 1.157 (taar: 1.153)
+§17.3 more text: 1.4 trillion tokens / 664,122 bytes = 2,108,046, about 2.1 million (and a token holds more than one byte)
+§17.3 a larger model: 70 billion / 168,704 parameters = 414,928, about 415,000
+§17.3 Chinchilla's E = 1.69 nats a token: / ln 2 = 1.69 / 0.6931 = 2.438 bits a token
+§17.3 with a calculator: 70 billion ^ 0.34 = 4,868, 406.4 / that = 0.083; 1.4 trillion ^ 0.28 = 2,517, 410.7 / that = 0.163
+§17.3 Chinchilla itself, N = 70 billion, D = 1.4 trillion tokens: 1.69 + 0.083 + 0.163 = 1.937 nats = 2.794 bits a token
+§17.3 the floor's share of that loss: 1.69 / 1.937 = 0.873
+§17.3 Besiroglu's refit E = 1.8172 nats = 2.622 bits a token; 1.8172 − 1.69 = 0.127 nats
+§17.3 Kaplan's L* ≈ 1.7 nats a token = 2.453 bits a token
+§17.4 π: each digit one of 10, log₂ 10 = 3.3219 bits; 10,000 digits × 3.3219 = 33,219 bits = 4,152 bytes; taar ctx 5,215, xz 4,540 (ch17-programs.txt)
+§17.4 π: ctx 4.172 bits a digit, xz 3.632; the program 638 bytes, 15.7 times shorter than the digits
+§17.4 noise: 100,000 bytes; xz 100,064 (+64), taar ctx 110,703 (+10,703); the program 137 bytes and an 8-digit seed
+§17.4 tosses: 680,000 bytes; the program 294 bytes and the seed; ctx 5,516 bytes, 18.8 times the program
+§17.5 cl100k_base on the Hindi bulletin: 2,593 / 1,041 = 2.491 bytes a token
+§17.5 October's Hindi file: 616,000 / 2.491 = 247,303 tokens; ₹8,710 / 247,303 × 1,000 = ₹35.22 for 1,000 tokens
+§17.5 the English line at that rate: ₹1,840 / ₹35.22 × 1,000 = 52,243 tokens = 237.5 bulletins of 220; Hindi 616,000 / 2,593 = 237.6 bulletins
+§17.5 cl100k_base: 220 tokens = ₹7.75, 1,041 tokens = ₹36.66; Hindi / English 4.73
+§17.5 o200k_base: 211 tokens = ₹7.43, 339 tokens = ₹11.94; Hindi / English 1.61
+§17.5 taar: 377 tokens = ₹13.28, 467 tokens = ₹16.45; Hindi / English 1.24
+§17.5 English: 3679.650 bits; cl100k_base 16.7 bits a token, ₹2.11 for 1,000 bits of news; taar 9.760 bits a token
+§17.5 Hindi: 4405.614 bits; cl100k_base 4.2 bits a token, ₹8.32 for 1,000 bits of news; taar 9.434 bits a token
+§17.5 the Hindi news at the English rupees a bit: ₹2.1057 / 1,000 × 4405.614 = ₹9.28; the rest of ₹36.66: ₹27.38
+§17.5 the budget line, both languages, at today's cutting: 237 × (₹7.75 + ₹36.66) = 237 × ₹44.41 = ₹10,525 a month (October's invoice: ₹1,840 + ₹8,710 = ₹10,550)
+§17.5 cut like o200k_base at the same rate: 237 × (₹7.43 + ₹11.94) = 237 × ₹19.37 = ₹4,591 a month
+§17.5 English: 3,681 digits coded, 921 blocks of 4, × 7 = 6,447 digits = 806 bytes; coded alone 461 bytes
+§17.5 Hindi: 4,406 digits coded, 1,102 blocks of 4, × 7 = 7,714 digits = 965 bytes; coded alone 551 bytes
+§17.6 perplexity a byte, chapter 8's rule on chapter 6's bits: 2^(208.069 / 63) = 9.87 (chapter 8's 10.02 is 2^(209.478 / 63) = 10.02)
+§17.6 the walk: 208.069 bits / 19 cl100k_base tokens = 10.951 bits a token × 0.6931 = 7.591 nats a token
+§17.6 back: 7.591 / 0.6931 = 10.951 bits a token; bytes a token 63 / 19 = 3.316; 10.951 / 3.316 = 3.303 bits a byte
+§17.6 perplexity a byte 2^3.303 = 9.87; 3.303 × 63 = 208.069 bits
+§17.6 Chinchilla's curve: 1.937 nats a token = 2.794 bits a token
+§17.6 the telegram by the capitals network: 261.444 bits / 63 bytes = 4.150 bits a byte; / 12 words = 21.79 bits a word
+§17.6 by chapter 6's counts in capitals: 208.069 bits × 0.6931 = 144.22 nats; the 1, the 5 and the space after: 16.000 + 3.664 + 7.687 = 27.351 bits
+§17.6 the counter: ₹25 / 19 words = ₹1.316 a word; ₹25 / 208.069 bits = ₹0.120 a bit
+§17.6 cut by cl100k_base, the 63 bytes of text (no address), 19 tokens × ₹35.22 / 1,000 = ₹0.67; ₹25 / ₹0.67 = 37 times
+-- answers --
+§G17.1 the tosses: 0.064 after 1/64 of the text, 0.065 after all of it: it stays (ch17-tosses.txt)
+§G17.2 the fit on five sizes says E = 1.577; on seven, 1.153: the points move the floor (ch17-novel.txt)
+§G17.3 the noise: xz 100,064 bytes and taar ctx 110,703, both more than 100,000: it does not shrink (ch17-programs.txt)
+§G17.4 cl100k_base: Hindi ₹36.66, English ₹7.75: 4.73 times; the bits 1.197 times
+§17.Y1 Kaplan 1.7 nats = 2.453 bits; Chinchilla 1.69 = 2.438; Besiroglu 1.8172 = 2.622; the spread 0.184 bits a token
+§17.Y2 hindi.txt: E = 0.902 bits a byte on five sizes, below chapter 9's Hindi network (0.975) and the counts' best (1.070) (ch17-hindi.txt)
+§17.Y3 20,000 digits × 3.3219 bits / 8 = 8,305 bytes at least for a model that does not know π; the program stays 638 bytes (ch17-yourturn.txt)
+§quiz a toss line of 17 bytes, 1 bit a line: 0.0588 bits a byte
+§quiz E = 1.69 nats: 2.44 bits a token
+§quiz a coin that lands HOME 3 times in 4: H = 3/4 × log₂(4/3) + 1/4 × 2 = 0.811 bits a toss
+§quiz 1,041 tokens at ₹35.22 for 1,000: ₹36.66
+§quiz Hamming(7,4) on 3,681 digits: 921 blocks × 7 = 6447 digits

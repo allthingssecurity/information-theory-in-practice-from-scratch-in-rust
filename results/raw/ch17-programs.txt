@@ -1,0 +1,14 @@
+# command: cargo run -q --release -- print --pi 10000 lab/out/pi.txt; print --noise 100000 lab/out/noise.bin; then taar ctx --encode, gzip -9 -c, bzip2 -9 -c, xz -9 -T1 -c on each, bytes (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# date: 2026-12-17
+wrote: lab/out/pi.txt, 10000 bytes, starting 31415926535897932384626433832795 ...
+the program: fn pi in taar/src/printer.rs, 24 lines, 638 bytes of Rust
+wrote: lab/out/noise.bin, 100000 bytes, starting the bytes 154 152 202 83 144 88 91 120 ...
+the program: fn noise in taar/src/printer.rs, 4 lines, 137 bytes of Rust, seed 20130714
+
+file                      bytes taar ctx  gzip -9 bzip2 -9    xz -9
+tosses.txt               680000     5516     9949     6357    10692
+pi.txt                    10000     5215     5109     4369     4540
+noise.bin                100000   110703   100063   100818   100064

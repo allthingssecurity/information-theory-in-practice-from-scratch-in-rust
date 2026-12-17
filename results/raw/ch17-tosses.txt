@@ -1,0 +1,21 @@
+# command: cargo run -q --release -- print --tosses 40000 lab/out/tosses.txt; floor lab/out/tosses.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# date: 2026-12-17
+wrote: lab/out/tosses.txt, 680000 bytes, starting TOSS WON BY HOME|TOSS WON BY HOM ...
+the program: fn tosses in taar/src/printer.rs, 9 lines, 294 bytes of Rust, seed 20130714
+
+text: lab/out/tosses.txt; chapter 6's model reads the first part of its first 90% (612000 bytes), then prices the held-out last 10% (68000 bytes), fixed; 0 to 8 bytes known, the best kept
+   read (bytes)  share  best known  bits a byte
+           9562   1/64           8        0.064
+          19125   1/32           7        0.064
+          38250   1/16           7        0.064
+          76500    1/8           7        0.064
+         153000    1/4           6        0.065
+         306000    1/2           6        0.065
+         612000    all           5        0.065
+the curve L = E + B / D^β, fitted by least squares (D in bytes):
+  the five largest sizes: no fall to fit; the bits a byte stay between 0.064 and 0.065
+  all seven sizes: no fall to fit; the bits a byte stay between 0.064 and 0.065
+Mitali's slip: 0.065 bits a byte after reading all 612000 bytes (5 known); 0.064 after the first 1/64, tosses.txt held-out

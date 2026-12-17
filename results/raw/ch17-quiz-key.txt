@@ -1,0 +1,55 @@
+# command: cargo run -q --release -- quiz ch17 --key (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/quiz/ch17.txt (6822 bytes, sha256 d4fa28dd668e)
+# date: 2026-12-17
+**ch17-1.** A season of IPL tosses, one line a toss, TOSS WON BY HOME or TOSS WON BY AWAY, each half the time. Each line is 17 bytes. However much of the season a model reads, what is the least it can pay, in bits a byte?
+
+About 0.0588 bits a byte: 1 bit for the toss in every 17-byte line. No record of past seasons says how the next coin falls, so no model pays less.
+
+**ch17-2.** Chapter 6's model read 1/64 of the toss text and then all of it, 64 times as much. What happened to its bits a byte on the held-out tosses?
+  (a) they fell by half
+  (b) they fell to about 0
+  (c) they stayed at about 0.064 to 0.065
+
+(c): 0.064 after 1/64 of the text and 0.065 after all of it. The model learned the fixed words from the first few thousand bytes; the toss stays 1 bit a line.
+
+**ch17-3.** The toss text's own floor is 1/17 = 0.0588 bits a byte, but chapter 6's model never goes below 0.064. Where do the extra bits come from?
+  (a) the model keeps one mark of the line for every byte, even a byte that never comes, so a sure byte still costs a little
+  (b) the seed changes the tosses between runs
+  (c) the held-out tosses are harder than the rest
+
+(a): 1 mark of 65,536 for each of 256 bytes costs log₂(65,536 / 65,280) = 0.00565 bits on each sure byte, 16 of them a line. That floor is the model's own, not the text's.
+
+**ch17-4.** On the novel, three points of the curve, drawn against x = 1/√D (D in units of 1/16 of the training text) are (1, 2.645), (0.5, 2.077) and (0.25, 1.799). Draw the line through the first and the last. Where does it meet x = 0, in bits a byte?
+
+About 1.517 bits a byte. x = 0 is endless text, so that height is the floor this line points to. The computer's search over every β gives 1.577 on five points.
+
+**ch17-5.** Chinchilla's fit has a floor E = 1.69 nats a token. How many bits a token is that?
+
+About 2.44 bits a token, on Chinchilla's own text and its own tokens, which are not bytes and not any other tokenizer's tokens.
+
+**ch17-6.** taar print wrote 100,000 seeded bytes with a program of 137 bytes and a seed. xz -9 makes the file 100,064 bytes. What does that say about the file's shortest program?
+  (a) nothing: the shortest program is at most about 137 bytes and the seed, and xz cannot find it
+  (b) the shortest program must be about 100,000 bytes
+  (c) xz would find it with a larger dictionary
+
+(a): a compressor gives an upper bound and can stop far above the shortest program. No program can find the shortest program for every text.
+
+**ch17-7.** The 10,000 digits of π: each digit is one of 10. For a model that sees every digit as equally likely, how many bytes at the least?
+
+About 4,152 bytes. taar ctx wrote 5,215 and xz 4,540; the program that printed the digits is 638 bytes.
+
+**ch17-8.** The Hindi bulletin is 1,041 tokens by cl100k_base. At ₹35.22 for 1,000 tokens, what does it cost, in rupees?
+
+About ₹36.66, against ₹7.75 for the English bulletin's 220 tokens: 4.73 times, for 1.20 times the bits of news.
+
+**ch17-9.** The English bulletin, coded by chapter 6's model, is 3,681 binary digits. Chapter 16's Hamming(7,4) sends every 4 digits as 7, the last block padded. How many digits go on the wire?
+
+6,447 digits (921 × 7), 806 bytes: about the size of the plain bulletin's 799 bytes, and one flip in any block of 7 mends itself.
+
+**ch17-10.** Section 17.2 drew a line by pencil through two of the novel's points. The computer draws one through all of them by least squares. Of all the lines it could draw, which one does it keep? One line.
+
+The line whose misses, each squared and then added up, come to the smallest total.
+
