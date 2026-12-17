@@ -1,0 +1,44 @@
+# command: tail -c 73792 data/english.txt > lab/out/english-held-out.txt; tail -c 110688 data/hindi.txt > lab/out/hindi-held-out.txt; cargo run -q --release -- ctx --encode lab/out/english-held-out.txt lab/out/english-held-out.ctx; the same for hindi-held-out.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# date: 2026-12-17
+read: lab/out/english-held-out.txt, 73792 bytes
+model: learned as it goes, contexts of 0 to 4 bytes blended; no counts at the start
+coded text: 182382 binary digits in 22798 bytes; the surprises add to 182380.7 bits
+by tenths of the text, each byte coded before it was counted:
+tenth    bytes  bits a byte
+    1     7379  3.431
+    2     7379  2.765
+    3     7379  2.460
+    4     7379  2.508
+    5     7380  2.367
+    6     7379  2.287
+    7     7379  2.210
+    8     7379  2.277
+    9     7379  2.172
+   10     7380  2.238
+header: 14 bytes (the name, the order, the text's length); no table
+wrote: lab/out/english-held-out.ctx, 22812 bytes
+Mitali's slip: 2.473 bits a byte (order-4 model learned as it goes, arithmetic coding, nothing else stored), english-held-out.txt, 73792 bytes
+
+read: lab/out/hindi-held-out.txt, 110688 bytes
+model: learned as it goes, contexts of 0 to 4 bytes blended; no counts at the start
+coded text: 156169 binary digits in 19522 bytes; the surprises add to 156168.0 bits
+by tenths of the text, each byte coded before it was counted:
+tenth    bytes  bits a byte
+    1    11068  1.610
+    2    11069  1.450
+    3    11069  1.443
+    4    11069  1.415
+    5    11069  1.357
+    6    11068  1.332
+    7    11069  1.370
+    8    11069  1.352
+    9    11069  1.367
+   10    11069  1.412
+header: 14 bytes (the name, the order, the text's length); no table
+wrote: lab/out/hindi-held-out.ctx, 19536 bytes
+Mitali's slip: 1.412 bits a byte (order-4 model learned as it goes, arithmetic coding, nothing else stored), hindi-held-out.txt, 110688 bytes

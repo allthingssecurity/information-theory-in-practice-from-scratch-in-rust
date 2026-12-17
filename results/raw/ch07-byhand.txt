@@ -1,0 +1,68 @@
+# command: python3 code/ch07-paying-for-the-wrong-guess/byhand.py --answers (Python 3.15.2)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# date: 2026-12-17
+§7.1 ARRIVED SAFELY: 4 of 8 forms, share 1/2; own book 1.000 bits, merchants' book (chance 1/4) 2.000 bits
+§7.1 MANY HAPPY RETURNS OF THE DAY: 2 of 8 forms, share 1/4; own book 2.000 bits, merchants' book (chance 1/8) 3.000 bits
+§7.1 SEND MONEY: 1 of 8 forms, share 1/8; own book 3.000 bits, merchants' book (chance 1/2) 1.000 bits
+§7.1 FATHER SERIOUS: 1 of 8 forms, share 1/8; own book 3.000 bits, merchants' book (chance 1/8) 3.000 bits
+§7.1 the family's day by its own book: 4 × 1 + 2 × 2 + 1 × 3 + 1 × 3 = 14 bits, 14 / 8 = 1.750 bits a form
+§7.2 the family's day by the merchants' book: 18 bits, 2.250 bits a form (4 × 2 + 2 × 3 + 1 × 1 + 1 × 3 = 8 + 6 + 1 + 3)
+§7.2 cross-entropy: 1/2 × 2 + 1/4 × 3 + 1/8 × 1 + 1/8 × 3 = 2.250 bits a form
+§7.2 extra bits a message: ARRIVED SAFELY +1, MANY HAPPY RETURNS OF THE DAY +1, SEND MONEY −2, FATHER SERIOUS +0
+§7.2 the extras weighed by the family's shares: 1/2 × 1 + 1/4 × 1 + 1/8 × (−2) + 1/8 × 0 = 0.500 bits a form
+§7.2 KL divergence: 2.250 − 1.750 = 0.500 bits a form, × 8 forms = 4 bits on the day (18 − 14)
+§7.2 the family's own book: every extra 0, KL divergence 0 bits
+§7.2 never below 0: 2.250 ≥ 1.750 by the merchants' book, 2.375 ≥ 1.750 the other way (§7.3); 0 only with the day's own book
+§7.3 the merchants' day by the family's book: SEND MONEY 4 × 3 + ARRIVED SAFELY 2 × 1 + FATHER SERIOUS 1 × 3 + MANY HAPPY RETURNS 1 × 2 = 19 bits, 2.375 bits a form
+§7.3 the merchants' entropy 1.750 bits a form; KL divergence 2.375 − 1.750 = 0.625 bits a form, against 0.500 the other way
+§7.4 the novel by the Hindi novel's chances: (9971822 − 3341903) / 737914 = 8.985 digits a byte more (results/raw/ch07-novels.txt)
+§7.4 KL divergence 13.514 − 4.529 = 8.985 bits a byte; the other way 14.697 bits a byte, against the Hindi novel's own 3.586
+§7.4 the coded novel: 9971822 / 8 = 1,246,478 bytes, 1.69 × the novel's own size
+§7.4 a byte the model never saw: 1 mark of 65,536, log₂ 65,536 = 16.000 bits
+§7.5 the English held-out 73,792 bytes: 182,382 digits starting empty (results/raw/ch07-alone.txt), 135,581 with the frozen English model (ch07-frozen.txt): 46,801 fewer; 2.472 against 1.837 bits a byte; 46,801 / 73,792 = 0.634 saved; on the text it read 1.594
+§7.5 Hindi held-out by the English model: 1635897 digits / 8 = 204,487.1, so 204,488 bytes for 110,688 bytes of text, 1.85 × its size
+§7.5 the Hindi held-out 110,688 bytes: 156,169 digits starting empty, 147,696 with the frozen Hindi model: 8,473 fewer; 1.411 against 1.334 bits a byte, 0.077 saved
+§7.5 on the Hindi held-out text: 14.779 − 1.334 = 13.445 bits a byte between the two models (the text's entropy cancels)
+§7.5 on the English held-out text: 10.773 − 1.837 = 8.936 bits a byte
+§7.6 the telegram: 292.595 − 252.276 = 40.319 bits, / 63 = 0.640 bits a letter (results/raw/ch07-telegram.txt)
+§7.6 from the printed surprises: 14.970 − 5.977 = 8.993, where taar subtracts the unrounded ones and prints 8.992
+§7.6 in the coder's digits: 294 − 253 = 41
+§7.6 the 5 of 15: own share 1/63, 5.977 bits; in the novel 23 of 737,914, 14.970 bits; extra 8.992
+§7.6 the E: own share 3/63, 4.392 bits; in the novel 72,582 of 737,914, 3.346 bits; extra −1.047
+§7.7 ₹1 at 100% a year, credited once a year: (1 + 1/1)^1 = ₹2.000
+§7.7 ₹1 at 100% a year, credited twice: (1 + 1/2)^2 = ₹2.250
+§7.7 ₹1 at 100% a year, credited four times: (1 + 1/4)^4 = ₹2.441
+§7.7 ₹1 at 100% a year, credited every month: (1 + 1/12)^12 = ₹2.613
+§7.7 ₹1 at 100% a year, credited every day: (1 + 1/365)^365 = ₹2.715
+§7.7 e = 2.718282
+§7.7 256 divided by e again and again: 94.18 → 34.65 → 12.75 → 4.69 → 1.72 → 0.63: between 5 and 6 divisions; ln 256 = 5.545
+§7.7 ln 2 = 0.6931: one bit is 0.693 nats; 8 × 0.6931 = 5.545 nats
+§7.7 one nat = 1 / 0.6931 = 1.4427 bits
+§7.7 a chance of 1/e = 0.368 costs 1 nat, 1.443 bits
+§7.7 the family's day by the merchants' book: 2.250 bits × ln 2 (0.693147) = 1.560 nats a form; KL divergence 0.500 × ln 2 = 0.347 nats
+§7.8 a model that read nothing: every byte 1/256: log₂ 256 = 8.000 bits, ln 256 = 5.545 nats, whatever the text
+§7.8 the Hindi novel's entropy 3.586 bits a byte: KL divergence 8.000 − 3.586 = 4.414 bits a byte (results/raw/ch07-untrained.txt says 4.414)
+§7.8 KL divergence of a model that read nothing: 8.000 − 4.529 = 3.471 bits a byte for English, 8.000 − 3.586 = 4.414 for Hindi
+§7.8 the gap between held-out loss and training loss: 1.274 − 1.105 = 0.169 nats a byte (results/raw/ch07-loss.txt)
+§7.8 held-out loss 1.837 bits a byte × 0.6931 = 1.273 nats; on the text it read 1.594 × 0.6931 = 1.105 (taar converts the unrounded bits: 1.274 and 1.105, results/raw/ch07-loss.txt)
+§7.8 the family's day, the merchants' chances multiplied: (1/4)^4 × (1/8)^2 × (1/2) × (1/8) = 1/256 × 1/64 × 1/2 × 1/8 = 1/262144
+§7.8 its surprise: log₂ 262,144 = 18.000 bits; in nats ln 262,144 = 12.477 (18 × ln 2 = 18 × 0.693147); a form 1.560 nats
+§7.9 loss 2.31 nats a piece × 1.4427 = 3.333 bits a piece
+§7.9 a model of 256 choices, before any reading: ln 256 = 5.545 nats
+§7.9 the English model on Hindi held-out: 14.779 bits × 0.6931 = 10.244 nats a byte, above the 5.545 of a model that read nothing
+-- answers --
+§G7.1 the merchants' day by the family's book: 2.375 bits a form, KL divergence 0.625, more than 0.500
+§G7.2 above 8: 13.514 bits a byte (results/raw/ch07-novels.txt)
+§G7.3 about the same: 14.779 bits a byte with four bytes known, against 14.697 at order 0
+§G7.4 the same: ln 256 = 5.545 nats a byte on both texts
+§7.10 7.Y1: the family's day by a book of four equal chances: every message 2 bits, 2.000 bits a form; KL divergence 2.000 − 1.750 = 0.250
+§7.10 7.Y2: 1.386 nats × 1.4427 = 2.000 bits (ln 4 = 1.386); 1 bit = 0.693 nats; 5.545 nats = 8.000 bits
+§7.10 7.Y3: order 8: loss on the text it read 0.473, held-out 1.435 nats a byte, a gap of 0.962; order 4: 1.105 and 1.274, a gap of 0.169 (results/raw/ch07-yourturn.txt, ch07-loss.txt)
+§quiz ch07-1: 1/2 × 2 + 1/4 × 3 + 1/8 × 1 + 1/8 × 3 = 2.250 bits a form
+§quiz ch07-2: 2.250 − 1.750 = 0.500 bits a form
+§quiz ch07-4: 8 bits × 0.6931 = 5.545 nats
+§quiz ch07-5: 2.31 × 1.4427 = 3.333 bits
+§P3 p3-2: Kraft's sum for lengths 1, 2, 3, 3: 1/2 + 1/4 + 1/8 + 1/8 = 1
+§P3 p3-4: 182,432 bytes × 8 / 737,914 bytes = 1.978 bits a byte (results/raw/ch06-novel.txt)

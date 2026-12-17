@@ -1,0 +1,48 @@
+# command: cargo run -q --release -- quiz ch07 --key (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/quiz/ch07.txt (6254 bytes, sha256 829a29e4a692)
+# date: 2026-12-17
+**ch07-1.** The family's day of 8 forms: ARRIVED SAFELY 4, MANY HAPPY RETURNS 2, SEND MONEY 1, FATHER SERIOUS 1. The merchants' book gives them the chances 1/4, 1/8, 1/2 and 1/8. How many bits a form does the family's day cost with the merchants' book? (three decimals)
+
+2.250 bits a form: 1 + 3/4 + 1/8 + 3/8 = 2.25. That average is the cross-entropy of the family's day by the merchants' chances; 18 bits for the 8 forms.
+
+**ch07-2.** The family's day costs 1.750 bits a form with its own book and 2.250 with the merchants' book. What is the KL divergence, in bits a form?
+
+0.500 bits a form: 2.250 − 1.750; 4 bits on the day of 8 forms (18 − 14).
+
+**ch07-3.** Now the other way round: the merchants' day (SEND MONEY 4, ARRIVED SAFELY 2, FATHER SERIOUS 1, MANY HAPPY RETURNS 1) coded with the family's book. Will the KL divergence be
+  (a) the same 0.500 bits a form
+  (b) more than 0.500
+  (c) less than 0.500
+
+(b): 0.625 bits a form, 2.375 − 1.750. The KL divergence depends on which day is coded with which book; it is not a distance that reads the same both ways.
+
+**ch07-4.** A model that has read nothing gives each of the 256 bytes the same chance, 1/256, and so costs 8 bits a byte. How many nats a byte is that? (three decimals)
+
+5.545 nats a byte: 8 × 0.6931 = 5.545, which is ln 256, the number of times 256 has to be divided by e to come down to 1.
+
+**ch07-5.** A training script prints "loss 2.31". It is in nats a piece of text. How many bits a piece is it? (three decimals)
+
+3.333 bits a piece: 2.31 × 1.4427 = 3.333. The loss is the cross-entropy of the text by the model's chances, printed in nats.
+
+**ch07-6.** taar xent --untrained prints a loss of 5.545 nats a byte on the English novel and 5.545 on the Hindi novel. Why the same on two such different texts? Answer in one line.
+
+A model that has read nothing gives every one of the 256 bytes the same chance, 1/256, so every byte costs ln 256 = 5.545 nats (8 bits), whatever the text.
+
+**ch07-7.** Why can the KL divergence never be below 0? Answer in one line.
+
+The wrong book's chances still make a code, and no code averages fewer bits than the text's own entropy (the source coding theorem), so the cross-entropy is never below the entropy; it equals it only when the chances are the text's own shares.
+
+**ch07-8.** Rohan's frozen model read the English novel's first 90%, with up to 4 bytes known. On the held-out English text it costs 1.837 bits a byte. On the Hindi novel's held-out text it costs
+  (a) about 1.8 bits a byte
+  (b) about 8 bits a byte
+  (c) more than 8 bits a byte
+
+(c): 14.779 bits a byte, a coded text 1.85 times the size of the Hindi text itself. Most Hindi bytes were never seen by the English model.
+
+**ch07-9.** Two models code the same Hindi held-out text: 14.779 bits a byte and 1.334. Nobody knows the text's own entropy. Why does the difference, 13.445, still say how much more one model's chances cost? Answer in one line.
+
+Each cross-entropy is the text's entropy plus that model's KL divergence; on the same text the entropy is the same in both, so it cancels and the difference is the difference of the two KL divergences.
+

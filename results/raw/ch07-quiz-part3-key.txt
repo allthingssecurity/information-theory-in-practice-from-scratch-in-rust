@@ -1,0 +1,25 @@
+# command: cargo run -q --release -- quiz part3-review --key (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/quiz/part3-review.txt (2229 bytes, sha256 26262b8e1b37)
+# date: 2026-12-17
+**p3-1.** Chapter 4's Huffman code spends at least one whole binary digit on each letter. How can arithmetic coding spend less than one on a letter? Answer in one line.
+
+It codes the whole message as one stretch of the number line, each letter narrowing it by its chance, and writes only enough digits to name that stretch, so a very likely letter narrows it a little and costs a fraction of a digit.
+
+**p3-2.** A code gives four messages codewords of 1, 2, 3 and 3 binary digits. What is its Kraft's sum?
+
+1: 1/2 + 1/4 + 1/8 + 1/8 = 1, so the code is a prefix code with no room left over (0, 10, 110, 111).
+
+**p3-3.** Chapter 6's model learned the novel as it went: 1.978 bits a byte with up to 4 bytes known. With up to 8 bytes known, the file is
+  (a) smaller
+  (b) about the same
+  (c) bigger
+
+(c): 2.261 bits a byte. There are 338,856 contexts of 8 bytes, and 24.5% of the bytes arrive in a row that has never seen them.
+
+**p3-4.** taar ctx wrote the 737,914-byte novel in a file of 182,432 bytes. How many bits a byte is that? (three decimals)
+
+1.978 bits a byte: 182,432 × 8 = 1,459,456 bits, / 737,914 = 1.978.
+

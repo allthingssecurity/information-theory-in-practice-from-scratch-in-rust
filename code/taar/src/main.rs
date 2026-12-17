@@ -44,6 +44,11 @@ const COMMANDS: &[(&str, &str, Run)] = &[
         "the surprise of each message or letter, in bits (chapter 1)",
         taar::surprise::main,
     ),
+    (
+        "xent",
+        "a text coded with another text's chances: cross-entropy, KL (chapter 7)",
+        taar::xent::main,
+    ),
 ];
 
 fn usage() {

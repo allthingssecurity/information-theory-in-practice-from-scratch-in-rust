@@ -1,0 +1,15 @@
+# command: cargo run -q --release -- xent --order 4 --held-out --nats data/english.txt data/english.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+model: chapter 6's, up to 4 bytes known, after reading data/english.txt (its first 90%), 664122 bytes; fixed: it learns nothing from the text
+text: data/english.txt (its last 10%, the held-out text), 73792 bytes
+coded with the model's chances: 135581 binary digits; the surprises add to 135579.6 bits
+cross-entropy: 1.837 bits a byte (the text by the model's chances)
+on the text it read: 1.594 bits a byte, 664122 bytes
+loss: 1.837 × 0.6931 = 1.274 nats a byte (the cross-entropy in nats)
+loss on the text it read: 1.105 nats a byte; on the held-out text: 1.274
+read back: 73792 bytes, the same as the text
+Mitali's slip: 1.837 bits a byte, 1.274 nats (cross-entropy, the chances of english.txt, order 4, fixed), english.txt held-out, 73792 bytes

@@ -1,0 +1,126 @@
+# Chapter 7, "Paying for the wrong guess": the tutor's questions.
+# Try it from code/: cargo run -q --release -- quiz ch07
+# Numbers: code/ch07-paying-for-the-wrong-guess/byhand.py --answers, and
+# results/raw/ch07-*.txt.
+
+id: ch07-1
+ask: The family's day of 8 forms: ARRIVED SAFELY 4, MANY HAPPY RETURNS 2,
+  SEND MONEY 1, FATHER SERIOUS 1. The merchants' book gives them the chances
+  1/4, 1/8, 1/2 and 1/8. How many bits a form does the family's day cost
+  with the merchants' book? (three decimals)
+hint: Each message costs its surprise by the book's chance: 2, 3, 1 and 3
+  bits.
+hint: Weigh each surprise by the family's own share: 1/2, 1/4, 1/8, 1/8.
+hint: 1/2 × 2 + 1/4 × 3 + 1/8 × 1 + 1/8 × 3.
+answer: 2.250 bits a form: 1 + 3/4 + 1/8 + 3/8 = 2.25. That average is the
+  cross-entropy of the family's day by the merchants' chances; 18 bits for
+  the 8 forms.
+accept: number 2.25 ±0.005
+from: code/ch07-paying-for-the-wrong-guess/byhand.py
+skill: I can work out the cross-entropy of a day of forms coded with another day's chances, step by step.
+
+id: ch07-2
+ask: The family's day costs 1.750 bits a form with its own book and 2.250
+  with the merchants' book. What is the KL divergence, in bits a form?
+hint: The KL divergence is the extra the wrong book costs.
+hint: Cross-entropy minus the day's own entropy.
+answer: 0.500 bits a form: 2.250 − 1.750; 4 bits on the day of 8 forms
+  (18 − 14).
+accept: number 0.5 ±0.005
+from: code/ch07-paying-for-the-wrong-guess/byhand.py
+skill: I can find the KL divergence as cross-entropy minus entropy, and say what the extra bits are.
+
+id: ch07-3
+ask: Now the other way round: the merchants' day (SEND MONEY 4, ARRIVED
+  SAFELY 2, FATHER SERIOUS 1, MANY HAPPY RETURNS 1) coded with the family's
+  book. Will the KL divergence be
+  (a) the same 0.500 bits a form
+  (b) more than 0.500
+  (c) less than 0.500
+hint: Half the merchants' day is SEND MONEY. What does the family's book
+  charge for it?
+hint: SEND MONEY costs 3 bits by the family's book, 2 more than the
+  merchants' own 1, on 4 forms of 8.
+answer: (b): 0.625 bits a form, 2.375 − 1.750. The KL divergence depends on
+  which day is coded with which book; it is not a distance that reads the
+  same both ways.
+accept: choice b
+from: results/raw/ch07-market.txt
+
+id: ch07-4
+ask: A model that has read nothing gives each of the 256 bytes the same
+  chance, 1/256, and so costs 8 bits a byte. How many nats a byte is that?
+  (three decimals)
+hint: One bit is ln 2 = 0.6931 nats.
+hint: 8 × 0.6931.
+answer: 5.545 nats a byte: 8 × 0.6931 = 5.545, which is ln 256, the number
+  of times 256 has to be divided by e to come down to 1.
+accept: number 5.545 ±0.005
+from: code/ch07-paying-for-the-wrong-guess/byhand.py
+skill: I can turn bits into nats and nats into bits (× 0.6931, × 1.4427).
+
+id: ch07-5
+ask: A training script prints "loss 2.31". It is in nats a piece of text.
+  How many bits a piece is it? (three decimals)
+hint: One nat is 1.4427 bits.
+hint: 2.31 × 1.4427.
+answer: 3.333 bits a piece: 2.31 × 1.4427 = 3.333. The loss is the
+  cross-entropy of the text by the model's chances, printed in nats.
+accept: number 3.333 ±0.005
+from: code/ch07-paying-for-the-wrong-guess/byhand.py
+skill: I can read a training loss as the bits (or nats) a model spends on each piece of text.
+
+id: ch07-6
+ask: taar xent --untrained prints a loss of 5.545 nats a byte on the English
+  novel and 5.545 on the Hindi novel. Why the same on two such different
+  texts? Answer in one line.
+hint: What chance does a model that has read nothing give each byte?
+hint: If every byte costs the same, does it matter which bytes come?
+answer: A model that has read nothing gives every one of the 256 bytes the
+  same chance, 1/256, so every byte costs ln 256 = 5.545 nats (8 bits),
+  whatever the text.
+accept: words 1/256|256|every byte|same chance|equally likely|all alike|all the same|equal chance|read nothing|whatever the text
+from: results/raw/ch07-untrained.txt
+skill: I can say why a model that has read nothing starts at ln 256 = 5.545 nats a byte.
+
+id: ch07-7
+ask: Why can the KL divergence never be below 0? Answer in one line.
+hint: The book's chances give a code. What did chapter 4 say about any code
+  and the entropy?
+hint: The source coding theorem.
+answer: The wrong book's chances still make a code, and no code averages
+  fewer bits than the text's own entropy (the source coding theorem), so
+  the cross-entropy is never below the entropy; it equals it only when the
+  chances are the text's own shares.
+accept: words source coding|no code|own shares|own book|never beat|cannot beat|fewest|fewer bits than|below the entropy|lowest|smallest
+from: code/ch07-paying-for-the-wrong-guess/byhand.py
+
+id: ch07-8
+ask: Rohan's frozen model read the English novel's first 90%, with up to 4
+  bytes known. On the held-out English text it costs 1.837 bits a byte.
+  On the Hindi novel's held-out text it costs
+  (a) about 1.8 bits a byte
+  (b) about 8 bits a byte
+  (c) more than 8 bits a byte
+hint: Which bytes of the Hindi text has the English model ever seen?
+hint: A byte the model never saw gets the floor: 1 mark of 65,536, 16 bits.
+answer: (c): 14.779 bits a byte, a coded text 1.85 times the size of the
+  Hindi text itself. Most Hindi bytes were never seen by the English model.
+accept: choice c
+from: results/raw/ch07-frozen.txt
+skill: I can predict when a model's chances cost more than the 8 bits a byte of no model at all.
+
+id: ch07-9
+ask: Two models code the same Hindi held-out text: 14.779 bits a byte and
+  1.334. Nobody knows the text's own entropy. Why does the difference,
+  13.445, still say how much more one model's chances cost? Answer in one
+  line.
+hint: Write each number as the text's entropy plus that model's KL
+  divergence.
+hint: The text is the same, so its entropy is the same in both.
+answer: Each cross-entropy is the text's entropy plus that model's KL
+  divergence; on the same text the entropy is the same in both, so it
+  cancels and the difference is the difference of the two KL divergences.
+accept: words cancel|same entropy|entropy is the same|same text|entropy drops out|difference of the
+from: results/raw/ch07-frozen.txt
+skill: I can say why two models' losses can be compared only on the same text.

@@ -15,7 +15,9 @@
 //! codes a whole message as one stretch of the number line, so a letter can
 //! cost a fraction of a bit (`arith`). Chapter 6 gives that coder a model
 //! that learns the counts of what came before as it goes, at both ends
-//! (`model`). It is learning code: not audited, and not meant for anyone's
+//! (`model`). Chapter 7 codes a text with chances counted from something
+//! else and measures what that costs: the cross-entropy and the KL
+//! divergence, in bits and in nats (`xent`). It is learning code: not audited, and not meant for anyone's
 //! real data.
 
 #![forbid(unsafe_code)]
@@ -28,6 +30,7 @@ pub mod huffman;
 pub mod model;
 pub mod quiz;
 pub mod surprise;
+pub mod xent;
 
 /// The version `taar --version` prints.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");

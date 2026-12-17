@@ -1,0 +1,50 @@
+# Before Part 3: a short review of Parts 1 and 2 (chapters 1 to 6), mixed.
+# Try it from code/: cargo run -q --release -- quiz part3-review
+# Numbers: the chapters' byhand.py --answers and results/raw/.
+
+id: p3-1
+ask: Chapter 4's Huffman code spends at least one whole binary digit on each
+  letter. How can arithmetic coding spend less than one on a letter? Answer
+  in one line.
+hint: What does arithmetic coding write down: one codeword a letter, or
+  something for the whole message?
+hint: Each letter narrows one stretch of the number line by its chance.
+answer: It codes the whole message as one stretch of the number line, each
+  letter narrowing it by its chance, and writes only enough digits to name
+  that stretch, so a very likely letter narrows it a little and costs a
+  fraction of a digit.
+accept: words whole message|one stretch|number line|interval|narrow|shared|together|one number
+from: results/raw/ch05-afterq.txt
+
+id: p3-2
+ask: A code gives four messages codewords of 1, 2, 3 and 3 binary digits.
+  What is its Kraft's sum?
+hint: Add 1/2 to the power of each codeword's length.
+hint: 1/2 + 1/4 + 1/8 + 1/8.
+answer: 1: 1/2 + 1/4 + 1/8 + 1/8 = 1, so the code is a prefix code with no
+  room left over (0, 10, 110, 111).
+accept: number 1 ±0.005
+from: code/ch07-paying-for-the-wrong-guess/byhand.py
+
+id: p3-3
+ask: Chapter 6's model learned the novel as it went: 1.978 bits a byte with
+  up to 4 bytes known. With up to 8 bytes known, the file is
+  (a) smaller
+  (b) about the same
+  (c) bigger
+hint: How many different contexts of 8 bytes does a novel of 737,914 bytes
+  hold?
+hint: A byte that arrives in a row that has never seen it pays the escape.
+answer: (c): 2.261 bits a byte. There are 338,856 contexts of 8 bytes, and
+  24.5% of the bytes arrive in a row that has never seen them.
+accept: choice c
+from: results/raw/ch06-orders.txt
+
+id: p3-4
+ask: taar ctx wrote the 737,914-byte novel in a file of 182,432 bytes. How
+  many bits a byte is that? (three decimals)
+hint: Bits in the file: 182,432 × 8.
+hint: Divide by the novel's 737,914 bytes.
+answer: 1.978 bits a byte: 182,432 × 8 = 1,459,456 bits, / 737,914 = 1.978.
+accept: number 1.978 ±0.005
+from: code/ch07-paying-for-the-wrong-guess/byhand.py

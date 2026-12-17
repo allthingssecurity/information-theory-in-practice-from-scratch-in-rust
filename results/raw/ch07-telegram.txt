@@ -1,0 +1,66 @@
+# command: cargo run -q --release -- xent --capitals data/english.txt ch01-the-price-of-a-word/telegram.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/ch01-the-price-of-a-word/telegram.txt (64 bytes, sha256 7689975c99a9)
+# date: 2026-12-17
+book: data/english.txt, 737914 bytes (a and A as one), 71 different
+text: ch01-the-price-of-a-word/telegram.txt, 63 bytes (a and A as one), 21 different
+   #  times  share   own surprise  in book    book's surprise  extra
+   1     11  0.175   2.518 bits    123079    2.584 bits       +0.066  space
+   2      6  0.095   3.392 bits     34943    4.400 bits       +1.008  S
+   3      5  0.079   3.655 bits     43825    4.074 bits       +0.418  A
+   4      5  0.079   3.655 bits     49335    3.903 bits       +0.247  T
+   5      4  0.063   3.977 bits     23183    4.992 bits       +1.015  D
+   6      4  0.063   3.977 bits     42025    4.134 bits       +0.157  O
+   7      4  0.063   3.977 bits      8709    6.405 bits       +2.428  P
+   8      4  0.063   3.977 bits     13241    5.800 bits       +1.823  Y
+   9      3  0.048   4.392 bits     72582    3.346 bits       -1.047  E
+  10      3  0.048   4.392 bits     39650    4.218 bits       -0.174  N
+  11      2  0.032   4.977 bits     35632    4.372 bits       -0.605  H
+  12      2  0.032   4.977 bits     33978    4.441 bits       -0.537  R
+  13      2  0.032   4.977 bits     15786    5.547 bits       +0.569  U
+  14      1  0.016   5.977 bits        83   13.118 bits       +7.141  1
+  15      1  0.016   5.977 bits        23   14.970 bits       +8.992  5
+  16      1  0.016   5.977 bits      9491    6.281 bits       +0.303  B
+  17      1  0.016   5.977 bits     12617    5.870 bits       -0.107  F
+  18      1  0.016   5.977 bits     10588    6.123 bits       +0.146  G
+  19      1  0.016   5.977 bits     40097    4.202 bits       -1.775  I
+  20      1  0.016   5.977 bits     23004    5.003 bits       -0.974  L
+  21      1  0.016   5.977 bits     15378    5.585 bits       -0.393  M
+entropy:       4.004 bits a byte (the text by its own shares), 252.276 bits in all
+cross-entropy: 4.644 bits a byte (the text by the book's chances), 292.595 bits in all
+KL divergence: 0.640 bits a byte (the extra: cross-entropy − entropy), 40.319 bits in all
+coded with the book's counts: 294 binary digits; with its own counts: 253; 41 more
+read back with the book's counts: 63 bytes, the same as the text
+Mitali's slip: 4.644 bits a byte (cross-entropy, the chances of english.txt), telegram.txt, 63 bytes; 0.640 above its entropy of 4.004 (KL divergence)
+
+# xent --capitals data/hindi.txt ch01-the-price-of-a-word/telegram.txt
+book: data/hindi.txt, 1106879 bytes (a and A as one), 93 different
+text: ch01-the-price-of-a-word/telegram.txt, 63 bytes (a and A as one), 21 different
+   #  times  share   own surprise  in book    book's surprise  extra
+   1     11  0.175   2.518 bits     87103    3.668 bits       +1.150  space
+   2      6  0.095   3.392 bits         3   18.493 bits      +15.101  S
+   3      5  0.079   3.655 bits         7   17.271 bits      +13.615  A
+   4      5  0.079   3.655 bits         3   18.493 bits      +14.838  T
+   5      4  0.063   3.977 bits         0   never seen       no number  D
+   6      4  0.063   3.977 bits         4   18.078 bits      +14.101  O
+   7      4  0.063   3.977 bits         1   20.078 bits      +16.101  P
+   8      4  0.063   3.977 bits         1   20.078 bits      +16.101  Y
+   9      3  0.048   4.392 bits         6   17.493 bits      +13.101  E
+  10      3  0.048   4.392 bits         6   17.493 bits      +13.101  N
+  11      2  0.032   4.977 bits         2   19.078 bits      +14.101  H
+  12      2  0.032   4.977 bits         5   17.756 bits      +12.779  R
+  13      2  0.032   4.977 bits         1   20.078 bits      +15.101  U
+  14      1  0.016   5.977 bits         0   never seen       no number  1
+  15      1  0.016   5.977 bits         0   never seen       no number  5
+  16      1  0.016   5.977 bits         1   20.078 bits      +14.101  B
+  17      1  0.016   5.977 bits         2   19.078 bits      +13.101  F
+  18      1  0.016   5.977 bits         4   18.078 bits      +12.101  G
+  19      1  0.016   5.977 bits         6   17.493 bits      +11.516  I
+  20      1  0.016   5.977 bits         2   19.078 bits      +13.101  L
+  21      1  0.016   5.977 bits         2   19.078 bits      +13.101  M
+entropy:       4.004 bits a byte (the text by its own shares), 252.276 bits in all
+cross-entropy: no finite number: 3 of the text's 21 different bytes never appear in hindi.txt
+Mitali's slip: no finite number of bits a byte by the chances of hindi.txt: 3 bytes never seen there, telegram.txt

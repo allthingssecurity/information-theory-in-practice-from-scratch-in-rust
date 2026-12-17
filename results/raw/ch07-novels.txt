@@ -1,0 +1,24 @@
+# command: cargo run -q --release -- xent --order 0 data/hindi.txt data/english.txt; xent --order 0 data/english.txt data/hindi.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+model: chapter 6's, no bytes known, after reading data/hindi.txt, 1106879 bytes; fixed: it learns nothing from the text
+text: data/english.txt, 737914 bytes
+coded with the model's chances: 9971822 binary digits; the surprises add to 9971821.2 bits
+cross-entropy: 13.514 bits a byte (the text by the model's chances)
+entropy:       4.529 bits a byte (the text by its own shares); coded with its own counts: 3341903 binary digits
+KL divergence: 8.985 bits a byte (the extra: cross-entropy − entropy); in digits, (9971822 − 3341903) / 737914 = 8.985
+read back: 737914 bytes, the same as the text
+Mitali's slip: 13.514 bits a byte (cross-entropy, the chances of hindi.txt, order 0, fixed), english.txt, 737914 bytes; 8.985 above its entropy (KL divergence)
+
+model: chapter 6's, no bytes known, after reading data/english.txt, 737914 bytes; fixed: it learns nothing from the text
+text: data/hindi.txt, 1106879 bytes
+coded with the model's chances: 16267362 binary digits; the surprises add to 16267361.3 bits
+cross-entropy: 14.697 bits a byte (the text by the model's chances)
+entropy:       3.586 bits a byte (the text by its own shares); coded with its own counts: 3969650 binary digits
+KL divergence: 11.110 bits a byte (the extra: cross-entropy − entropy); in digits, (16267362 − 3969650) / 1106879 = 11.110
+read back: 1106879 bytes, the same as the text
+Mitali's slip: 14.697 bits a byte (cross-entropy, the chances of english.txt, order 0, fixed), hindi.txt, 1106879 bytes; 11.110 above its entropy (KL divergence)

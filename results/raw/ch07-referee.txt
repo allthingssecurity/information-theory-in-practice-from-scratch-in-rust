@@ -1,0 +1,15 @@
+# command: python3 ch07-paying-for-the-wrong-guess/referee.py --lines / --capitals / --order 4 (in code/; Python 3.15.2)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/ch07-paying-for-the-wrong-guess/market.txt (119 bytes, sha256 44f3342ab8d9)
+# input: code/ch07-paying-for-the-wrong-guess/family.txt (146 bytes, sha256 b79c96850454)
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# input: code/ch01-the-price-of-a-word/telegram.txt (64 bytes, sha256 7689975c99a9)
+# date: 2026-12-17
+referee: 8 symbols; entropy 1.750 bits a message (14.000 in all), cross-entropy 2.250 (18.000 in all), KL divergence 0.500 (4.000 in all)
+referee: 8 symbols; entropy 1.750 bits a message (14.000 in all), cross-entropy 2.375 (19.000 in all), KL divergence 0.625 (5.000 in all)
+referee: 63 symbols; entropy 4.004 bits a byte (252.276 in all), cross-entropy 4.644 (292.595 in all), KL divergence 0.640 (40.319 in all)
+referee: order 4, read 664122 bytes, fixed; the held-out 73792 bytes: 135579.6 bits by the same whole-number counts, 1.837 bits a byte
+referee: order 4, read 664122 bytes, fixed; the held-out 110688 bytes: 1635895.1 bits by the same whole-number counts, 14.779 bits a byte
