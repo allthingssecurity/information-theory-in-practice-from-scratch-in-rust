@@ -1,0 +1,127 @@
+# Chapter 3, "The guessing game": the tutor's questions.
+# Try it from code/: cargo run -q --release -- quiz ch03
+# Numbers: code/ch03-the-guessing-game/byhand.py --answers, and
+# results/raw/ch03-*.txt.
+
+id: ch03-1
+ask: In Gopal dadu's register, T came 8 times: 4 times H came next and 4
+  times E. Given that T came just before, how many bits is H's surprise?
+  (Work out p(H | T), the chance of H given T, first.)
+hint: Strike out every row but T's, and count inside the row that is left.
+hint: 4 of the 8 pairs in that row have H.
+hint: 4/8 = 1/2, and one halving takes 1 down to 1/2.
+answer: 1 bit: p(H | T) = 4/8 = 1/2, and log₂ 2 = 1. Not knowing the T, H
+  was 4 of all 16 pairs, 1/4: 2 bits.
+accept: number 1 ±0.005
+from: code/ch03-the-guessing-game/byhand.py
+skill: I can count a chance "given that": strike out the other rows and count in the row that is left.
+
+id: ch03-2
+ask: In Gopal dadu's register of 16 pairs, the row for T (8 pairs) has an
+  average surprise of 1 bit, the row for Q (4 pairs) 0 bits and the row for
+  S (4 pairs) 1 bit. What is the average surprise of the next letter when
+  the letter before it is known?
+hint: It is a weighted average of the three rows' averages.
+hint: Each row weighs by its share of the 16 pairs: 8/16, 4/16 and 4/16.
+hint: 1/2 × 1 + 1/4 × 0 + 1/4 × 1.
+answer: 0.75 bits a letter: 8/16 × 1 + 4/16 × 0 + 4/16 × 1 = 0.75, against
+  2.25 bits when the letter before is not known.
+accept: number 0.75 ±0.005
+from: code/ch03-the-guessing-game/byhand.py
+skill: I can work out the average surprise of a letter with the letter before it known, as a weighted average of the rows.
+
+id: ch03-3
+ask: Counted in the whole novel, the average surprise of a letter with no
+  letters known is 4.098 bits; with one known, 3.305. With two known, will
+  the count give
+  (a) more than 3.305 bits a letter
+  (b) exactly 3.305
+  (c) less than 3.305
+hint: Each row of the table with two letters known is a piece of a row with
+  one letter known.
+hint: Splitting a row can only make each piece's letters as predictable or
+  more.
+answer: (c): 2.573 bits a letter. Counted on the same text, knowing more
+  letters never raises the average; it fell at every step, down to 0.529
+  with nine known.
+accept: choice c
+from: results/raw/ch03-shannon.txt
+skill: I can read taar's table of bits a letter as more letters are known.
+
+id: ch03-4
+ask: After the four letters STAR, the novel has T 11 times, E 5 times and V
+  once. How many bits does the V of STARVE carry there? (three decimals)
+hint: First its share of the row: 1 of 11 + 5 + 1.
+hint: One in 17 lies between one in 16 and one in 32.
+hint: log₂ 17 on a calculator.
+answer: 4.087 bits: V is 1 of the 17 letters after STAR, one in 17, and
+  log₂ 17 = 4.087. The T of START is 11 of 17, only 0.628 bits.
+accept: number 4.087 ±0.005
+from: results/raw/ch03-after-star.txt
+
+id: ch03-5
+ask: The novel counted in Shannon's 27 letters, with two letters known,
+  gives 2.573 bits a letter; Shannon's 1951 table gave 3.1. Rohan says the
+  novel's number is too good, counted on too little text. Counted on the
+  first 90% and tested on the held-out last 10%, what did the number do?
+  (a) it held: few new letters were never seen and the others cost about
+      the same
+  (b) about half the held-out letters were never seen
+  (c) the held-out letters cost twice as many bits
+hint: Look at the row with 2 letters known in the held-out table.
+hint: 26 of 69,419 held-out letters were never seen after their two
+  letters.
+answer: (a): only 26 of 69,419 held-out letters were never seen, and the
+  others cost 2.563 bits a letter against 2.575 on the training text. The
+  number is fair for this novel; it is lower than Shannon's because the text
+  is a different one, and Shannon called his own F3 less reliable.
+accept: choice a
+from: results/raw/ch03-heldout.txt
+
+id: ch03-6
+ask: With nine letters known, counted on the first 90% of the novel, the
+  training text gives 0.511 bits a letter. On the held-out last 10%, what
+  share of the letters had never been seen after their nine letters?
+  (a) under 1 in 100
+  (b) about 1 in 10
+  (c) about half
+hint: The more letters known, the more of new text falls outside the
+  counts.
+hint: 34,529 of 69,419.
+answer: (c): 34,529 of 69,419 held-out letters, about half, were never seen
+  after their nine letters, so the counts give them no finite surprise.
+  0.511 was too good: overfitting.
+accept: choice c
+from: results/raw/ch03-heldout.txt
+skill: I can test counts on held-out text and say when a number is too good.
+
+id: ch03-7
+ask: Why is the number taar counts on the same text it is scored on too
+  good when many letters are known? Answer in one line.
+hint: Think of a reader who knows the novel's first sentence by heart.
+hint: With nine letters known, most rows of the table were seen only once
+  or twice.
+answer: The counts were made from the very letters they score, so they
+  have seen every letter after its context; new text has many contexts and
+  letters they never saw. That is overfitting.
+accept: words same text|seen|memor|by heart|never seen|new text|held-out|held out|overfit|counted on|fitted|only once
+from: results/raw/ch03-heldout.txt
+
+id: ch03-8
+ask: What is held-out text? Answer in one line.
+hint: The book's rule splits every text in two.
+hint: One part makes the counts; the other is never counted.
+answer: The last 10% of a text, kept aside and never counted, so the counts
+  made from the first 90% (the training text) can be tested on letters they
+  have not seen.
+accept: words kept aside|not counted|never counted|last 10|test|not seen|unseen|set aside|aside
+from: code/data/README.md
+
+id: ch03-9
+ask: Shannon's 27-letter alphabet is A to Z and the space. If all 27 were
+  equally likely, how many bits would a letter carry? (three decimals)
+hint: 16 < 27 < 32, so between 4 and 5.
+hint: log₂ 27 on a calculator.
+answer: 4.755 bits: log₂ 27 = 4.755. Shannon's table prints it as 4.76.
+accept: number 4.755 ±0.005
+from: code/ch03-the-guessing-game/byhand.py

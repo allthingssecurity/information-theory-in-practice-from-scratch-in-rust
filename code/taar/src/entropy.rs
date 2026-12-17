@@ -7,6 +7,7 @@
 //!   taar entropy --chars FILE      each character, as UTF-8 stores it
 //!   taar entropy --lines FILE      each different line is one message
 //!   taar entropy [...] TEXT MSG    then MSG's bits by TEXT's chances
+//!   taar entropy --order K ...     with K letters known (chapter 3)
 
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -269,6 +270,10 @@ fn bits_of(
 /// `taar entropy ...`
 pub fn main(args: &[String]) -> Result<(), String> {
     let a: Vec<&str> = args.iter().map(String::as_str).collect();
+    // chapter 3: the average surprise with the letters before known
+    if a.contains(&"--order") {
+        return crate::context::orders(&a);
+    }
     let (unit, rest) = match a.as_slice() {
         ["--capitals", rest @ ..] => (Unit::Capital, rest),
         ["--chars", rest @ ..] => (Unit::Char, rest),

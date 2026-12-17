@@ -1,0 +1,21 @@
+# command: cargo run -q --release -- entropy --order 9 --letters --held-out data/english.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+counted: data/english.txt, 737914 bytes as 692488 letters (Shannon's 27: A to Z and the space)
+training text: the first 90%, 623069 letters
+held-out text: the last 10%, 69419 letters
+known  training text  held-out: never seen  the others
+    0     4.097 bits            0 of 69419  4.106 bits
+    1     3.303 bits            1 of 69419  3.317 bits
+    2     2.575 bits           26 of 69419  2.563 bits
+    3     1.940 bits          287 of 69419  1.940 bits
+    4     1.565 bits         1431 of 69419  1.583 bits
+    5     1.311 bits         4601 of 69419  1.343 bits
+    6     1.093 bits        10092 of 69419  1.151 bits
+    7     0.881 bits        17519 of 69419  0.964 bits
+    8     0.678 bits        26124 of 69419  0.789 bits
+    9     0.511 bits        34529 of 69419  0.656 bits
+Mitali's slip: 9 letters known: 0.511 bits a letter on the training text of english.txt; on the held-out text, 34529 of 69419 letters never seen

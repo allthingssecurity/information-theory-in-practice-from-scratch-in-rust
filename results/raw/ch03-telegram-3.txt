@@ -1,0 +1,79 @@
+# command: cargo run -q --release -- guess --order 3 --from data/english.txt ch01-the-price-of-a-word/telegram.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/ch01-the-price-of-a-word/telegram.txt (64 bytes, sha256 7689975c99a9)
+# date: 2026-12-17
+counted: data/english.txt, 737914 bytes (a and A as one), up to 3 letters known
+message: ch01-the-price-of-a-word/telegram.txt, 63 bytes
+  #  known   letter     seen       of  guess  surprise
+  1  ""      M         15378   737914     14  5.585 bits
+  2  "M"     A          1973    15378      2  2.962 bits
+  3  "MA"    N           621     1973      1  1.668 bits
+  4  "MAN"   Y           121      621      3  2.360 bits
+  5  "ANY"   space       364      568      1  0.642 bits
+  6  "NY_"   H            15      394     12  4.715 bits
+  7  "Y_H"   A           210      443      1  1.077 bits
+  8  "_HA"   P           196     2763      4  3.817 bits
+  9  "HAP"   P           235      421      1  0.841 bits
+ 10  "APP"   Y            96      499      2  2.378 bits
+ 11  "PPY"   space        59       96      1  0.702 bits
+ 12  "PY_"   R             1       61     16  5.931 bits
+ 13  "Y_R"   E           159      200      1  0.331 bits
+ 14  "_RE"   T           116     1690      6  3.865 bits
+ 15  "RET"   U           109      254      1  1.221 bits
+ 16  "ETU"   R           109      115      1  0.077 bits
+ 17  "TUR"   N           196      450      1  1.199 bits
+ 18  "URN"   S             4      327      8  6.353 bits
+ 19  "RNS"   space         6       12      1  1.000 bits
+ 20  "NS_"   O            79      408      1  2.369 bits
+ 21  "S_O"   F           511      804      1  0.654 bits
+ 22  "_OF"   space      3343     3929      1  0.233 bits
+ 23  "OF_"   T           764     3515      1  2.202 bits
+ 24  "F_T"   H           785      885      1  0.173 bits
+ 25  "_TH"   E          6286     9339      1  0.571 bits
+ 26  "THE"   space      4164     8237      1  0.984 bits
+ 27  "HE_"   D           339     6907      7  4.349 bits
+ 28  "E_D"   A           112      635      4  2.503 bits
+ 29  "_DA"   Y           157      831      2  2.404 bits
+ 30  "DAY"   space       106      254      1  1.261 bits
+ 31  "AY_"   S            33      600      8  4.184 bits
+ 32  "Y_S"   T            45      484      7  3.427 bits
+ 33  "_ST"   O            50      501      4  3.325 bits
+ 34  "STO"   P            13      157      5  3.594 bits
+ 35  "TOP"   space         5       16      2  1.678 bits
+ 36  "OP_"   1             0       12      -  never seen
+ 37  "P_1"   5             0        0      -  never seen
+ 38  "_15"   space         0        5      -  never seen
+ 39  "15_"   T             0        0      -  never seen
+ 40  "5_T"   O             0        0      -  never seen
+ 41  "_TO"   D             0     4637      -  never seen
+ 42  "TOD"   A             0        1      -  never seen
+ 43  "ODA"   Y             0        0      -  never seen
+ 44  "DAY"   space       106      254      1  1.261 bits
+ 45  "AY_"   S            33      600      8  4.184 bits
+ 46  "Y_S"   T            45      484      7  3.427 bits
+ 47  "_ST"   O            50      501      4  3.325 bits
+ 48  "STO"   P            13      157      5  3.594 bits
+ 49  "TOP"   space         5       16      2  1.678 bits
+ 50  "OP_"   B             0       12      -  never seen
+ 51  "P_B"   L             1        5      3  2.322 bits
+ 52  "_BL"   E            12       63      3  2.392 bits
+ 53  "BLE"   S            22      788      6  5.163 bits
+ 54  "LES"   S           185      283      1  0.613 bits
+ 55  "ESS"   I           148     1055      2  2.834 bits
+ 56  "SSI"   N            58      374      3  2.689 bits
+ 57  "SIN"   G           251      469      1  0.902 bits
+ 58  "ING"   S           220     4080      4  4.213 bits
+ 59  "NGS"   space       131      236      1  0.849 bits
+ 60  "GS_"   D             2      132     13  6.044 bits
+ 61  "S_D"   A            72      321      2  2.157 bits
+ 62  "_DA"   D             0      831      -  never seen
+ 63  "DAD"   U             0        0      -  never seen
+text:     MANY HAPPY RETURNS OF THE DAY STOP 15 TODAY STOP BLESSINGS DADU
+guessed:  MA-Y-H-P-Y-R-T---S--------DAY-STOP_15_TODAY-STOP_BLES-IN-S-DADU
+never:                                       ^^^^^^^^      ^           ^^
+first guess right: 22 of 63 (-); never seen after the letters before them: 11 (^)
+Mitali's slip: the guessing game, up to 3 letters known, counted from english.txt (737914 bytes)
+The telegram: 63 bytes; 52 guessed, 128.281 bits; 11 never seen: no finite number of bits

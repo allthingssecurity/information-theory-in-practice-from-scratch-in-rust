@@ -1,0 +1,25 @@
+# command: printf 'GOPAL DADU' | cargo run -q --release -- guess --order 2 --from data/english.txt - (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+counted: data/english.txt, 737914 bytes (a and A as one), up to 2 letters known
+message: the keyboard or a pipe, 10 bytes
+  #  known   letter     seen       of  guess  surprise
+  1  ""      G         10588   737914     20  6.123 bits
+  2  "G"     O           563    10588      7  4.233 bits
+  3  "GO"    P             0      563      -  never seen
+  4  "OP"    A             0      643      -  never seen
+  5  "PA"    L            33     1029      6  4.963 bits
+  6  "AL"    space       410     3015      2  2.878 bits
+  7  "L_"    D            56     2239     14  5.321 bits
+  8  "_D"    A           831     3551      3  2.095 bits
+  9  "DA"    D             0     1089      -  never seen
+ 10  "AD"    U             8     2523     15  8.301 bits
+text:     GOPAL DADU
+guessed:  GOPAL_DADU
+never:      ^^    ^
+first guess right: 0 of 10 (-); never seen after the letters before them: 3 (^)
+Mitali's slip: the guessing game, up to 2 letters known, counted from english.txt (737914 bytes)
+The message: 10 bytes; 7 guessed, 33.915 bits; 3 never seen: no finite number of bits

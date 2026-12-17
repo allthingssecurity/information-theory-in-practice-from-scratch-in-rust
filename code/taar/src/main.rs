@@ -15,6 +15,11 @@ const COMMANDS: &[(&str, &str, Run)] = &[
         taar::entropy::main,
     ),
     (
+        "guess",
+        "the next letter, given the letters before it (chapter 3)",
+        taar::context::main,
+    ),
+    (
         "quiz",
         "the chapter's questions, offline: taar quiz ch01",
         taar::quiz::main,

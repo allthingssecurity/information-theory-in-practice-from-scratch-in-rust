@@ -1,0 +1,13 @@
+# command: cargo run -q --release -- guess --after STAR data/english.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+counted: data/english.txt, 737914 bytes (a and A as one)
+after STAR: 17 times; the letter that came next:
+  seen  share         one in  surprise     next
+    11  11/17          1.545  0.628 bits   T
+     5  5/17           3.400  1.766 bits   E
+     1  1/17          17.000  4.087 bits   V
+Mitali's slip: the letter after STAR, counted from english.txt: 3 different, 1.166 bits on average

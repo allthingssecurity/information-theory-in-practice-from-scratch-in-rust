@@ -1,0 +1,19 @@
+# command: cargo run -q --release -- entropy --order 9 --letters data/english.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+counted: data/english.txt, 737914 bytes as 692488 letters (Shannon's 27: A to Z and the space)
+known     rows  bits a letter
+    0        1  4.098
+    1       27  3.305
+    2      490  2.573
+    3     3934  1.941
+    4    16137  1.570
+    5    46555  1.321
+    6   100866  1.109
+    7   173482  0.900
+    8   257960  0.698
+    9   342727  0.529
+Mitali's slip: 0.529 bits a letter with 9 letters known (order-9 entropy), english.txt in Shannon's 27 letters, 692488 letters

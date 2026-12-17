@@ -1,0 +1,43 @@
+# command: cargo run -q --release -- guess --after T data/english.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+counted: data/english.txt, 737914 bytes (a and A as one)
+after T: 49335 times; the letter that came next:
+  seen  share         one in  surprise     next
+ 14474  14474/49335    3.409  1.769 bits   H
+ 11208  11208/49335    4.402  2.138 bits   space
+  5402  5402/49335     9.133  3.191 bits   O
+  4643  4643/49335    10.626  3.409 bits   E
+  3460  3460/49335    14.259  3.834 bits   I
+  1603  1603/49335    30.777  4.944 bits   A
+  1222  1222/49335    40.372  5.335 bits   T
+  1003  1003/49335    49.187  5.620 bits   ,
+  1000  1000/49335    49.335  5.625 bits   R
+   816  816/49335     60.460  5.918 bits   newline
+   803  803/49335     61.438  5.941 bits   Y
+   789  789/49335     62.529  5.966 bits   U
+   732  732/49335     67.398  6.075 bits   L
+   551  551/49335     89.537  6.484 bits   .
+   542  542/49335     91.024  6.508 bits   S
+   256  256/49335    192.715  7.590 bits   W
+   163  163/49335    302.669  8.242 bits   ;
+   104  104/49335    474.375  8.890 bits   C
+    93  93/49335     530.484  9.051 bits   F
+    76  76/49335     649.145  9.342 bits   N
+    71  71/49335     694.859  9.441 bits   M
+    68  68/49335     725.515  9.503 bits   _
+    68  68/49335     725.515  9.503 bits   byte 226
+    44  44/49335    1121.250  10.131 bits   -
+    43  43/49335    1147.326  10.164 bits   ?
+    37  37/49335    1333.378  10.381 bits   Z
+    27  27/49335    1827.222  10.835 bits   :
+    24  24/49335    2055.625  11.005 bits   !
+     8  8/49335     6166.875  12.590 bits   byte 195
+     2  2/49335     24667.500  14.590 bits   )
+     1  1/49335     49335.000  15.590 bits   B
+     1  1/49335     49335.000  15.590 bits   D
+     1  1/49335     49335.000  15.590 bits   P
+Mitali's slip: the letter after T, counted from english.txt: 33 different, 3.186 bits on average

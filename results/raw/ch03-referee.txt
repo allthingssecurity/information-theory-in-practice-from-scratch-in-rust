@@ -1,0 +1,29 @@
+# command: python3 ch03-the-guessing-game/referee.py [--letters] [--held-out] K FILE (in code/; Python 3.15.2)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# date: 2026-12-17
+python3: data/english.txt, 0 letters known: 4.098 bits a letter
+python3: data/english.txt, 1 letter known: 3.305 bits a letter
+python3: data/english.txt, 2 letters known: 2.573 bits a letter
+python3: data/english.txt, 3 letters known: 1.941 bits a letter
+python3: data/english.txt, 0 letters known: 4.097 bits a letter on the first 90%; held-out: 0 of 69419 never seen, the others 4.106 bits a letter
+python3: data/english.txt, 1 letter known: 3.303 bits a letter on the first 90%; held-out: 1 of 69419 never seen, the others 3.317 bits a letter
+python3: data/english.txt, 2 letters known: 2.575 bits a letter on the first 90%; held-out: 26 of 69419 never seen, the others 2.563 bits a letter
+python3: data/english.txt, 3 letters known: 1.940 bits a letter on the first 90%; held-out: 287 of 69419 never seen, the others 1.940 bits a letter
+python3: data/english.txt, 4 letters known: 1.565 bits a letter on the first 90%; held-out: 1431 of 69419 never seen, the others 1.583 bits a letter
+python3: data/english.txt, 5 letters known: 1.311 bits a letter on the first 90%; held-out: 4601 of 69419 never seen, the others 1.343 bits a letter
+python3: data/english.txt, 6 letters known: 1.093 bits a letter on the first 90%; held-out: 10092 of 69419 never seen, the others 1.151 bits a letter
+python3: data/english.txt, 7 letters known: 0.881 bits a letter on the first 90%; held-out: 17519 of 69419 never seen, the others 0.964 bits a letter
+python3: data/english.txt, 8 letters known: 0.678 bits a letter on the first 90%; held-out: 26124 of 69419 never seen, the others 0.789 bits a letter
+python3: data/english.txt, 9 letters known: 0.511 bits a letter on the first 90%; held-out: 34529 of 69419 never seen, the others 0.656 bits a letter
+python3: data/english.txt, 0 bytes known: 4.529 bits a byte
+python3: data/english.txt, 1 byte known: 3.489 bits a byte
+python3: data/english.txt, 2 bytes known: 2.644 bits a byte
+python3: data/english.txt, 3 bytes known: 1.972 bits a byte
+python3: data/hindi.txt, 0 bytes known: 3.586 bits a byte
+python3: data/hindi.txt, 1 byte known: 1.918 bits a byte
+python3: data/hindi.txt, 2 bytes known: 1.705 bits a byte
+python3: data/hindi.txt, 3 bytes known: 1.409 bits a byte

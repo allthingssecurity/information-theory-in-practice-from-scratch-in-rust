@@ -1,0 +1,35 @@
+# command: cargo run -q --release -- guess --after TH data/english.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+counted: data/english.txt, 737914 bytes (a and A as one)
+after TH: 14474 times; the letter that came next:
+  seen  share         one in  surprise     next
+  8237  8237/14474     1.757  0.813 bits   E
+  2004  2004/14474     7.223  2.853 bits   A
+  1533  1533/14474     9.442  3.239 bits   space
+  1256  1256/14474    11.524  3.527 bits   I
+   703  703/14474     20.589  4.364 bits   O
+   224  224/14474     64.616  6.014 bits   ,
+   149  149/14474     97.141  6.602 bits   R
+   109  109/14474    132.789  7.053 bits   newline
+    64  64/14474     226.156  7.821 bits   .
+    42  42/14474     344.619  8.429 bits   byte 226
+    34  34/14474     425.706  8.734 bits   U
+    31  31/14474     466.903  8.867 bits   ;
+    26  26/14474     556.692  9.121 bits   S
+    10  10/14474    1447.400  10.499 bits   -
+    10  10/14474    1447.400  10.499 bits   L
+     9  9/14474     1608.222  10.651 bits   D
+     9  9/14474     1608.222  10.651 bits   Y
+     6  6/14474     2412.333  11.236 bits   F
+     4  4/14474     3618.500  11.821 bits   !
+     4  4/14474     3618.500  11.821 bits   H
+     3  3/14474     4824.667  12.236 bits   :
+     3  3/14474     4824.667  12.236 bits   W
+     2  2/14474     7237.000  12.821 bits   _
+     1  1/14474     14474.000  13.821 bits   ?
+     1  1/14474     14474.000  13.821 bits   byte 195
+Mitali's slip: the letter after TH, counted from english.txt: 25 different, 2.096 bits on average

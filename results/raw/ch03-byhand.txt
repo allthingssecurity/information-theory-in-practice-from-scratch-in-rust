@@ -1,0 +1,53 @@
+# command: python3 code/ch03-the-guessing-game/byhand.py --answers (Python 3.15.2)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# date: 2026-12-17
+§3.1 T is one dash: 3 units; V is dot dot dot dash: 1 + 1 + 1 + 1 + 1 + 1 + 3 = 9 units
+§3.2 Shannon's subject: 79 of 102 right at the first guess = 77.5%; 89 of 129 = 69%
+§3.3 the register: 16 pairs; rows T 8, Q 4, S 4
+§3.3 the letter after, all rows together: H 4/16 = 1/4, E 4/16 = 1/4, U 4/16 = 1/4, T 2/16 = 1/8, O 2/16 = 1/8
+§3.3 given that T came before: H 4/8 = 1/2, E 4/8 = 1/2
+§3.3 p(H | T) = 1/2: surprise log₂ 2 = 1.000 bit; without T known, H is 4/16 = 1/4: 2.000 bits
+§3.3 p(U | Q) = 4/4 = 1: surprise 0.000 bits
+§3.3 after STAR (results/raw/ch03-after-star.txt): 11 + 5 + 1 = 17
+§3.3   T: 11/17 = 0.647, one in 1.545, 0.628 bits
+§3.3   E: 5/17 = 0.294, one in 3.400, 1.766 bits
+§3.3   V: 1/17 = 0.059, one in 17.000, 4.087 bits
+§3.3   the row's average surprise: 1.166 bits
+§3.3 after Q: U 648 of 649: log₂(649/648) = 0.002 bits
+§3.4 the next letter, nothing known: 4/16 × 2.000 + 4/16 × 2.000 + 4/16 × 2.000 + 2/16 × 3.000 + 2/16 × 3.000 = 2.250 bits
+§3.4 row T: 8 pairs, average surprise 1.000 bits
+§3.4 row Q: 4 pairs, average surprise 0.000 bits
+§3.4 row S: 4 pairs, average surprise 1.000 bits
+§3.4 given the letter before: 8/16 × 1.000 + 4/16 × 0.000 + 4/16 × 1.000 = 0.750 bits
+§3.4 knowing the letter before saves 2.250 − 0.750 = 1.500 bits a letter
+§3.4 27 equally likely: 16 < 27 < 32, log₂ 27 = 4.755 bits a letter
+§3.4 0 known (results/raw/ch03-shannon.txt): novel 4.098, Shannon 4.03, difference +0.068
+§3.4 1 known (results/raw/ch03-shannon.txt): novel 3.305, Shannon 3.32, difference -0.015
+§3.4 2 known (results/raw/ch03-shannon.txt): novel 2.573, Shannon 3.1, difference -0.527
+§3.4 3 letters known: novel 1.941 (Shannon had no table for it)
+§3.5 first guess right: 22 of 63 = 35%
+§3.5 the 52 letters guessed: 128.281 bits, 2.467 bits a letter
+§3.5 the same 52 in chapter 1 (each on its own): 292.595 − 70.395 (the 11 never seen) = 222.200 bits, 4.273 bits a letter
+§3.5 saved by the letters before: 222.200 − 128.281 = 93.919 bits
+§3.6 nine letters known: (692,488 − 9) / 342,727 rows = 2.020 letters a row (results/raw/ch03-order9.txt)
+§3.6 nine letters known, counted on the whole novel: 0.529 bits a letter, below Shannon's 0.6 for a person who knew 99
+§3.6 2 letters known: 26 of 69419 held-out letters never seen = 0.04%
+§3.6 3 letters known: 287 of 69419 held-out letters never seen = 0.41%
+§3.6 9 letters known: 34529 of 69419 held-out letters never seen = 49.74%
+§3.7 xz's file of the novel: 215,932 bytes × 8 / 737,914 = 2.341 bits a byte
+§3.7 3 letters known, the novel in its bytes (results/raw/ch03-bytes.txt): 1.972 bits a byte × 737,914 = 181,896 bytes' worth
+-- answers --
+§3.3 G3.1: T comes most (11 of 17); V: log₂ 17 = 4.087 bits, over 4 (16 < 17 < 32)
+§3.4 G3.2: two letters known, the novel 2.573 against Shannon's 3.1: below, by 0.527
+§3.5 G3.3: the letters never seen are the 1 and 5, the TODAY after them (the novel writes to-day), the B after STOP and the end of DADU
+§3.6 G3.4: about half: 34529 of 69419 = 49.7%
+§3.9 3.Y1: p(E | H) = 4/8 = 1/2
+§3.9 3.Y1: after H: 4/8 × 1.000 + 2/8 × 2.000 + 1/8 × 3.000 + 1/8 × 3.000 = 1.750 bits
+§3.9 3.Y2: E after TH: 8,237 of 14,474, one in 1.757, 0.813 bits, against 3.346 on its own (chapter 1): 2.533 bits less
+§3.9 3.Y3: never seen: P after GO, A after OP, D after DA; 7 letters guessed, 33.915 bits (results/raw/ch03-yourturn.txt)
+§quiz ch03-1: p(H | T) = 4/8: 1.000 bit
+§quiz ch03-2: rows T, Q, S: 8/16 × 1 + 4/16 × 0 + 4/16 × 1 = 0.75 bits
+§quiz ch03-4: V after STAR: log₂ 17 = 4.087 bits
+§quiz ch03-9: 27 equally likely letters: log₂ 27 = 4.755 bits
