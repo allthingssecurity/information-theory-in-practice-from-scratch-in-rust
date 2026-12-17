@@ -1,0 +1,20 @@
+# command: cargo run -q --release -- ppl --loss 1.917 --bytes-a-piece 2.2; ppl --loss 2.965 --bytes-a-piece 5.6 (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# date: 2026-12-17
+loss: 1.917 nats a piece
+bits a piece: 1.917 / 0.6931 = 2.766
+perplexity: 2^2.766 = 6.80 a piece
+bytes a piece: 2.200
+bits a byte: 2.766 / 2.200 = 1.257
+perplexity a byte: 2^1.257 = 2.39
+Mitali's slip: 1.257 bits a byte, from 2.766 bits a piece and 2.200 bytes a piece
+
+loss: 2.965 nats a piece
+bits a piece: 2.965 / 0.6931 = 4.278
+perplexity: 2^4.278 = 19.40 a piece
+bytes a piece: 5.600
+bits a byte: 4.278 / 5.600 = 0.764
+perplexity a byte: 2^0.764 = 1.70
+Mitali's slip: 0.764 bits a byte, from 4.278 bits a piece and 5.600 bytes a piece

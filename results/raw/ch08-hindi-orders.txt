@@ -1,0 +1,19 @@
+# command: cargo run -q --release -- ppl --orders 8 data/hindi.txt data/hindi.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# date: 2026-12-17
+models: chapter 6's, each read data/hindi.txt (its first 90%), 996191 bytes, then fixed
+text: data/hindi.txt (its last 10%), 110688 bytes, 43402 characters, 8850 words
+known  bits a byte  perplexity: a byte  a character      a word
+    0        3.588               12.03       568.49  32353790978103
+    1        1.928                3.81        30.21    18144136
+    2        1.718                3.29        20.84     2937179
+    3        1.419                2.67        12.29      220283
+    4        1.334                2.52        10.58      105655
+    5        1.307                2.47        10.08       83588
+    6        1.122                2.18         7.27       16728
+    7        1.070                2.10         6.63       10661
+    8        1.078                2.11         6.72       11402
+Mitali's slip: perplexity 2.10 a byte at 7 bytes known, the lowest of 0 to 8 (1.070 bits a byte), hindi.txt held-out, 110688 bytes

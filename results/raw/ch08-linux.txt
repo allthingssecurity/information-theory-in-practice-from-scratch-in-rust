@@ -1,0 +1,27 @@
+# command: sh code/tools/taar-check.sh; sh code/ch08-what-perplexity-means/run.sh (Linux verification, at tag ch08)
+# machine: aarch64, 4 cores, 7 GiB, Ubuntu 26.04 LTS, Linux 7.0.0-28-generic (aarch64)
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# date: 2026-12-17
+# tag: ch08 = d303e62 "ch08: tag refresh (later fixes, quiz engine)"
+# os: Linux aarch64, kernel 7.0.0-28-generic
+# python: Python 3.14.4
+# referees: gzip 1.14; bzip2, a block-sorting file compressor.  Version 1.0.8, 13-Jul-2019.; xz (XZ Utils) 5.8.3; *** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***
+# timing: measured on one machine with other programs running; a reader's numbers will differ
+
+== sh code/tools/taar-check.sh
+test result: ok. 67 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+taar 0.8.0: builds clean, std only, tests pass (rustc 1.100.1 (20ddd0171 2026-11-25))
+taar-check exit: 0 (5 s)
+
+== sh code/ch08-what-perplexity-means/run.sh
+ch08: all runs match the book (results/raw/ch08-*.txt)
+run.sh exit: 0 (8 s)
+
+== results/raw against the tag (header lines starting '# ' left out)
+ 16 files changed, 19 insertions(+), 19 deletions(-)
+-- results/raw/ch08-test.txt
+-test result: ok. 67 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
++test result: ok. 67 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s

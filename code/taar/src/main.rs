@@ -35,6 +35,11 @@ const COMMANDS: &[(&str, &str, Run)] = &[
         taar::huffman::main,
     ),
     (
+        "ppl",
+        "bits said as a perplexity, per byte, character or word (chapter 8)",
+        taar::ppl::main,
+    ),
+    (
         "quiz",
         "the chapter's questions, offline: taar quiz ch01",
         taar::quiz::main,

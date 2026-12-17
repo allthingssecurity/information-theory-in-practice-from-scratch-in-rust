@@ -1,0 +1,28 @@
+# command: cargo run -q --release -- ppl --order 4 --capitals --show data/english.txt ch01-the-price-of-a-word/telegram.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/ch01-the-price-of-a-word/telegram.txt (64 bytes, sha256 7689975c99a9)
+# date: 2026-12-17
+model: chapter 6's, up to 4 bytes known, after reading data/english.txt, a and A as one, 737914 bytes; fixed
+text: ch01-the-price-of-a-word/telegram.txt, 63 bytes
+the surprises add to 209.478 bits: 3.325 bits a byte, 2.305 nats (the cross-entropy)
+  #  word                bytes  bits
+  1  MANY_                  5   12.943
+  2  HAPPY_                 6   12.398
+  3  RETURNS_               8   16.604
+  4  OF_                    3    2.529
+  5  THE_                   4    3.309
+  6  DAY_                   4    8.963
+  7  STOP_                  5   15.846
+  8  15_                    3   27.350
+  9  TODAY_                 6   34.448
+ 10  STOP_                  5   15.846
+ 11  BLESSINGS_            10   25.789
+ 12  DADU                   4   33.452
+cut into       pieces  bytes a piece  bits a piece  perplexity
+bytes              63          1.000         3.325       10.02
+characters         63          1.000         3.325       10.02
+words              12          5.250        17.457      179920
+Mitali's slip: perplexity 10.02 a byte, 10.02 a character, 179920 a word (the same 209.478 bits), telegram.txt, 63 bytes

@@ -1,0 +1,51 @@
+# command: cargo run -q --release -- quiz ch08 --key (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/quiz/ch08.txt (5475 bytes, sha256 8d5b4452bf4f)
+# date: 2026-12-17
+**ch08-1.** A model spends 4 bits a byte on a text. What is its perplexity a byte?
+
+16 a byte: 2^4 = 16. Spending 4 bits a byte is as hard as choosing among 16 equally likely bytes every time.
+
+**ch08-2.** A report says perplexity 8 a token. How many bits a token is that?
+
+3 bits a token: 8 → 4 → 2 → 1 is three halvings, and 2^3 = 8.
+
+**ch08-3.** A model spends 2 bits a byte, and the text's words are 5 bytes long on average. What is its perplexity a word?
+
+1024 a word: 2 × 5 = 10 bits a word, and 2^10 = 1,024. Its perplexity a byte is 2^2 = 4, and 4^5 = 1,024 too: a perplexity converts by a power, not by multiplying.
+
+**ch08-4.** Gopal dadu's spike of 20 forms has 5 different messages and an entropy of 1.671 bits a form. As how many equally likely forms is that? (two decimals)
+
+3.18 equally likely forms: 2^1.671 = 3.18. The spike has 5 messages, but ARRIVED SAFELY is 12 of 20, so a form is as hard to guess as one of 3.18 equal ones, a number that counts nothing on the spike.
+
+**ch08-5.** One model, the Hindi held-out text, the same 147,695 bits. Reported per byte, per character and per word, which perplexity is largest?
+  (a) per byte
+  (b) per character
+  (c) per word
+
+(c) per word: 16.689 bits a word, perplexity 105,655, against 10.58 a character and 2.52 a byte (results/raw/ch08-hindi.txt). A Hindi word is 12.5 bytes.
+
+**ch08-6.** On the English held-out text, the byte counts with nothing known have perplexity 23.85 a byte; the word model has 78.25 a token. Rohan says the byte counts are better. Which spends fewer bits a byte?
+  (a) the byte counts
+  (b) the word model
+  (c) they spend the same
+
+(b) the word model: 2.501 bits a byte against 4.576 (results/raw/ch08-words.txt, ch08-orders.txt). Its perplexity is larger because each of its pieces is bigger.
+
+**ch08-7.** In one line: why can two models whose tokenizers cut text differently not be compared by perplexity?
+
+Because each perplexity is per token, and their tokens hold different numbers of bytes; divide the bits by the same text's bytes (bits a byte) to compare them.
+
+**ch08-8.** The model with up to 4 bytes known has perplexity 3.57 a byte on the English held-out text. Say in one line what 3.57 means.
+
+Each byte cost as many bits as picking one of 3.57 equally likely bytes would: as hard as choosing among 3.57 equal choices, every byte.
+
+**ch08-9.** On the English held-out text, the fixed model's perplexity a byte is 3.48 with 5 bytes known. With 8 bytes known, will it be
+  (a) lower than 3.48
+  (b) about the same
+  (c) higher than 3.48
+
+(c) higher: 4.20 a byte with 8 bytes known (2.070 bits), against 3.48 at 5 (results/raw/ch08-orders.txt). Thin rows pay the escape on new text.
+

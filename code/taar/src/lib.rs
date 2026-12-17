@@ -17,8 +17,10 @@
 //! that learns the counts of what came before as it goes, at both ends
 //! (`model`). Chapter 7 codes a text with chances counted from something
 //! else and measures what that costs: the cross-entropy and the KL
-//! divergence, in bits and in nats (`xent`). It is learning code: not audited, and not meant for anyone's
-//! real data.
+//! divergence, in bits and in nats (`xent`). Chapter 8 says those bits as a
+//! perplexity, a number of equally likely choices, per byte, per character
+//! and per word, and converts one into another (`ppl`). It is learning
+//! code: not audited, and not meant for anyone's real data.
 
 #![forbid(unsafe_code)]
 
@@ -28,6 +30,7 @@ pub mod data;
 pub mod entropy;
 pub mod huffman;
 pub mod model;
+pub mod ppl;
 pub mod quiz;
 pub mod surprise;
 pub mod xent;

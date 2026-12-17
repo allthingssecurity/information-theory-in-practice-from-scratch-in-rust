@@ -1,0 +1,13 @@
+# command: python3 ch08-what-perplexity-means/referee.py --cuts / --words; tail -c N TEXT | env LC_ALL=C wc -w (in code/; Python 3.15.2)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# date: 2026-12-17
+referee: data/english.txt held-out: 73792 bytes, 72760 characters, 12893 words
+referee: data/hindi.txt held-out: 110688 bytes, 43402 characters, 8850 words
+referee: word model, 263710 tokens counted, 7056 different; held-out 29340 tokens, 248 new; 184554.529 bits, 2.501 bits a byte, 6.290 bits a token
+referee: word model, 175010 tokens counted, 9155 different; held-out 19409 tokens, 727 new; 166166.727 bits, 1.501 bits a byte, 8.561 bits a token
+wc -w, english.txt held-out: 12893
+wc -w, hindi.txt held-out: 8850

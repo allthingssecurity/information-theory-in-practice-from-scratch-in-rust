@@ -1,0 +1,14 @@
+# command: cargo run -q --release -- ppl --order 4 --held-out data/english.txt data/english.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+model: chapter 6's, up to 4 bytes known, after reading data/english.txt (its first 90%), 664122 bytes; fixed
+text: data/english.txt (its last 10%, the held-out text), 73792 bytes
+the surprises add to 135579.586 bits: 1.837 bits a byte, 1.274 nats (the cross-entropy)
+cut into       pieces  bytes a piece  bits a piece  perplexity
+bytes           73792          1.000         1.837        3.57
+characters      72760          1.014         1.863        3.64
+words           12893          5.723        10.516        1464
+Mitali's slip: perplexity 3.57 a byte, 3.64 a character, 1464 a word (the same 135579.586 bits), english.txt held-out, 73792 bytes

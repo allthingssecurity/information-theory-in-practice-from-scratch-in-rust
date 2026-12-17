@@ -1,0 +1,94 @@
+# command: python3 code/ch08-what-perplexity-means/byhand.py --answers (Python 3.15.2)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# date: 2026-12-17
+§8.1 8 equally likely greetings: 8 → 4 → 2 → 1, three halvings, log₂ 8 = 3 bits
+§8.1 back the other way: 1 → 2 → 4 → 8, three doublings, 2^3 = 8
+§8.1 43 messages on the chart: 32 < 43 < 64, log₂ 43 = 5.426 bits
+§8.1 half a doubling: 2^0.5 = 1.414, since 1.414 × 1.414 = 1.999
+§8.1 two doublings and half of one more: 2^2.5 = 2 × 2 × 1.414 = 5.66 (a calculator: 5.657), between 2^2 = 4 and 2^3 = 8
+§8.1 five doublings and 0.426 of one more: 2^5.426 = 32 × 2^0.426 = 32 × 1.344 = 43
+§8.1 the spike of 20, 1.671 bits a form (chapter 2): 2^1 = 2 < 2^1.671 < 2^2 = 4; 2^1.671 = 3.18
+§8.1 the clean day of 16, 1.875 bits a form: 2^1.875 = 3.67
+§8.1 a certain message, 0 bits: 2^0 = 1; every one of 5 forms alike, log₂ 5 = 2.322 bits: 2^2.322 = 5
+§8.2 the family's day by its own book, 1.750 bits a form: 2^1.75 = 3.36; by the merchants' book, 2.250: 2^2.25 = 4.76 (results/raw/ch07-family.txt)
+§8.2 half a bit more multiplies the perplexity by 2^0.5 = 1.414; 2^1.75 × 2^0.5 = 2^2.25 = 4.76
+§8.2 a model that read nothing: 8 bits a byte, 2^8 = 256; in nats, e^5.545 = e^5 × e^0.545 = 148.41 × 1.725 = 256
+§8.2 chapter 7's held-out loss, 1.274 nats = 1.837 bits a byte: 2^(135579.586 / 73792) = 3.57 (results/raw/ch08-wall.txt, ch08-english.txt)
+§8.2 two pieces at chances 1/2 and 1/8: 1 + 3 = 4 bits, 2 bits a piece, 2^2 = 4: as if each had a chance of 1/4
+§8.2 the plain average of the chances, (1/2 + 1/8) / 2 = 0.3125 = 5/16, would say 1 / (5/16) = 3.2: not the same
+§8.2 the two chances multiplied: 1/2 × 1/8 = 1/16 = 1/4 × 1/4
+§8.3 0 bytes known: 2^4.576 = 23.85 a byte (results/raw/ch08-orders.txt)
+§8.3 1 bytes known: 2^3.505 = 11.35 a byte (results/raw/ch08-orders.txt)
+§8.3 2 bytes known: 2^2.677 = 6.40 a byte (results/raw/ch08-orders.txt)
+§8.3 3 bytes known: 2^2.081 = 4.23 a byte (results/raw/ch08-orders.txt)
+§8.3 4 bytes known: 2^1.837 = 3.57 a byte (results/raw/ch08-orders.txt)
+§8.3 5 bytes known: 2^1.799 = 3.48 a byte (results/raw/ch08-orders.txt)
+§8.3 6 bytes known: 2^1.862 = 3.64 a byte (results/raw/ch08-orders.txt)
+§8.3 7 bytes known: 2^1.961 = 3.89 a byte (results/raw/ch08-orders.txt)
+§8.3 8 bytes known: 2^2.070 = 4.20 a byte (results/raw/ch08-orders.txt)
+§8.3 0 bytes known against the 96 bytes of chapter 2: log₂ 96 = 6.585, 2^4.576 = 23.85
+§8.3 5 bytes known: 1 / 3.48 = 0.287, the typical chance of the byte that came
+§8.4 English held-out by bytes: 135579.586 / 73792 = 1.837 bits a piece, 2^1.837 = 3.57 (73792 / 73792 = 1.000 bytes a piece; results/raw/ch08-english.txt)
+§8.4 English held-out by characters: 135579.586 / 72760 = 1.863 bits a piece, 2^1.863 = 3.64 (73792 / 72760 = 1.014 bytes a piece; results/raw/ch08-english.txt)
+§8.4 English held-out by words: 135579.586 / 12893 = 10.516 bits a piece, 2^10.516 = 1,464 (73792 / 12893 = 5.723 bytes a piece; results/raw/ch08-english.txt)
+§8.4 Hindi held-out by bytes: 147695.202 / 110688 = 1.334 bits a piece, 2^1.334 = 2.52 (110688 / 110688 = 1.000 bytes a piece; results/raw/ch08-hindi.txt)
+§8.4 Hindi held-out by characters: 147695.202 / 43402 = 3.403 bits a piece, 2^3.403 = 10.58 (110688 / 43402 = 2.550 bytes a piece; results/raw/ch08-hindi.txt)
+§8.4 Hindi held-out by words: 147695.202 / 8850 = 16.689 bits a piece, 2^16.689 = 105,655 (110688 / 8850 = 12.507 bytes a piece; results/raw/ch08-hindi.txt)
+§8.4 bits a word = bits a byte × bytes a word: (147695.202 / 110688) × (110688 / 8850) = 147695.202 / 8850 = 16.689: the bytes cancel
+§8.4 a Hindi word: 12.507 bytes / 2.550 bytes a character = 4.9 characters, its space included; 2.55 × 4.9 = 12.5 bytes
+§8.4 perplexity a word over perplexity a byte: 105,655 / 2.52 = 41,910
+§8.4 Rohan's product, 2.52 × 12.51 = 31.5: not a perplexity of anything
+§8.4 a tiny case: 2 bits a byte is 2^2 = 4 a byte; 5 bytes a word is 10 bits a word, 2^10 = 1024, and 4^5 = 1024
+§8.5 THE DAY THE: tokens THE, space, DAY, space, THE: 5 tokens of 3 kinds; each kind's count over 5 + 3 = 8 parts
+§8.5 THE 2/8 = 1/4: 2 bits; space 2/8: 2 bits; DAY 1/8: 3 bits
+§8.5 a new token: the escape, 3/8: log₂(8/3) = 1.415 bits, then its spelling, byte by byte
+§8.5 the word model, English: 184554.529 / 29340 tokens = 6.290 bits a token, 2^6.290 = 78.25; / 73792 bytes = 2.501 bits a byte, 2^2.501 = 5.66 (results/raw/ch08-words.txt)
+§8.5 its tokens: 73792 / 29340 = 2.515 bytes a token
+§8.5 the byte counts, nothing known: 4.576 bits a byte, perplexity 23.85 a byte
+§8.5 in bits a byte: 4.576 − 2.501 = 2.075 fewer for the word model, 45% fewer
+§8.5 the byte counts per word-model token: 4.576 × 2.515 = 11.509 bits, 2^11.509 = 2,914, against the word model's 78.25
+§8.5 against 4 bytes known: 2.501 − 1.837 = 0.664 bits a byte; the perplexities 78.25 a token and 3.57 a byte
+§8.5 the word model, Hindi: 166166.727 / 110688 = 1.501 bits a byte against 3.588 for the byte counts; perplexity 377.67 a token against 12.03 a byte
+§8.6 MANY: 12.943 bits, 2^12.943 = 7,875 (results/raw/ch08-telegram.txt)
+§8.6 HAPPY: 12.398 bits, 2^12.398 = 5,397 (results/raw/ch08-telegram.txt)
+§8.6 RETURNS: 16.604 bits, 2^16.604 = 99,610 (results/raw/ch08-telegram.txt)
+§8.6 OF: 2.529 bits, 2^2.529 = 5.77 (results/raw/ch08-telegram.txt)
+§8.6 THE: 3.309 bits, 2^3.309 = 9.91 (results/raw/ch08-telegram.txt)
+§8.6 DAY: 8.963 bits, 2^8.963 = 499.04 (results/raw/ch08-telegram.txt)
+§8.6 STOP: 15.846 bits, 2^15.846 = 58,901 (results/raw/ch08-telegram.txt)
+§8.6 15: 27.350 bits, 2^27.350 = 171,068,632 (results/raw/ch08-telegram.txt)
+§8.6 TODAY: 34.448 bits, 2^34.448 = 23,435,881,351 (results/raw/ch08-telegram.txt)
+§8.6 STOP: 15.846 bits, 2^15.846 = 58,901 (results/raw/ch08-telegram.txt)
+§8.6 BLESSINGS: 25.789 bits, 2^25.789 = 57,977,910 (results/raw/ch08-telegram.txt)
+§8.6 DADU: 33.452 bits, 2^33.452 = 11,750,474,787 (results/raw/ch08-telegram.txt)
+§8.6 the 12 words added: 209.477 bits (taar adds the unrounded bytes: 209.478)
+§8.6 a word: 209.478 / 12 = 17.457 bits, 2^17.457 = 179,920
+§8.6 a byte: 209.478 / 63 = 3.325 bits, 2^3.325 = 10.02
+§8.7 A: loss 1.917 nats a token / 0.6931 = 2.766 bits a token; perplexity 2^2.766 = 6.80
+§8.7 A: 2.766 × 280,000 tokens = 774,381 bits; / 616,000 bytes = 1.257 bits a byte; 616,000 / 280,000 = 2.200 bytes a token
+§8.7 A: the same, 2.766 / 2.200 = 1.257 bits a byte, perplexity 2.39 a byte
+§8.7 B: loss 2.965 nats a token / 0.6931 = 4.278 bits a token; perplexity 2^4.278 = 19.40
+§8.7 B: 4.278 × 110,000 tokens = 470,535 bits; / 616,000 bytes = 0.764 bits a byte; 616,000 / 110,000 = 5.600 bytes a token
+§8.7 B: the same, 4.278 / 5.600 = 0.764 bits a byte, perplexity 1.70 a byte
+§8.7 A − B = 0.493 bits a byte; over the file 303,846 bits
+§8.7 tokens for the same October file: 280,000 against 110,000, 2.55 times as many; at the same rate a token the second bill is 110,000 / 280,000 = 0.39 of the first
+§8.8 GPT-2's tokens on the Pile: 1 / 0.29335 = 3.409 bytes a token (Gao et al. 2020, §3.1)
+§8.8 ppl 6.8: log₂ 6.8 = 2.766 bits a token; × 0.6931 = 1.917 nats (ln 6.8 = 1.917); / 3.409 = 0.811 bits a byte; 2^0.811 = 1.75 a byte
+§8.8 the same ppl 6.8 at 2 bytes a token: 2.766 / 2 = 1.383 bits a byte
+§8.8 GPT-2 small on the Pile, 1.2253 bits a byte (Table 2) × 3.409 = 4.177 bits a token, perplexity 2^4.177 = 18.09
+§8.8 Hugging Face's GPT-2-large on WikiText-2: log₂ 19.44 = 4.281, log₂ 16.44 = 4.039 bits a token: 0.242 apart
+-- answers --
+§G8.1 near 24: 2^4.576 = 23.85 a byte, not 96 (results/raw/ch08-orders.txt)
+§G8.2 over 50,000: 2^16.689 = 105,655 a word (results/raw/ch08-hindi.txt)
+§G8.3 the word model: 2.501 bits a byte against 4.576 (results/raw/ch08-words.txt, ch08-orders.txt)
+§G8.4 TODAY: 34.448 bits; then DADU 33.452 and 15 27.350 (results/raw/ch08-telegram.txt)
+§8.Y1 chances 1/2, 1/8, 1/8, 1/32: 1 + 3 + 3 + 5 = 12 bits; 12 / 4 = 3 bits a piece; 2^3 = 8; the typical chance 1/8
+§8.Y1 the chances multiplied: 1/2 × 1/8 × 1/8 × 1/32 = 1/4,096; (1/8)^4 = 1/4,096
+§8.Y2 loss 2.31 nats / 0.6931 = 3.333 bits a token; 2^3.333 = 10.08; / 4 bytes a token = 0.833 bits a byte; 2^0.833 = 1.78 a byte (results/raw/ch08-yourturn.txt)
+§8.Y3 the Hindi held-out text: lowest at 7 bytes known, 1.070 bits a byte, 2^1.070 = 2.10 a byte (results/raw/ch08-hindi-orders.txt)
+§quiz ch08-1: 4 bits a byte: 2^4 = 16
+§quiz ch08-2: perplexity 8 a token: log₂ 8 = 3 bits
+§quiz ch08-3: 2 bits a byte, 5 bytes a word: 10 bits a word, 2^10 = 1024
+§quiz ch08-4: the spike, 2^1.671 = 3.18

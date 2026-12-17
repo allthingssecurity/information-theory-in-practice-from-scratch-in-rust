@@ -1,0 +1,119 @@
+# Chapter 8, "What perplexity means": the tutor's questions.
+# Try it from code/: cargo run -q --release -- quiz ch08
+# Numbers: code/ch08-what-perplexity-means/byhand.py --answers, and
+# results/raw/ch08-*.txt.
+
+id: ch08-1
+ask: A model spends 4 bits a byte on a text. What is its perplexity a byte?
+hint: Perplexity undoes log₂: it asks how many equally likely choices cost
+  that many bits.
+hint: It is 2 to the power of the bits a piece.
+hint: 2^4 = 2 × 2 × 2 × 2.
+answer: 16 a byte: 2^4 = 16. Spending 4 bits a byte is as hard as choosing
+  among 16 equally likely bytes every time.
+accept: number 16
+from: code/ch08-what-perplexity-means/byhand.py
+skill: I can turn bits a piece into a perplexity and back, by doubling and halving.
+
+id: ch08-2
+ask: A report says perplexity 8 a token. How many bits a token is that?
+hint: Go the other way: how many halvings take 8 down to 1?
+hint: log₂ 8.
+answer: 3 bits a token: 8 → 4 → 2 → 1 is three halvings, and 2^3 = 8.
+accept: number 3
+from: code/ch08-what-perplexity-means/byhand.py
+
+id: ch08-3
+ask: A model spends 2 bits a byte, and the text's words are 5 bytes long on
+  average. What is its perplexity a word?
+hint: First the bits a word: bits a byte × bytes a word.
+hint: 2 × 5 = 10 bits a word.
+hint: The perplexity is 2^10.
+answer: 1024 a word: 2 × 5 = 10 bits a word, and 2^10 = 1,024. Its
+  perplexity a byte is 2^2 = 4, and 4^5 = 1,024 too: a perplexity converts
+  by a power, not by multiplying.
+accept: number 1024
+from: code/ch08-what-perplexity-means/byhand.py
+skill: I can convert bits a byte to bits a piece with the bytes a piece, and give the perplexity of each.
+
+id: ch08-4
+ask: Gopal dadu's spike of 20 forms has 5 different messages and an entropy
+  of 1.671 bits a form. As how many equally likely forms is that? (two
+  decimals)
+hint: It is not the 5 messages: they are not equally likely.
+hint: 2^1.671 lies between 2^1 = 2 and 2^2 = 4.
+hint: A calculator: 2^1.671.
+answer: 3.18 equally likely forms: 2^1.671 = 3.18. The spike has 5 messages,
+  but ARRIVED SAFELY is 12 of 20, so a form is as hard to guess as one of
+  3.18 equal ones, a number that counts nothing on the spike.
+accept: number 3.18 ±0.005
+from: code/ch08-what-perplexity-means/byhand.py
+
+id: ch08-5
+ask: One model, the Hindi held-out text, the same 147,695 bits. Reported per
+  byte, per character and per word, which perplexity is largest?
+  (a) per byte
+  (b) per character
+  (c) per word
+hint: The bits are the same; only the number of pieces they are divided
+  into changes.
+hint: Fewer pieces means more bits a piece, and the perplexity doubles with
+  every bit.
+answer: (c) per word: 16.689 bits a word, perplexity 105,655, against 10.58
+  a character and 2.52 a byte (results/raw/ch08-hindi.txt). A Hindi word is
+  12.5 bytes.
+accept: choice c
+from: results/raw/ch08-hindi.txt
+
+id: ch08-6
+ask: On the English held-out text, the byte counts with nothing known have
+  perplexity 23.85 a byte; the word model has 78.25 a token. Rohan says the
+  byte counts are better. Which spends fewer bits a byte?
+  (a) the byte counts
+  (b) the word model
+  (c) they spend the same
+hint: The two perplexities count different pieces: a byte, and a token of
+  2.5 bytes.
+hint: Convert both to bits a byte: log₂ of the perplexity, then divide by
+  the bytes a piece.
+answer: (b) the word model: 2.501 bits a byte against 4.576
+  (results/raw/ch08-words.txt, ch08-orders.txt). Its perplexity is larger
+  because each of its pieces is bigger.
+accept: choice b
+from: results/raw/ch08-words.txt
+skill: I can say why two perplexities over different pieces cannot be compared, and compare them in bits a byte.
+
+id: ch08-7
+ask: In one line: why can two models whose tokenizers cut text differently
+  not be compared by perplexity?
+hint: What does "a token" mean for each of them?
+hint: A perplexity is per piece; the pieces are different sizes.
+answer: Because each perplexity is per token, and their tokens hold
+  different numbers of bytes; divide the bits by the same text's bytes (bits
+  a byte) to compare them.
+accept: words different pieces|different tokens|tokens are different|pieces are different|different sizes|different size|different lengths|different numbers of bytes|different number of bytes|bytes a token|bytes per token|tokens differ|pieces differ|tokens hold|pieces hold
+from: results/raw/ch08-words.txt
+
+id: ch08-8
+ask: The model with up to 4 bytes known has perplexity 3.57 a byte on the
+  English held-out text. Say in one line what 3.57 means.
+hint: Think of Gopal dadu's chart of equally likely messages.
+hint: 2^1.837 = 3.57: as many choices as cost 1.837 bits.
+answer: Each byte cost as many bits as picking one of 3.57 equally likely
+  bytes would: as hard as choosing among 3.57 equal choices, every byte.
+accept: words equally likely|equal choices|equally probable|equal chances|as hard as|would cost|cost as much|same bits
+from: results/raw/ch08-english.txt
+
+id: ch08-9
+ask: On the English held-out text, the fixed model's perplexity a byte is
+  3.48 with 5 bytes known. With 8 bytes known, will it be
+  (a) lower than 3.48
+  (b) about the same
+  (c) higher than 3.48
+hint: Chapter 6: the longer the context, the thinner its rows.
+hint: The held-out text meets contexts the training text never had.
+answer: (c) higher: 4.20 a byte with 8 bytes known (2.070 bits), against
+  3.48 at 5 (results/raw/ch08-orders.txt). Thin rows pay the escape on new
+  text.
+accept: choice c
+from: results/raw/ch08-orders.txt

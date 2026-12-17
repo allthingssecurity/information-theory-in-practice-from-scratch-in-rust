@@ -1,0 +1,26 @@
+# command: cargo run -q --release -- ppl --words data/english.txt data/english.txt; ppl --words data/hindi.txt data/hindi.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# date: 2026-12-17
+model: words counted in data/english.txt (its first 90%), 664122 bytes: 263710 tokens, 7056 different; fixed
+text: data/english.txt (its last 10%, the held-out text), 73792 bytes, 29340 tokens, 12893 words
+new tokens, spelled out after the escape: 248 of 29340
+the surprises add to 184554.529 bits
+cut into       pieces  bytes a piece  bits a piece  perplexity
+tokens          29340          2.515         6.290       78.25
+bytes           73792          1.000         2.501        5.66
+words           12893          5.723        14.314       20368
+Mitali's slip: perplexity 78.25 a token, 2.501 bits a byte (perplexity 5.66 a byte), the word model, english.txt held-out, 73792 bytes
+
+model: words counted in data/hindi.txt (its first 90%), 996191 bytes: 175010 tokens, 9155 different; fixed
+text: data/hindi.txt (its last 10%, the held-out text), 110688 bytes, 19409 tokens, 8850 words
+new tokens, spelled out after the escape: 727 of 19409
+the surprises add to 166166.727 bits
+cut into       pieces  bytes a piece  bits a piece  perplexity
+tokens          19409          5.703         8.561      377.67
+bytes          110688          1.000         1.501        2.83
+words            8850         12.507        18.776      448889
+Mitali's slip: perplexity 377.67 a token, 1.501 bits a byte (perplexity 2.83 a byte), the word model, hindi.txt held-out, 110688 bytes
