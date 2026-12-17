@@ -1,0 +1,40 @@
+# command: printf 'MANY HAPPY RETURNS OF THE DAY' | cargo run -q --release -- surprise --from data/english.txt - (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+counted: data/english.txt, 737914 bytes (a and A as one)
+message: the keyboard or a pipe, 29 bytes
+  #  letter       seen      one in  surprise
+  1  M           15378      47.985  5.585 bits
+  2  A           43825      16.838  4.074 bits
+  3  N           39650      18.611  4.218 bits
+  4  Y           13241      55.729  5.800 bits
+  5  space      123079       5.995  2.584 bits
+  6  H           35632      20.709  4.372 bits
+  7  A           43825      16.838  4.074 bits
+  8  P            8709      84.730  6.405 bits
+  9  P            8709      84.730  6.405 bits
+ 10  Y           13241      55.729  5.800 bits
+ 11  space      123079       5.995  2.584 bits
+ 12  R           33978      21.717  4.441 bits
+ 13  E           72582      10.167  3.346 bits
+ 14  T           49335      14.957  3.903 bits
+ 15  U           15786      46.745  5.547 bits
+ 16  R           33978      21.717  4.441 bits
+ 17  N           39650      18.611  4.218 bits
+ 18  S           34943      21.118  4.400 bits
+ 19  space      123079       5.995  2.584 bits
+ 20  O           42025      17.559  4.134 bits
+ 21  F           12617      58.486  5.870 bits
+ 22  space      123079       5.995  2.584 bits
+ 23  T           49335      14.957  3.903 bits
+ 24  H           35632      20.709  4.372 bits
+ 25  E           72582      10.167  3.346 bits
+ 26  space      123079       5.995  2.584 bits
+ 27  D           23183      31.830  4.992 bits
+ 28  A           43825      16.838  4.074 bits
+ 29  Y           13241      55.729  5.800 bits
+Mitali's slip: surprise letter by letter, counted from english.txt (737914 bytes)
+The message: 29 bytes, 126.438 bits by these chances

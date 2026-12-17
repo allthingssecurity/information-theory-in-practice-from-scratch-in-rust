@@ -1,0 +1,52 @@
+# command: cargo run -q --release -- quiz ch01 --key (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/quiz/ch01.txt (5000 bytes, sha256 0fd1e785e0c4)
+# date: 2026-12-17
+**ch01-1.** Gopal dadu's greetings list holds 8 printed greetings, all equally likely. How many yes/no questions does it take to pick out one of them?
+
+3 questions (3 bits): 8 → 4 → 2 → 1, three halvings, and 2^3 = 8.
+
+**ch01-2.** A bigger list holds 32 equally likely greetings. How many bits is one greeting picked from it?
+
+5 bits: five halvings take 32 to 1, and 2^5 = 32, so log₂ 32 = 5.
+
+**ch01-3.** On the spike, 4 of the 20 forms said MANY HAPPY RETURNS OF THE DAY. How many bits of surprise does that message carry? (three decimals)
+
+2.322 bits: its chance is 4/20 = 1/5, one in 5, and log₂ 5 = 2.322.
+
+**ch01-4.** Twelve of the twenty forms on Gopal dadu's spike said ARRIVED SAFELY. How many bits of surprise does that message carry? (three decimals)
+
+0.737 bits: its chance is 12/20 = 0.6, and log₂(1/0.6) = 0.737.
+
+**ch01-5.** Two separate choices: one of 4 delivery days, and the IPL toss (one of 2). How many bits are the two together?
+
+3 bits: 1/4 × 1/2 = 1/8, and 2 + 1 = 3 bits, the same as one of 8.
+
+**ch01-6.** Rohan says every letter carries 8 bits, because a letter is a byte. By the novel's shares, what does the meter give the letter E?
+  (a) about 8 bits
+  (b) less than 8 bits
+  (c) more than 8 bits
+
+(b): 3.346 bits. E is one in 10.167 of the novel's bytes; 8 binary digits is what the file uses to store it, not what it tells.
+
+**ch01-7.** Which sign of the telegram does the meter, with the novel's shares, call the most surprising?
+  (a) the space
+  (b) the letter E
+  (c) the figure 5
+
+(c): the 5, 14.970 bits; the novel has only 23 of them in 737,914 bytes, one in 32,083.
+
+**ch01-8.** One day every one of the 20 forms says ARRIVED SAFELY. How many bits of surprise does the next ARRIVED SAFELY carry? (a number)
+
+0 bits: its chance is 1, so it was certain, and a certain message tells the receiver nothing new; log₂ 1 = 0.
+
+**ch01-9.** From 2009, why did writing the greeting number 5 in place of MANY HAPPY RETURNS OF THE DAY save Gopal dadu nothing? Answer in one line.
+
+Every telegram up to 30 words cost the same ₹25, so 14 words or 19 cost the same; the price no longer followed the words, let alone the surprise.
+
+**ch01-10.** In this book, what is one bit? Answer in one line.
+
+The answer to one fair yes/no question, which halves the choices left; a 0 or 1 in a file is a binary digit.
+

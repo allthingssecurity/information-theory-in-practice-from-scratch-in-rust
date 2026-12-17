@@ -1,0 +1,40 @@
+# Before Part 1: a warm-up on what the reader brings (TUTOR.md, section 3).
+# Try it from code/: cargo run -q --release -- quiz part1-review
+# Numbers: code/ch01-the-price-of-a-word/byhand.py --answers ("part 1").
+
+id: p1-1
+ask: What is 2^10, two multiplied by itself ten times?
+hint: 2^5 = 32.
+hint: 2^10 = 2^5 × 2^5.
+hint: 32 × 32.
+answer: 1,024: 32 × 32 = 1,024.
+accept: number 1024
+from: code/ch01-the-price-of-a-word/byhand.py
+
+id: p1-2
+ask: At the chai stall, three people drink a cutting chai at ₹10 and one a
+  masala chai at ₹20. What is the average price of the four cups?
+hint: Add the four prices first.
+hint: 10 + 10 + 10 + 20 = 50.
+hint: Divide by the number of cups.
+answer: ₹12.50 a cup: 50 / 4 = 12.50.
+accept: number 12.5 ±0.01
+from: code/ch01-the-price-of-a-word/byhand.py
+
+id: p1-3
+ask: Which is the bigger share of the forms on a spike?
+  (a) 3 of 20
+  (b) 1 of 5
+  (c) they are the same
+hint: Write both with the same bottom number.
+hint: 1/5 = 4/20.
+answer: (b): 1/5 is 4/20 = 0.20, and 3/20 is 0.15.
+accept: choice b
+from: code/ch01-the-price-of-a-word/byhand.py
+
+id: p1-4
+ask: Why is 12 of 20 the same share as 3 of 5? Answer in one line.
+hint: What number divides both 12 and 20?
+answer: Dividing the top and the bottom by the same number, 4, does not
+  change a share: 12/20 = 3/5 = 0.6.
+accept: words divide|divided|4|four|same number|0.6|cancel|simplif

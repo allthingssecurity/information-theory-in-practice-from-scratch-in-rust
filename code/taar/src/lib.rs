@@ -1,0 +1,21 @@
+//! taar: Hindi for wire, and for a telegram.
+//!
+//! The library the book "Information Theory in Practice: Compression and
+//! the Bits Behind LLMs, from Scratch in Rust" builds, one chapter at a time: a surprise
+//! meter, entropy counters, Huffman and arithmetic coders, counting models
+//! and a small neural network used as compressors, a tokenizer, a sampler,
+//! a quantizer and a noisy wire. The standard library only, no other crate.
+//!
+//! Chapter 1 adds the first measuring module, the surprise meter
+//! (`surprise`), beside the book's texts (`data`) and the offline tutor
+//! (`quiz`). It is learning code: not audited, and not meant for anyone's
+//! real data.
+
+#![forbid(unsafe_code)]
+
+pub mod data;
+pub mod quiz;
+pub mod surprise;
+
+/// The version `taar --version` prints.
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");

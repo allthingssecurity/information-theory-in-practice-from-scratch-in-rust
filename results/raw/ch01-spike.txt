@@ -1,0 +1,14 @@
+# command: cargo run -q --release -- surprise --lines ch01-the-price-of-a-word/spike.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/ch01-the-price-of-a-word/spike.txt (368 bytes, sha256 ebba569b41d2)
+# date: 2026-12-17
+counted: ch01-the-price-of-a-word/spike.txt, 20 messages
+seen  share   one in  surprise     message
+  12  12/20    1.667  0.737 bits   ARRIVED SAFELY
+   4  4/20     5.000  2.322 bits   MANY HAPPY RETURNS OF THE DAY
+   2  2/20    10.000  3.322 bits   SEND MONEY
+   1  1/20    20.000  4.322 bits   FATHER SERIOUS
+   1  1/20    20.000  4.322 bits   RESULT DECLARED FIRST DIVISION
+Mitali's slip: surprise of each message, counted from spike.txt (20 messages)

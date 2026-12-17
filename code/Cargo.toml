@@ -1,0 +1,22 @@
+# taar (Hindi for wire, and for a telegram): the one crate the book builds,
+# chapter by chapter, for "Information Theory in Practice: Compression and
+# the Bits Behind LLMs, from Scratch in Rust". std only: no crate from outside this
+# workspace, ever (OUTLINE.md, Decisions). code/tools/taar-check.sh fails if
+# Cargo.lock names any other package.
+#   taar   a library (the surprise meter, the counters, the coders, the
+#          models, the network, the tokenizer, the sampler, the quantizer,
+#          the noisy wire) and one binary, `taar`, whose subcommands the
+#          chapters add one at a time. Each chapter's own scripts live in
+#          code/chNN-slug/.
+# Builds go to the book's one shared folder, ../target (.cargo/config.toml).
+[workspace]
+resolver = "3"
+members = ["taar"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+
+[profile.release]
+debug = "line-tables-only"

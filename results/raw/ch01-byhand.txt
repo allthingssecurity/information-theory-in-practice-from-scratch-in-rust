@@ -1,0 +1,81 @@
+# command: python3 code/ch01-the-price-of-a-word/byhand.py --answers (Python 3.15.2)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# date: 2026-12-17
+§1 the invoice: Hindi ₹8,710.00 / English ₹1,840.00 = 4.73 (almost five times)
+§1.1 the telegram: 12 words of text (15 is one word: up to five figures make a word, Rule 52)
+§1.1 with the address, 7 words: 12 + 7 = 19 words, within 30: ₹25.00 (tariff from 16 May 2009)
+§1.1 before 2009, ordinary: ₹3.50 for 10 words + 9 × ₹0.50 = ₹8.00
+§1.1 with greeting 5 for the six words: 19 − 6 + 1 = 14 words; before 2009 ₹3.50 + 4 × ₹0.50 = ₹5.50, saving ₹2.50; from 2009 ₹25.00 either way
+§1.2 the spike: 12 + 4 + 2 + 1 + 1 = 20 forms
+§1.2 ARRIVED SAFELY: 12/20 = 3/5 = 0.600
+§1.2 MANY HAPPY RETURNS OF THE DAY: 4/20 = 1/5 = 0.200
+§1.2 SEND MONEY: 2/20 = 1/10 = 0.100
+§1.2 FATHER SERIOUS: 1/20 = 1/20 = 0.050
+§1.2 RESULT DECLARED FIRST DIVISION: 1/20 = 1/20 = 0.050
+§1.2 the shares add up: 12/20 + 4/20 + 2/20 + 1/20 + 1/20 = 20/20 = 1
+§1.2 all 20 forms the same: 20/20 = 1 (certain); a message never seen: 0/20 = 0
+§1.3 2 equally likely: 2 → 1: 1 question (2^1 = 2)
+§1.3 4 equally likely: 4 → 2 → 1: 2 questions (2^2 = 4)
+§1.3 8 equally likely: 8 → 4 → 2 → 1: 3 questions (2^3 = 8)
+§1.3 16 equally likely: 16 → 8 → 4 → 2 → 1: 4 questions (2^4 = 16)
+§1.3 log₂ 8 = 3, because 2 × 2 × 2 = 2^3 = 8
+§1.3 a die: 2^2 = 4 < 6 < 8 = 2^3, so between 2 and 3: log₂ 6 = 2.585
+§1.3 26 letters: 2^4 = 16 < 26 < 32 = 2^5, so between 4 and 5: log₂ 26 = 4.700
+§1.4 FATHER SERIOUS, one in 20: 16 < 20 < 32, log₂ 20 = 4.322 bits
+§1.4 SEND MONEY, one in 10: log₂ 10 = 3.322 bits (one bit less than one in 20)
+§1.4 MANY HAPPY RETURNS, one in 5: log₂ 5 = 2.322 bits (one bit less again)
+§1.4 halving 1 three times: 1 → 1/2 → 1/4 → 1/8, so a chance of 1/8 is 3.000 bits
+§1.4 certain, one in 1: log₂ 1 = 0.000 bits
+§1.4 two separate choices: 1/8 × 1/4 = 1/32; 3 + 2 = 5 bits; 2^5 = 32; log₂ 32 = 5.000
+§1.5 ARRIVED SAFELY, 12 of 20: one in 20/12 = 1.667; 1 < 1.667 < 2, so between 0 and 1 bits
+§1.6 Rohan: a letter is a byte, 8 binary digits; 63 bytes are 63 × 8 = 504 binary digits
+§1.6 E: 72582 of 737914 (results/raw/ch01-telegram.txt): one in 10.167; 8 < 10.167 < 16, so between 3 and 4 bits
+§1.6 space: one in 5.995; between 2 and 3 bits
+§1.6 5: 23 of 737914: one in 32083.217; 2^14 = 16384 < it < 32768 = 2^15
+§1.6 1: 83 of 737914: one in 8890.530; 2^13 = 8192 < it < 16384 = 2^14
+§1.7 the telegram: 63 letters (spaces and figures included), 21 different ones
+§1.7 space: 11 × 2.584 = 28.424 bits (seen 123079 of 737914)
+§1.7 S: 6 × 4.400 = 26.400 bits (seen 34943 of 737914)
+§1.7 T: 5 × 3.903 = 19.515 bits (seen 49335 of 737914)
+§1.7 A: 5 × 4.074 = 20.370 bits (seen 43825 of 737914)
+§1.7 O: 4 × 4.134 = 16.536 bits (seen 42025 of 737914)
+§1.7 D: 4 × 4.992 = 19.968 bits (seen 23183 of 737914)
+§1.7 Y: 4 × 5.800 = 23.200 bits (seen 13241 of 737914)
+§1.7 P: 4 × 6.405 = 25.620 bits (seen 8709 of 737914)
+§1.7 E: 3 × 3.346 = 10.038 bits (seen 72582 of 737914)
+§1.7 N: 3 × 4.218 = 12.654 bits (seen 39650 of 737914)
+§1.7 H: 2 × 4.372 = 8.744 bits (seen 35632 of 737914)
+§1.7 R: 2 × 4.441 = 8.882 bits (seen 33978 of 737914)
+§1.7 U: 2 × 5.547 = 11.094 bits (seen 15786 of 737914)
+§1.7 I: 1 × 4.202 = 4.202 bits (seen 40097 of 737914)
+§1.7 L: 1 × 5.003 = 5.003 bits (seen 23004 of 737914)
+§1.7 M: 1 × 5.585 = 5.585 bits (seen 15378 of 737914)
+§1.7 F: 1 × 5.870 = 5.870 bits (seen 12617 of 737914)
+§1.7 G: 1 × 6.123 = 6.123 bits (seen 10588 of 737914)
+§1.7 B: 1 × 6.281 = 6.281 bits (seen 9491 of 737914)
+§1.7 1: 1 × 13.118 = 13.118 bits (seen 83 of 737914)
+§1.7 5: 1 × 14.970 = 14.970 bits (seen 23 of 737914)
+§1.7 the 63 surprises added: 292.595 bits (the rounded rows add to 292.597)
+§1.7 the 11 spaces: 11 × 2.584 = 28.424 bits; the two figures: 13.118 + 14.970 = 28.088 bits
+§1.7 the greeting from the chart: one of 8, log₂ 8 = 3.000 bits; from the spike, one in 5: 2.322 bits
+§1.8 a chance of 1/4 for the piece that came: log₂ 4 = 2.000 bits
+§1.8 a chance of 0.9: log₂(1/0.9) = 0.152 bits; a chance of 1/1000: log₂ 1000 = 9.966 bits
+-- answers --
+§1.5 G1.1: log₂(20/12) = log₂ 1.667 = 0.737 bits, below 1
+§1.6 G1.2: E 3.346 bits, 5 14.970 bits; neither is 8
+§1.7 G1.3: the greeting's 29 letters by the novel's shares: 126.438 bits (results/raw/ch01-greeting.txt)
+§1.9 1.Y1: 16 equally likely greetings: 16 → 8 → 4 → 2 → 1, 4 questions; 32 greetings: 5
+§1.9 1.Y2: the toss and a die face: 1/2 × 1/6 = 1/12; 1 + 2.585 = 3.585 bits = log₂ 12 = 3.585
+§1.9 1.Y3: the 16-form spike: ARRIVED SAFELY 8/16 1.000; MANY HAPPY RETURNS OF THE DAY 4/16 2.000; SEND MONEY 2/16 3.000; FATHER SERIOUS 1/16 4.000; RESULT DECLARED FIRST DIVISION 1/16 4.000 bits
+§1.9 1.Y4: QUIZ (results/raw/ch01-yourturn.txt): Q 10.151 + U 5.547 + I 4.202 + Z 9.571 = 29.471 bits; Q costs most
+§quiz ch01-1: one of 8 greetings: 8 → 4 → 2 → 1, 3 questions
+§quiz ch01-2: one of 32 greetings: log₂ 32 = 5.000 bits
+§quiz ch01-3: 4 of 20 forms: one in 5, log₂ 5 = 2.322 bits
+§quiz ch01-4: 12 of 20 forms: log₂(20/12) = 0.737 bits
+§quiz ch01-5: 1/4 × 1/2 = 1/8: 2 + 1 = 3.000 bits
+§part 1 p1-1: 2^10 = 1024
+§part 1 p1-2: (10 + 10 + 10 + 20) / 4 = 50 / 4 = ₹12.50 a cup
+§part 1 p1-3: 3/20 = 0.15, 1/5 = 4/20 = 0.20: 1/5 is bigger
+§part 1 p1-4: 12/20 = (12 ÷ 4)/(20 ÷ 4) = 3/5 = 0.6

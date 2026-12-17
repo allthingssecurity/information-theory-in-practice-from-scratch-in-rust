@@ -1,0 +1,15 @@
+# builds: one shared folder for the whole book (code/.cargo/config.toml)
+target/
+.venv/
+# the book's texts, downloaded and cleaned by code/data/fetch.sh
+code/data/*.txt
+code/data/raw/
+# the tutor's progress (taar quiz)
+code/quiz/.progress
+code/quiz/.progress.tmp
+# the lab helpers' scratch output
+code/lab/out/
+# build output
+__pycache__/
+*.pyc
+.DS_Store

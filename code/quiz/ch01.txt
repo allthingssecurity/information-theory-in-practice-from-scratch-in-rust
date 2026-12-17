@@ -1,0 +1,112 @@
+# Chapter 1, "The price of a word": the tutor's questions.
+# Try it from code/: cargo run -q --release -- quiz ch01
+# Numbers: code/ch01-the-price-of-a-word/byhand.py --answers, and
+# results/raw/ch01-*.txt.
+
+id: ch01-1
+ask: Gopal dadu's greetings list holds 8 printed greetings, all equally likely.
+  How many yes/no questions does it take to pick out one of them?
+hint: Each fair yes/no question halves the greetings still possible.
+hint: Halve 8 until one is left, and count the halvings.
+hint: 8 → 4 → 2 → 1.
+answer: 3 questions (3 bits): 8 → 4 → 2 → 1, three halvings, and 2^3 = 8.
+accept: number 3
+from: code/ch01-the-price-of-a-word/byhand.py
+skill: I can say how many bits a choice among 8, 16 or 32 equally likely things is, by halving.
+
+id: ch01-2
+ask: A bigger list holds 32 equally likely greetings. How many bits is one
+  greeting picked from it?
+hint: How many times do you halve 32 to reach 1?
+hint: 32 → 16 → 8 → 4 → 2 → 1.
+answer: 5 bits: five halvings take 32 to 1, and 2^5 = 32, so log₂ 32 = 5.
+accept: number 5 ±0.005
+from: code/ch01-the-price-of-a-word/byhand.py
+
+id: ch01-3
+ask: On the spike, 4 of the 20 forms said MANY HAPPY RETURNS OF THE DAY. How
+  many bits of surprise does that message carry? (three decimals)
+hint: First its share of the forms: 4 of 20 is one in how many?
+hint: The surprise is log₂ of that "one in" number.
+hint: One in 5, and 4 < 5 < 8, so between 2 and 3 bits; log₂ 5 on a
+  calculator.
+answer: 2.322 bits: its chance is 4/20 = 1/5, one in 5, and log₂ 5 = 2.322.
+accept: number 2.322 ±0.005
+from: code/ch01-the-price-of-a-word/byhand.py
+
+id: ch01-4
+ask: Twelve of the twenty forms on Gopal dadu's spike said ARRIVED SAFELY.
+  How many bits of surprise does that message carry? (three decimals)
+hint: First its share of the forms, as a fraction.
+hint: The surprise is log₂ of 1 over that share.
+hint: log₂(20/12) = log₂ 1.667, which is between 0 and 1.
+answer: 0.737 bits: its chance is 12/20 = 0.6, and log₂(1/0.6) = 0.737.
+accept: number 0.737 ±0.005
+from: code/ch01-the-price-of-a-word/byhand.py
+skill: I can work out a message's surprise from its share of the forms.
+
+id: ch01-5
+ask: Two separate choices: one of 4 delivery days, and the IPL toss (one of
+  2). How many bits are the two together?
+hint: Separate choices: their chances multiply, their surprises add.
+hint: One of 4 is 2 bits, one of 2 is 1 bit.
+answer: 3 bits: 1/4 × 1/2 = 1/8, and 2 + 1 = 3 bits, the same as one of 8.
+accept: number 3 ±0.005
+from: code/ch01-the-price-of-a-word/byhand.py
+skill: I can add the surprises of separate choices instead of multiplying their chances.
+
+id: ch01-6
+ask: Rohan says every letter carries 8 bits, because a letter is a byte. By
+  the novel's shares, what does the meter give the letter E?
+  (a) about 8 bits
+  (b) less than 8 bits
+  (c) more than 8 bits
+hint: E is the most common letter of the novel: one in about 10.
+hint: One in 10 is between one in 8 and one in 16.
+answer: (b): 3.346 bits. E is one in 10.167 of the novel's bytes; 8 binary
+  digits is what the file uses to store it, not what it tells.
+accept: choice b
+from: results/raw/ch01-telegram.txt
+
+id: ch01-7
+ask: Which sign of the telegram does the meter, with the novel's shares,
+  call the most surprising?
+  (a) the space
+  (b) the letter E
+  (c) the figure 5
+hint: The rarer a sign in the novel, the bigger its surprise.
+hint: The novel has 123,079 spaces, 72,582 Es and 23 fives.
+answer: (c): the 5, 14.970 bits; the novel has only 23 of them in 737,914
+  bytes, one in 32,083.
+accept: choice c
+from: results/raw/ch01-telegram.txt
+skill: I can read taar's surprise meter: which letter is rare, and what it costs.
+
+id: ch01-8
+ask: One day every one of the 20 forms says ARRIVED SAFELY. How many bits
+  of surprise does the next ARRIVED SAFELY carry? (a number)
+hint: Its share is 20 of 20.
+hint: How many halvings take 1 down to 1?
+answer: 0 bits: its chance is 1, so it was certain, and a certain message
+  tells the receiver nothing new; log₂ 1 = 0.
+accept: number 0 ±0.005
+from: code/ch01-the-price-of-a-word/byhand.py
+
+id: ch01-9
+ask: From 2009, why did writing the greeting number 5 in place of MANY HAPPY
+  RETURNS OF THE DAY save Gopal dadu nothing? Answer in one line.
+hint: Look at the tariff from 16 May 2009.
+hint: What did 19 words cost, and what did 14 cost?
+answer: Every telegram up to 30 words cost the same ₹25, so 14 words or 19
+  cost the same; the price no longer followed the words, let alone the
+  surprise.
+accept: words 25|30 words|same price|flat|up to 30|cost the same|same rupees|same amount
+from: code/ch01-the-price-of-a-word/byhand.py
+
+id: ch01-10
+ask: In this book, what is one bit? Answer in one line.
+hint: Think of the IPL toss before the captain calls.
+hint: It is not a 0 or a 1 stored in a file.
+answer: The answer to one fair yes/no question, which halves the choices
+  left; a 0 or 1 in a file is a binary digit.
+accept: words yes/no|yes or no|question|halv|half the|two equally likely

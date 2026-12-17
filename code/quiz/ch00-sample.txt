@@ -1,0 +1,38 @@
+# A sample bank: it shows every kind of question the tutor knows.
+# Try it: cargo run -q --release -- quiz ch00-sample   (in code/)
+# Its numbers are the lab probe's; a chapter's own bank quotes the
+# chapter's own results files.
+
+id: ch00-1
+ask: A fair coin lands heads. How many bits of surprise is that?
+hint: How many yes/no questions does it take to say which side came up?
+hint: Two sides, equally likely: one question settles it.
+answer: 1 bit: one yes/no question ("heads?") settles it.
+accept: number 1 ±0.01
+skill: I can count the bits in an equally likely choice.
+
+id: ch00-2
+ask: What do we call the average surprise of a source, letter by letter?
+hint: It is the word in the book's subtitle that starts with E.
+answer: Its entropy: the surprise of each letter, averaged over how often
+  each letter comes.
+accept: words entropy|average surprise
+
+id: ch00-3
+ask: Which telegram cost Gopal dadu's customers the fewest bits?
+  (a) a long message nobody expected
+  (b) "arrived safely", which half the counter's telegrams said
+  (c) a string of random digits
+hint: The more expected a message, the less surprise it carries.
+answer: (b): the message everyone expects carries the least surprise.
+accept: choice b
+
+id: ch00-4
+ask: The lab probe measured the novel's order-0 entropy. How many bits
+  a byte was it?
+hint: It is between 4 and 5.
+hint: Round to two decimal places.
+answer: 4.53 bits a byte (research/lab-probe.md; your own run of
+  chapter 2 writes its own results file).
+accept: number 4.53 ±0.05
+from: research/lab-probe.md

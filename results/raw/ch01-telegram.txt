@@ -1,0 +1,75 @@
+# command: cargo run -q --release -- surprise --from data/english.txt ch01-the-price-of-a-word/telegram.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/ch01-the-price-of-a-word/telegram.txt (64 bytes, sha256 7689975c99a9)
+# date: 2026-12-17
+counted: data/english.txt, 737914 bytes (a and A as one)
+message: ch01-the-price-of-a-word/telegram.txt, 63 bytes
+  #  letter       seen      one in  surprise
+  1  M           15378      47.985  5.585 bits
+  2  A           43825      16.838  4.074 bits
+  3  N           39650      18.611  4.218 bits
+  4  Y           13241      55.729  5.800 bits
+  5  space      123079       5.995  2.584 bits
+  6  H           35632      20.709  4.372 bits
+  7  A           43825      16.838  4.074 bits
+  8  P            8709      84.730  6.405 bits
+  9  P            8709      84.730  6.405 bits
+ 10  Y           13241      55.729  5.800 bits
+ 11  space      123079       5.995  2.584 bits
+ 12  R           33978      21.717  4.441 bits
+ 13  E           72582      10.167  3.346 bits
+ 14  T           49335      14.957  3.903 bits
+ 15  U           15786      46.745  5.547 bits
+ 16  R           33978      21.717  4.441 bits
+ 17  N           39650      18.611  4.218 bits
+ 18  S           34943      21.118  4.400 bits
+ 19  space      123079       5.995  2.584 bits
+ 20  O           42025      17.559  4.134 bits
+ 21  F           12617      58.486  5.870 bits
+ 22  space      123079       5.995  2.584 bits
+ 23  T           49335      14.957  3.903 bits
+ 24  H           35632      20.709  4.372 bits
+ 25  E           72582      10.167  3.346 bits
+ 26  space      123079       5.995  2.584 bits
+ 27  D           23183      31.830  4.992 bits
+ 28  A           43825      16.838  4.074 bits
+ 29  Y           13241      55.729  5.800 bits
+ 30  space      123079       5.995  2.584 bits
+ 31  S           34943      21.118  4.400 bits
+ 32  T           49335      14.957  3.903 bits
+ 33  O           42025      17.559  4.134 bits
+ 34  P            8709      84.730  6.405 bits
+ 35  space      123079       5.995  2.584 bits
+ 36  1              83    8890.530  13.118 bits
+ 37  5              23   32083.217  14.970 bits
+ 38  space      123079       5.995  2.584 bits
+ 39  T           49335      14.957  3.903 bits
+ 40  O           42025      17.559  4.134 bits
+ 41  D           23183      31.830  4.992 bits
+ 42  A           43825      16.838  4.074 bits
+ 43  Y           13241      55.729  5.800 bits
+ 44  space      123079       5.995  2.584 bits
+ 45  S           34943      21.118  4.400 bits
+ 46  T           49335      14.957  3.903 bits
+ 47  O           42025      17.559  4.134 bits
+ 48  P            8709      84.730  6.405 bits
+ 49  space      123079       5.995  2.584 bits
+ 50  B            9491      77.749  6.281 bits
+ 51  L           23004      32.078  5.003 bits
+ 52  E           72582      10.167  3.346 bits
+ 53  S           34943      21.118  4.400 bits
+ 54  S           34943      21.118  4.400 bits
+ 55  I           40097      18.403  4.202 bits
+ 56  N           39650      18.611  4.218 bits
+ 57  G           10588      69.693  6.123 bits
+ 58  S           34943      21.118  4.400 bits
+ 59  space      123079       5.995  2.584 bits
+ 60  D           23183      31.830  4.992 bits
+ 61  A           43825      16.838  4.074 bits
+ 62  D           23183      31.830  4.992 bits
+ 63  U           15786      46.745  5.547 bits
+Mitali's slip: surprise letter by letter, counted from english.txt (737914 bytes)
+The telegram: 63 bytes, 292.595 bits by these chances

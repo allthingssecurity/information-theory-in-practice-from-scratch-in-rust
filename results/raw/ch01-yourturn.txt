@@ -1,0 +1,15 @@
+# command: printf 'QUIZ' | cargo run -q --release -- surprise --from data/english.txt - (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+counted: data/english.txt, 737914 bytes (a and A as one)
+message: the keyboard or a pipe, 4 bytes
+  #  letter       seen      one in  surprise
+  1  Q             649    1137.002  10.151 bits
+  2  U           15786      46.745  5.547 bits
+  3  I           40097      18.403  4.202 bits
+  4  Z             970     760.736  9.571 bits
+Mitali's slip: surprise letter by letter, counted from english.txt (737914 bytes)
+The message: 4 bytes, 29.471 bits by these chances
