@@ -10,7 +10,8 @@
 //! (`surprise`), beside the book's texts (`data`) and the offline tutor
 //! (`quiz`). Chapter 2 averages the surprises into one number for a whole
 //! text, its entropy (`entropy`). Chapter 3 counts each letter after the
-//! letters before it and plays Shannon's guessing game (`context`). It is
+//! letters before it and plays Shannon's guessing game (`context`). Chapter 4
+//! turns counts into a code and writes a file with it (`huffman`). It is
 //! learning code: not audited, and not meant for anyone's real data.
 
 #![forbid(unsafe_code)]
@@ -18,6 +19,7 @@
 pub mod context;
 pub mod data;
 pub mod entropy;
+pub mod huffman;
 pub mod quiz;
 pub mod surprise;
 

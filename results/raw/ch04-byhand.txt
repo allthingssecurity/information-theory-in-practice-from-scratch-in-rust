@@ -1,0 +1,76 @@
+# command: python3 code/ch04-a-code-you-cannot-misread/byhand.py --answers (Python 3.15.2)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# date: 2026-12-17
+§4.1 Morse E .: 1 unit
+§4.1 Morse T -: 3 units
+§4.1 Morse A .-: 5 units
+§4.1 Morse I ..: 3 units
+§4.1 Morse O ---: 11 units
+§4.1 Morse Q --.-: 13 units
+§4.1 STOP in Morse: 5 + 3 + 11 + 11 = 30 units of signal, + 3 gaps × 3 units = 39 units, 9 of them the gaps between letters, 23%
+§4.1 without the gaps, .- reads as A, or as E then T
+§4.1 5 messages, all codewords the same length: 2^2 = 4 < 5 ≤ 8 = 2^3, so 3 binary digits a form, 20 forms × 3 = 60 digits
+§4.1 the prefix code 0, 10, 110, 1110, 1111: 0100110 reads AS | MHR | AS | SM
+§4.1 the code 0, 1, 01: 01 reads AS then MHR (AS | MHR), or SM: two readings
+§4.2 Kraft's sum for 0, 10, 110, 1110, 1111: 1/2 + 1/4 + 1/8 + 1/16 + 1/16 = 1
+§4.2 Kraft's sum for 0, 1, 01: 1/2 + 1/2 + 1/4 = 5/4 = 1.25, more than 1
+§4.2 Kraft's sum for five 3-digit codewords: 5 × 1/8 = 5/8 = 0.625: 3/8 of the room unused
+§4.2 Kraft's sum for lengths 1, 1, 2, 2, 2: 1/2 + 1/2 + 1/4 + 1/4 + 1/4 = 7/4 = 1.75, more than 1: no prefix code has them
+§4.3 the spike of 20: join 1 + 1 = 2
+§4.3 the spike of 20: join 2 + 2 = 4
+§4.3 the spike of 20: join 4 + 4 = 8
+§4.3 the spike of 20: join 8 + 12 = 20
+§4.3 ARRIVED SAFELY: 12 forms, 1 digit, codeword 0
+§4.3 MANY HAPPY RETURNS OF THE DAY: 4 forms, 2 digits, codeword 10
+§4.3 SEND MONEY: 2 forms, 3 digits, codeword 110
+§4.3 FATHER SERIOUS: 1 form, 4 digits, codeword 1110
+§4.3 RESULT DECLARED FIRST DIVISION: 1 form, 4 digits, codeword 1111
+§4.3 digits for the day: 12 × 1 + 4 × 2 + 2 × 3 + 1 × 4 + 1 × 4 = 34; 34 / 20 = 1.700 binary digits a form
+§4.3 entropy of the day (chapter 2): 1.671 bits a form; the code spends 0.029 more
+§4.3 the day of 16: lengths [1, 2, 3, 4, 4], 30 / 16 = 1.875 digits a form, entropy 1.875: every share is a halving, so no waste
+§4.4 the novel: Huffman 4.565 binary digits a byte, entropy 4.529 bits a byte, 0.036 more (results/raw/ch04-novel.txt)
+§4.4 space: 3 digits, surprise 2.584 bits; e: 3 digits, 3.362 bits; a byte seen once: 19 digits, 19.493 bits
+§4.4 the day of 3/4 and 1/4 (chapter 2): entropy 0.811 bits a form
+§4.4 coded by its own shares: 3/4 × 0.415 + 1/4 × 2 = 0.811 bits a form
+§4.4 coded as if 1/2 and 1/2: 3/4 × 1 + 1/4 × 1 = 1 binary digit a form
+§4.4 coded as if 7/8 and 1/8: 3/4 × 0.193 + 1/4 × 3 = 0.894 bits a form (0.895 with the rounded 0.193)
+§4.4 bits carried by one binary digit: 4.529 / 4.565 = 0.992; stored as 8 digits a byte: 4.529 / 8 = 0.566
+§4.5 the telegram: 63 letters, 297 binary digits by the novel's code (results/raw/ch04-telegram.txt)
+§4.5 the same letters' surprises, rounded rows: 292.597 bits (the meter, unrounded: 292.595)
+§4.5 297 digits − 292.595 bits = 4.405: what whole digits cost the telegram
+§4.5 space: surprise 2.584 bits, codeword 3 digits (longer than its surprise)
+§4.5 P: surprise 6.405 bits, codeword 7 digits (longer than its surprise)
+§4.5 E: surprise 3.346 bits, codeword 3 digits (shorter than its surprise)
+§4.5 5: surprise 14.970 bits, codeword 15 digits (longer than its surprise)
+§4.5 297 digits / 8 = 37.125, so 38 bytes on the wire against 63
+§4.5 reading the first digits back: 111000 is M, 0100 is A, 0111 is N, 111011 is Y, 000 is space
+§4.6 the coded novel: 3368730 digits / 8 = 421091.250, so 421092 bytes, the last padded with 6 zeros
+§4.6 the file: 421092 + 256 (the code table) + 13 (the name and the length) = 421361 bytes (results/raw/ch04-encode.txt: 421361)
+§4.6 bits a byte: 421361 × 8 / 737914 = 4.568; the table and the rest add 0.0029
+§4.6 the file is 57.1% of the novel's 737914 bytes
+§4.6 the counting rule on lengths 1, 2, 3, 4, 4 gives 0, 10, 110, 1110, 1111
+§4.6 gzip -9: 264633 bytes, 2.869 bits a byte (results/raw/ch04-compressors.txt)
+§4.6 xz -9: 215932 bytes, 2.341 bits a byte (results/raw/ch04-compressors.txt)
+§4.6 bzip2 -9: 186250 bytes, 2.019 bits a byte (results/raw/ch04-compressors.txt)
+§4.7 Rohan's code: 2 codewords of 1 digit, 4 codewords of 2 digits, 8 codewords of 3 digits, 16 codewords of 4 digits, 32 codewords of 5 digits, 34 codewords of 6 digits
+§4.7 its Kraft's sum: 2/2 + 4/4 + 8/8 + 16/16 + 32/32 + 34/64 = 5.53125
+§4.7 its average: 2.481 binary digits a byte, 2.048 below the entropy (results/raw/ch04-rank.txt)
+§4.8 two messages, 7/8 and 1/8: entropy 0.544 bits a form; any code spends at least 1 digit: 0.456 wasted
+§4.8 U after Q: 0.002 bits, and 1 digit: 0.998 wasted (chapter 3, results/raw/ch03-after-q.txt)
+§4.8 0 known: entropy 4.529, Huffman a code a row 4.565, wasted 0.036 (results/raw/ch04-orders.txt)
+§4.8 1 known: entropy 3.489, Huffman a code a row 3.542, wasted 0.053 (results/raw/ch04-orders.txt)
+§4.8 2 known: entropy 2.644, Huffman a code a row 2.753, wasted 0.109 (results/raw/ch04-orders.txt)
+§4.8 3 known: entropy 1.972, Huffman a code a row 2.190, wasted 0.218 (results/raw/ch04-orders.txt)
+§4.8 4 known: entropy 1.562, Huffman a code a row 1.892, wasted 0.330 (results/raw/ch04-orders.txt)
+§4.9 DFloat11: 1 + 7 binary digits kept as they are + about 2.6 for the coded 8-digit field = 10.6 binary digits for a 16-digit number, 66% of it
+-- answers --
+§G4.1 Huffman on the novel: 4.565, 0.036 above the entropy 4.529
+§G4.2 the figure 5: surprise 14.970 bits, codeword 15 digits
+§G4.3 the file: 421361 bytes, 4.568 bits a byte; gzip 264633, xz 215932, bzip2 186250
+§G4.4 Rohan's code: 2.481 digits a byte, Kraft's sum 5.531: it reads back a different text
+§4.Y1 6, 2, 1, 1 forms: joins 1 + 1 = 2, 2 + 2 = 4, 4 + 6 = 10; lengths [1, 2, 3, 3]; codewords 0, 10, 110, 111; 16 / 10 = 1.600 digits a form; entropy 1.571, 0.029 above
+§4.Y2 0, 10, 11, 110: Kraft's sum 1/2 + 1/4 + 1/4 + 1/8 = 9/8 = 1.125; 11 is the start of 110
+§4.Y3 Hindi by bytes: 3.619 digits a byte (entropy 3.586); by characters: 4.927 digits a character (entropy 4.893), × 433989 / 1106879 = 1.932 digits a byte (results/raw/ch04-hindi.txt)
+§quiz the spike of 20: 34 / 20 = 1.700 digits a form; Kraft for lengths 1, 2, 2, 3: 1.125; 7/8 and 1/8: 0.456 wasted

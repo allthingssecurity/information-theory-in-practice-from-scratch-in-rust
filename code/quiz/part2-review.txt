@@ -1,0 +1,40 @@
+# Before Part 2: a short review of Part 1 (chapters 1 to 3), mixed.
+# Try it from code/: cargo run -q --release -- quiz part2-review
+# Numbers: the chapters' byhand.py --answers and results/raw/.
+
+id: p2-1
+ask: Counted on the novel with nine letters known, taar gave 0.529 bits a
+  letter. Why is that number not to be believed until it is tested on text
+  the counts were not made from? Answer in one line.
+hint: Most contexts of nine letters were seen only once or twice.
+hint: Scored on their own text, the counts have seen every letter they
+  score.
+answer: Counts scored on the text they were made from have seen every
+  letter they score, so they look too good (overfitting); on the held-out
+  text about half the letters were never seen after their nine letters.
+accept: words overfit|own text|same text|counted from|made from|seen every|held-out|held out|new text|too good|never seen|learned that week
+from: results/raw/ch03-heldout.txt
+
+id: p2-2
+ask: Two of Gopal dadu's twenty forms said SEND MONEY. How many bits of
+  surprise does that message carry? (three decimals)
+hint: Its share is 2 of 20: one in how many?
+hint: One in 10 lies between one in 8 and one in 16.
+hint: log₂ 10 on a calculator.
+answer: 3.322 bits: 2 of 20 is one in 10, and log₂ 10 = 3.322.
+accept: number 3.322 ±0.005
+from: code/ch01-the-price-of-a-word/byhand.py
+
+id: p2-3
+ask: Day A: 20 forms, 4 each of five messages. Day B: 20 forms, 12 of them
+  ARRIVED SAFELY, then 4, 2, 1 and 1. Which day has the bigger average
+  surprise a form?
+  (a) day A
+  (b) day B
+  (c) the same
+hint: Which day's shares are spread more evenly?
+hint: The even spread over N messages costs log₂ N, the most.
+answer: (a): day A, log₂ 5 = 2.322 bits a form, against 1.671 for day B.
+  The even spread costs the most.
+accept: choice a
+from: code/ch02-average-surprise/byhand.py

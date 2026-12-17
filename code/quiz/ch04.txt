@@ -1,0 +1,111 @@
+# Chapter 4, "A code you cannot misread": the tutor's questions.
+# Try it from code/: cargo run -q --release -- quiz ch04
+# Numbers: code/ch04-a-code-you-cannot-misread/byhand.py --answers, and
+# results/raw/ch04-*.txt.
+
+id: ch04-1
+ask: Gopal dadu's spike of 20 forms gets Huffman's code: ARRIVED SAFELY (12
+  forms) 1 binary digit, MANY HAPPY RETURNS OF THE DAY (4) 2 digits, SEND
+  MONEY (2) 3 digits, and the two single forms 4 digits each. How many binary
+  digits a form does the day cost on average?
+hint: Count the digits for the whole day first: each message's forms times
+  its codeword's length.
+hint: 12 × 1 + 4 × 2 + 2 × 3 + 1 × 4 + 1 × 4.
+hint: 34 digits for 20 forms.
+answer: 1.7 binary digits a form: 34 digits for 20 forms. The day's entropy
+  is 1.671 bits a form, so the code spends 0.029 more.
+accept: number 1.7 ±0.005
+from: code/ch04-a-code-you-cannot-misread/byhand.py
+skill: I can build Huffman's code for a few messages by joining the two smallest piles, and work out its average length.
+
+id: ch04-2
+ask: A code has codewords of 1, 2, 2 and 3 binary digits. What is its
+  Kraft's sum? (three decimals)
+hint: Each codeword of length L adds 1/2 to the power L.
+hint: 1/2 + 1/4 + 1/4 + 1/8.
+answer: 1.125. Above 1, so this cannot be a prefix code: some codeword is
+  the start of another (0, 10, 11 and 110: 11 starts 110).
+accept: number 1.125 ±0.0005
+from: code/ch04-a-code-you-cannot-misread/byhand.py
+skill: I can add up Kraft's sum for a list of code lengths and say whether a prefix code with those lengths can exist.
+
+id: ch04-3
+ask: Order-0, the novel's bytes carry 4.529 bits a byte. Will Huffman's code
+  for those bytes average
+  (a) less than 4.529 binary digits a byte
+  (b) exactly 4.529
+  (c) a little more than 4.529
+hint: Every codeword is a whole number of binary digits.
+hint: No code that can be read back averages fewer digits than the
+  entropy.
+answer: (c): 4.565 binary digits a byte, 0.036 above the entropy. No code
+  that reads back the same text can go below 4.529, and whole digits cost a
+  little more.
+accept: choice c
+from: results/raw/ch04-novel.txt
+skill: I can say why a code that reads back exactly never averages fewer binary digits than the entropy.
+
+id: ch04-4
+ask: Rohan's code gives the commonest bytes the shortest strings, 0, 1, 00,
+  01, 10, 11, 000, ..., and averages 2.481 binary digits a byte on the novel,
+  below its entropy of 4.529. When taar reads the novel back from those
+  digits, will it get
+  (a) the novel exactly
+  (b) a different text
+hint: Is 0, the space's codeword, the start of 00, t's codeword?
+hint: Kraft's sum of Rohan's code is 5.531.
+answer: (b): taar reads back a different text, from the first byte on. 0
+  is the start of 00, so the digits can be read more than one way; Kraft's
+  sum, 5.531, says no reading of these lengths can work.
+accept: choice b
+from: results/raw/ch04-rank.txt
+
+id: ch04-5
+ask: Morse code sends E as one dot and A as dot dash. Why does the operator
+  need a gap between letters? Answer in one line.
+hint: Write E then T without a gap.
+hint: Dot dash is also A.
+answer: Because E's dot is the start of A's dot dash: without the gap, dot
+  dash could be A or E then T. A prefix code, where no codeword is the start
+  of another, needs no gaps.
+accept: words start of|prefix|begins|beginning|two ways|both|ambiguous|E then T|E and T|where a letter ends|where one ends
+skill: I can explain why a prefix code needs no gaps between its codewords.
+
+id: ch04-6
+ask: taar's file of the novel starts with 256 numbers before the coded text.
+  What are they, and why must the file carry them? Answer in one line.
+hint: The decoder at the other end did not count the novel.
+hint: With the lengths, the counting rule gives every codeword.
+answer: The code table: the length of each byte's codeword. The decoder
+  never saw the novel's counts, and the lengths alone give it every
+  codeword, so it can read the digits back.
+accept: words code table|code lengths|lengths|codeword|the code|decoder|read back|table
+skill: I can say what a compressed file must carry besides the coded text, and what that costs.
+
+id: ch04-7
+ask: On a day where ARRIVED SAFELY is 7 forms in 8 and FATHER SERIOUS 1 in
+  8, the average surprise is 0.544 bits a form. Huffman's code gives each
+  message 1 binary digit. How many digits a form are wasted? (three
+  decimals)
+hint: A code with two messages spends at least 1 digit a form.
+hint: 1 − 0.544.
+answer: 0.456 binary digits a form: the code spends 1 digit, the forms
+  carry 0.544 bits. A whole digit cannot be cut smaller for the expected
+  message.
+accept: number 0.456 ±0.005
+from: code/ch04-a-code-you-cannot-misread/byhand.py
+skill: I can work out what whole binary digits waste when one message is very likely.
+
+id: ch04-8
+ask: With no bytes known, Huffman's code wastes 0.036 binary digits a byte
+  on the novel. With three bytes known and one Huffman code for each row of
+  chapter 3's table, will the waste be
+  (a) smaller than 0.036
+  (b) about the same
+  (c) bigger than 0.036
+hint: With three bytes known, the next byte is often nearly certain.
+hint: A nearly certain byte still costs at least one whole digit.
+answer: (c): 0.218 binary digits a byte (2.190 against 1.972). The better
+  the guess, the more of each whole digit is wasted.
+accept: choice c
+from: results/raw/ch04-orders.txt

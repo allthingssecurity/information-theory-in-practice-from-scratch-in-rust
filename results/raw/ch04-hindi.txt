@@ -1,0 +1,21 @@
+# command: cargo run -q --release -- huff data/hindi.txt; huff --chars data/hindi.txt; huff --order 3 data/hindi.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# date: 2026-12-17
+average code length: 3.619 binary digits a byte (Huffman code), the 97 rows of share × digits added
+average surprise:    3.586 bits a byte (entropy)
+Kraft's sum: 1.000 (97 codewords: 1/2 to the power of each length, added)
+Mitali's slip: 3.619 bits a byte (Huffman code, 2 to 20 binary digits a codeword), hindi.txt, 1106879 bytes; 0.033 above the entropy
+average code length: 4.927 binary digits a character (Huffman code), the 122 rows of share × digits added
+average surprise:    4.893 bits a character (entropy)
+Kraft's sum: 1.000 (122 codewords: 1/2 to the power of each length, added)
+Mitali's slip: 4.927 bits a character (Huffman code, 2 to 19 binary digits a codeword), hindi.txt, 433989 characters; 0.033 above the entropy
+counted: data/hindi.txt, 1106879 bytes
+known     rows  entropy           Huffman, a code a row  whole digits waste
+    0        1  3.586 bits a byte  3.619 digits a byte      0.033
+    1       97  1.918 bits a byte  2.207 digits a byte      0.289
+    2      564  1.705 bits a byte  2.090 digits a byte      0.385
+    3     1290  1.409 bits a byte  1.805 digits a byte      0.396
+Mitali's slip: 3 bytes known: 1.805 binary digits a byte with one Huffman code a row, 0.396 above 1.409 bits a byte (order-3 entropy), hindi.txt, 1106879 bytes; the 1290 code tables not counted

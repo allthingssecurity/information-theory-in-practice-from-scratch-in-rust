@@ -1,0 +1,21 @@
+# command: cargo run -q --release -- quiz part2-review --key (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/quiz/part2-review.txt (1847 bytes, sha256 31f76504039e)
+# date: 2026-12-17
+**p2-1.** Counted on the novel with nine letters known, taar gave 0.529 bits a letter. Why is that number not to be believed until it is tested on text the counts were not made from? Answer in one line.
+
+Counts scored on the text they were made from have seen every letter they score, so they look too good (overfitting); on the held-out text about half the letters were never seen after their nine letters.
+
+**p2-2.** Two of Gopal dadu's twenty forms said SEND MONEY. How many bits of surprise does that message carry? (three decimals)
+
+3.322 bits: 2 of 20 is one in 10, and log₂ 10 = 3.322.
+
+**p2-3.** Day A: 20 forms, 4 each of five messages. Day B: 20 forms, 12 of them ARRIVED SAFELY, then 4, 2, 1 and 1. Which day has the bigger average surprise a form?
+  (a) day A
+  (b) day B
+  (c) the same
+
+(a): day A, log₂ 5 = 2.322 bits a form, against 1.671 for day B. The even spread costs the most.
+

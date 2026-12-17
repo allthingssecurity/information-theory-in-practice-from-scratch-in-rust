@@ -1,0 +1,12 @@
+# command: python3 -c ... lab/out/english.taar lab/out/flip.taar; cargo run -q --release -- huff --decode lab/out/flip.taar lab/out/flip.txt; python3 -c ... data/english.txt lab/out/flip.txt (in code/; README step 6)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+flipped: one binary digit of byte 300000 of lab/out/english.taar into lab/out/flip.taar
+read: lab/out/flip.taar, 421361 bytes: a code table of 96 codewords, then 421092 bytes of coded text
+wrote: lab/out/flip.txt, 737914 bytes
+bytes that differ: 2 of 737914, the first is byte 525736
+the novel:  eld, but without any success,-
+read back:  eld, but without anyheuccess,-

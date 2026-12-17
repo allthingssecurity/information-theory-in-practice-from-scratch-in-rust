@@ -1,0 +1,46 @@
+# command: cargo run -q --release -- quiz ch04 --key (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/quiz/ch04.txt (5348 bytes, sha256 37d77f8a2039)
+# date: 2026-12-17
+**ch04-1.** Gopal dadu's spike of 20 forms gets Huffman's code: ARRIVED SAFELY (12 forms) 1 binary digit, MANY HAPPY RETURNS OF THE DAY (4) 2 digits, SEND MONEY (2) 3 digits, and the two single forms 4 digits each. How many binary digits a form does the day cost on average?
+
+1.7 binary digits a form: 34 digits for 20 forms. The day's entropy is 1.671 bits a form, so the code spends 0.029 more.
+
+**ch04-2.** A code has codewords of 1, 2, 2 and 3 binary digits. What is its Kraft's sum? (three decimals)
+
+1.125. Above 1, so this cannot be a prefix code: some codeword is the start of another (0, 10, 11 and 110: 11 starts 110).
+
+**ch04-3.** Order-0, the novel's bytes carry 4.529 bits a byte. Will Huffman's code for those bytes average
+  (a) less than 4.529 binary digits a byte
+  (b) exactly 4.529
+  (c) a little more than 4.529
+
+(c): 4.565 binary digits a byte, 0.036 above the entropy. No code that reads back the same text can go below 4.529, and whole digits cost a little more.
+
+**ch04-4.** Rohan's code gives the commonest bytes the shortest strings, 0, 1, 00, 01, 10, 11, 000, ..., and averages 2.481 binary digits a byte on the novel, below its entropy of 4.529. When taar reads the novel back from those digits, will it get
+  (a) the novel exactly
+  (b) a different text
+
+(b): taar reads back a different text, from the first byte on. 0 is the start of 00, so the digits can be read more than one way; Kraft's sum, 5.531, says no reading of these lengths can work.
+
+**ch04-5.** Morse code sends E as one dot and A as dot dash. Why does the operator need a gap between letters? Answer in one line.
+
+Because E's dot is the start of A's dot dash: without the gap, dot dash could be A or E then T. A prefix code, where no codeword is the start of another, needs no gaps.
+
+**ch04-6.** taar's file of the novel starts with 256 numbers before the coded text. What are they, and why must the file carry them? Answer in one line.
+
+The code table: the length of each byte's codeword. The decoder never saw the novel's counts, and the lengths alone give it every codeword, so it can read the digits back.
+
+**ch04-7.** On a day where ARRIVED SAFELY is 7 forms in 8 and FATHER SERIOUS 1 in 8, the average surprise is 0.544 bits a form. Huffman's code gives each message 1 binary digit. How many digits a form are wasted? (three decimals)
+
+0.456 binary digits a form: the code spends 1 digit, the forms carry 0.544 bits. A whole digit cannot be cut smaller for the expected message.
+
+**ch04-8.** With no bytes known, Huffman's code wastes 0.036 binary digits a byte on the novel. With three bytes known and one Huffman code for each row of chapter 3's table, will the waste be
+  (a) smaller than 0.036
+  (b) about the same
+  (c) bigger than 0.036
+
+(c): 0.218 binary digits a byte (2.190 against 1.972). The better the guess, the more of each whole digit is wasted.
+

@@ -74,7 +74,7 @@ impl Counts {
     }
 
     /// The rows of the table: the windows of one context, side by side.
-    fn rows(&self) -> impl Iterator<Item = &[(u128, u64)]> {
+    pub fn rows(&self) -> impl Iterator<Item = &[(u128, u64)]> {
         self.windows.chunk_by(|a, b| a.0 >> 8 == b.0 >> 8)
     }
 

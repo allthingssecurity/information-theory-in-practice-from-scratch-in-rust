@@ -20,6 +20,11 @@ const COMMANDS: &[(&str, &str, Run)] = &[
         taar::context::main,
     ),
     (
+        "huff",
+        "a Huffman code: its table, a file coded and read back (chapter 4)",
+        taar::huffman::main,
+    ),
+    (
         "quiz",
         "the chapter's questions, offline: taar quiz ch01",
         taar::quiz::main,

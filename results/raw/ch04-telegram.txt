@@ -1,0 +1,152 @@
+# command: cargo run -q --release -- huff --capitals data/english.txt ch01-the-price-of-a-word/telegram.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/ch01-the-price-of-a-word/telegram.txt (64 bytes, sha256 7689975c99a9)
+# date: 2026-12-17
+counted: data/english.txt, 737914 bytes (a and A as one), 71 different
+   #     seen  surprise     digits  codeword             byte
+   1   123079   2.584 bits        3  000                  space
+   2    72582   3.346 bits        3  001                  E
+   3    49335   3.903 bits        4  1010                 T
+   4    43825   4.074 bits        4  0100                 A
+   5    42025   4.134 bits        4  1000                 O
+   6    40097   4.202 bits        4  0110                 I
+   7    39650   4.218 bits        4  0111                 N
+   8    35632   4.372 bits        4  0101                 H
+   9    34943   4.400 bits        4  1001                 S
+  10    33978   4.441 bits        5  11000                R
+  11    23183   4.992 bits        5  10110                D
+  12    23004   5.003 bits        5  10111                L
+  13    15786   5.547 bits        6  111001               U
+  14    15378   5.585 bits        6  111000               M
+  15    14529   5.666 bits        6  110010               newline
+  16    14229   5.697 bits        6  110101               C
+  17    13241   5.800 bits        6  111011               Y
+  18    12726   5.858 bits        6  111010               W
+  19    12617   5.870 bits        6  110110               F
+  20    10588   6.123 bits        6  110111               G
+  21     9849   6.227 bits        6  110011               ,
+  22     9491   6.281 bits        6  110100               B
+  23     8709   6.405 bits        7  1111001              P
+  24     6453   6.837 bits        7  1111000              .
+  25     6006   6.941 bits        7  1111010              V
+  26     4591   7.329 bits        7  1111011              byte 128
+  27     4591   7.329 bits        7  1111100              byte 226
+  28     3357   7.780 bits        8  11111010             K
+  29     1919   8.587 bits        9  111111011            byte 156
+  30     1887   8.611 bits        9  111111100            byte 157
+  31     1704   8.758 bits        9  111110111            ;
+  32     1360   9.084 bits        9  111110110            -
+  33     1096   9.395 bits        9  111111010            _
+  34     1004   9.522 bits        9  111111000            X
+  35      970   9.571 bits        9  111111001            Z
+  36      919   9.649 bits       10  1111111010           J
+  37      761   9.921 bits       10  1111111100           byte 153
+  38      649  10.151 bits       10  1111111011           Q
+  39      479  10.589 bits       11  11111111100          ?
+  40      425  10.762 bits       11  11111111010          !
+  41      279  11.369 bits       11  11111111011          :
+  42      197  11.871 bits       12  111111111010         [
+  43      197  11.871 bits       12  111111111011         ]
+  44       83  13.118 bits       13  1111111111000        1
+  45       69  13.385 bits       13  1111111111001        4
+  46       58  13.635 bits       13  1111111111010        8
+  47       53  13.765 bits       14  11111111111010       9
+  48       43  14.067 bits       14  11111111111000       2
+  49       36  14.323 bits       14  11111111111001       3
+  50       30  14.586 bits       14  11111111110110       (
+  51       30  14.586 bits       14  11111111110111       )
+  52       26  14.793 bits       15  111111111111010      6
+  53       24  14.908 bits       15  111111111111100      byte 152
+  54       23  14.970 bits       15  111111111111001      5
+  55       21  15.101 bits       15  111111111111011      7
+  56       18  15.323 bits       15  111111111110110      *
+  57       18  15.323 bits       15  111111111110111      /
+  58       15  15.586 bits       15  111111111111101      byte 195
+  59       13  15.793 bits       15  111111111111000      0
+  60        8  16.493 bits       16  1111111111111100     byte 170
+  61        4  17.493 bits       17  11111111111111010    {
+  62        4  17.493 bits       17  11111111111111011    }
+  63        4  17.493 bits       17  11111111111111100    byte 160
+  64        4  17.493 bits       18  111111111111111010   ^
+  65        2  18.493 bits       18  111111111111111011   byte 169
+  66        2  18.493 bits       18  111111111111111100   byte 183
+  67        2  18.493 bits       18  111111111111111101   byte 194
+  68        1  19.493 bits       19  1111111111111111100  &
+  69        1  19.493 bits       19  1111111111111111101  byte 147
+  70        1  19.493 bits       19  1111111111111111110  byte 162
+  71        1  19.493 bits       19  1111111111111111111  byte 197
+average code length: 4.443 binary digits a byte (Huffman code), the 71 rows of share × digits added
+average surprise:    4.410 bits a byte (entropy)
+Kraft's sum: 1.000 (71 codewords: 1/2 to the power of each length, added)
+Mitali's slip: 4.443 bits a byte (Huffman code, 3 to 19 binary digits a codeword), english.txt, 737914 bytes (a and A as one); 0.034 above the entropy
+message: ch01-the-price-of-a-word/telegram.txt, 63 bytes
+  #  letter      surprise  digits  codeword
+  1  M          5.585 bits       6  111000
+  2  A          4.074 bits       4  0100
+  3  N          4.218 bits       4  0111
+  4  Y          5.800 bits       6  111011
+  5  space      2.584 bits       3  000
+  6  H          4.372 bits       4  0101
+  7  A          4.074 bits       4  0100
+  8  P          6.405 bits       7  1111001
+  9  P          6.405 bits       7  1111001
+ 10  Y          5.800 bits       6  111011
+ 11  space      2.584 bits       3  000
+ 12  R          4.441 bits       5  11000
+ 13  E          3.346 bits       3  001
+ 14  T          3.903 bits       4  1010
+ 15  U          5.547 bits       6  111001
+ 16  R          4.441 bits       5  11000
+ 17  N          4.218 bits       4  0111
+ 18  S          4.400 bits       4  1001
+ 19  space      2.584 bits       3  000
+ 20  O          4.134 bits       4  1000
+ 21  F          5.870 bits       6  110110
+ 22  space      2.584 bits       3  000
+ 23  T          3.903 bits       4  1010
+ 24  H          4.372 bits       4  0101
+ 25  E          3.346 bits       3  001
+ 26  space      2.584 bits       3  000
+ 27  D          4.992 bits       5  10110
+ 28  A          4.074 bits       4  0100
+ 29  Y          5.800 bits       6  111011
+ 30  space      2.584 bits       3  000
+ 31  S          4.400 bits       4  1001
+ 32  T          3.903 bits       4  1010
+ 33  O          4.134 bits       4  1000
+ 34  P          6.405 bits       7  1111001
+ 35  space      2.584 bits       3  000
+ 36  1         13.118 bits      13  1111111111000
+ 37  5         14.970 bits      15  111111111111001
+ 38  space      2.584 bits       3  000
+ 39  T          3.903 bits       4  1010
+ 40  O          4.134 bits       4  1000
+ 41  D          4.992 bits       5  10110
+ 42  A          4.074 bits       4  0100
+ 43  Y          5.800 bits       6  111011
+ 44  space      2.584 bits       3  000
+ 45  S          4.400 bits       4  1001
+ 46  T          3.903 bits       4  1010
+ 47  O          4.134 bits       4  1000
+ 48  P          6.405 bits       7  1111001
+ 49  space      2.584 bits       3  000
+ 50  B          6.281 bits       6  110100
+ 51  L          5.003 bits       5  10111
+ 52  E          3.346 bits       3  001
+ 53  S          4.400 bits       4  1001
+ 54  S          4.400 bits       4  1001
+ 55  I          4.202 bits       4  0110
+ 56  N          4.218 bits       4  0111
+ 57  G          6.123 bits       6  110111
+ 58  S          4.400 bits       4  1001
+ 59  space      2.584 bits       3  000
+ 60  D          4.992 bits       5  10110
+ 61  A          4.074 bits       4  0100
+ 62  D          4.992 bits       5  10110
+ 63  U          5.547 bits       6  111001
+the wire: 111000010001111110110000101010011110011111001111011000110000011010111001110000111100100010001101100001010010100100010110010011101100010011010100011110010001111111111000111111111111001000101010001011001001110110001001101010001111001000110100101110011001100101100111110111100100010110010010110111001
+read back: MANY HAPPY RETURNS OF THE DAY STOP 15 TODAY STOP BLESSINGS DADU
+The telegram: 63 bytes, 297 binary digits by this code (292.595 bits by these chances)
