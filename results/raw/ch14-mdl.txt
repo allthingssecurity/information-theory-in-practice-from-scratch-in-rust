@@ -1,0 +1,16 @@
+# command: cargo run -q --release -- quant --mdl lab/out/ch09-english.net data/english.txt (in code/; THREADS=4)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/lab/out/ch09-english.net (674849 bytes, sha256 6e4075d36996)
+# date: 2026-12-17
+network: ch09-english.net, 168704 parameters in 5272 blocks of 32, each block with one fp16 scale
+text: english.txt, 737914 bytes, all of it coded by chapter 10's coder
+setting           network file  coded text       sum  bits a byte
+f32 (as trained)        674849      141969    816818        8.855
+8 bits                  179267      142043    321310        3.483
+4 bits                   94915      157595    252510        2.738
+2 bits                   52739      404366    457105        4.956
+1.58 bits                44304      471336    515640        5.590
+Mitali's slip: the smallest sum is 252510 bytes, at 4 bits (2.738 bits a byte), english.txt, 737914 bytes

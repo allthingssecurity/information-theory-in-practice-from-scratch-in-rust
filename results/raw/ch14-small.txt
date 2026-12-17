@@ -1,0 +1,27 @@
+# command: cargo run -q --release -- quant [--bits B] --mdl lab/out/small.net data/english.txt, B = 5, 6, 7; xz -9 -T1 -c data/english.txt (in code/; THREADS=4)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/lab/out/small.net (132641 bytes, sha256 91598dcc9ee2)
+# date: 2026-12-17
+network: small.net, 33152 parameters in 1036 blocks of 32, each block with one fp16 scale
+text: english.txt, 737914 bytes, all of it coded by chapter 10's coder
+setting           network file  coded text       sum  bits a byte
+f32 (as trained)        132641      183484    316125        3.427
+8 bits                   35243      183573    218816        2.372
+4 bits                   18667      210612    229279        2.486
+2 bits                   10379      531662    542041        5.876
+1.58 bits                 8722      521199    529921        5.745
+Mitali's slip: the smallest sum is 218816 bytes, at 8 bits (2.372 bits a byte), english.txt, 737914 bytes
+
+5 bits                   22811      189718    212529        2.304
+Mitali's slip: the smallest sum is 212529 bytes, at 5 bits (2.304 bits a byte), english.txt, 737914 bytes
+
+6 bits                   26955      185055    212010        2.298
+Mitali's slip: the smallest sum is 212010 bytes, at 6 bits (2.298 bits a byte), english.txt, 737914 bytes
+
+7 bits                   31099      183891    214990        2.331
+Mitali's slip: the smallest sum is 214990 bytes, at 7 bits (2.331 bits a byte), english.txt, 737914 bytes
+
+xz -9 -T1 data/english.txt: 215932 bytes

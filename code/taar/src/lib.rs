@@ -30,8 +30,11 @@
 //! how much each draw gambles and a watermark a counter can find
 //! (`sample`). Chapter 13 compares two networks' chances byte by byte in KL
 //! (`kl`), trains a small student on a big network's chances (`distil`),
-//! and nudges a network toward a reward on a KL leash (`tune`). It is
-//! learning code: not audited, and not meant for anyone's real data.
+//! and nudges a network toward a reward on a KL leash (`tune`). Chapter 14
+//! stores a network in fewer bits a weight, a small whole number a weight
+//! and one scale a block, and codes those numbers by how common each is
+//! (`quant`). It is learning code: not audited, and not meant for anyone's
+//! real data.
 
 #![forbid(unsafe_code)]
 
@@ -47,6 +50,7 @@ pub mod model;
 pub mod net;
 pub mod netzip;
 pub mod ppl;
+pub mod quant;
 pub mod quiz;
 pub mod sample;
 pub mod surprise;

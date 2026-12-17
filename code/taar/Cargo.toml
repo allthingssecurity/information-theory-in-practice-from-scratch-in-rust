@@ -1,6 +1,6 @@
 [package]
 name = "taar"
-version = "0.13.0"
+version = "0.14.0"
 description = "Surprise, codes, models and a noisy wire, built from scratch for the book \"Information Theory in Practice: Compression and the Bits Behind LLMs, from Scratch in Rust\""
 edition.workspace = true
 rust-version.workspace = true

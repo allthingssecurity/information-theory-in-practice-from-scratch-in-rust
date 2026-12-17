@@ -1,0 +1,108 @@
+# command: python3 code/ch14-bits-per-weight/byhand.py --answers (Python 3.15.2)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# date: 2026-12-17
+§14.1 rice: 1,237 / 50 = 24.74 steps, said as 25: 1,250 grams
+§14.1 saffron: 2.33 / 0.1 = 23.3 steps, said as 23: 2.3 grams
+§14.1 an f32: 2^32 = 4,294,967,296 values
+§14.1 4,096 + 33,024 + 65,792 + 65,792 = 168,704 parameters
+§14.1 f32: 168,704 × 4 bytes = 674,816 bytes, + 33 bytes of header = 674,849 (ch09-english.net: 674,849)
+§14.1 the three layers, used for each guess: 33,024 + 65,792 + 65,792 = 164,608: 128 × 256 + 256 × 256 + 256 × 256 = 163,840 multiplied by, and 256 × 3 = 768 added
+§14.1 blocks of 32: 4,096 / 32 = 128, 33,024 / 32 = 1032, 65,792 / 32 = 2056, 65,792 / 32 = 2056; 5,272 blocks
+§14.2 4 bits: 2^4 = 16 codes, from -8 to 7
+§14.2 weights [0.12, -0.4, 0.05, 0.31]; the biggest by size -0.4
+§14.2 scale = -0.4 / -8 = 0.05
+§14.2   +0.12 / 0.05 = +2.4, rounded +2; back 2 × 0.05 = +0.10; off by +0.02
+§14.2   -0.40 / 0.05 = -8.0, rounded -8; back -8 × 0.05 = -0.40; off by +0.00
+§14.2   +0.05 / 0.05 = +1.0, rounded +1; back 1 × 0.05 = +0.05; off by +0.00
+§14.2   +0.31 / 0.05 = +6.2, rounded +6; back 6 × 0.05 = +0.30; off by +0.01
+§14.2 the scale stored as fp16: 0.049987793 (exactly 819 / 16384)
+§14.2   0.05 = 1.6 × 2^-5; 0.6 × 1024 = 614.4, kept 614: (1 + 614/1024) × 2^-5 = 0.049987793
+§14.2 a block of 4: 4 × 4 + 16 = 32 bits for 4 weights, 8 bits a weight; the scale's share 16 / 4 = 4
+§14.2 a block of 32: 32 × 4 + 16 = 144 bits for 32 weights, 4.5 bits a weight; the scale's share 16 / 32 = 0.5
+§14.2 8 bits: 8 + 16/32 = 8.5 bits a weight
+§14.2 4 bits: 4 + 16/32 = 4.5 bits a weight
+§14.2 2 bits: 2 + 16/32 = 2.5 bits a weight
+§14.2 biggest weight +0.40: scale 0.40 / -8 = -0.05; codes [-8, 2]; back [0.4, -0.1]
+§14.3 8 bits: 179,267 bytes × 8 / 168,704 = 8.501 bits a weight; held-out 1.825 against 1.825: +0.001 bits a byte; KL 0.0007 (ch14-table.txt)
+§14.3 4 bits: 94,915 bytes × 8 / 168,704 = 4.501 bits a weight; held-out 1.963 against 1.825: +0.139 bits a byte; KL 0.1629 (ch14-table.txt)
+§14.3 2 bits: 52,739 bytes × 8 / 168,704 = 2.501 bits a weight; held-out 4.531 against 1.825: +2.706 bits a byte; KL 2.8523 (ch14-table.txt)
+§14.3 1.58 bits: 44,304 bytes × 8 / 168,704 = 2.101 bits a weight; held-out 5.134 against 1.825: +3.310 bits a byte; KL 3.5286 (ch14-table.txt)
+§14.3 f32: 674,849 × 8 / 168,704 = 32.002 bits a weight
+§14.3 4 bits by hand: codes 168,704 × 4 / 8 = 84,352; scales 5,272 × 2 = 10,544; header 19; total 94,915 bytes
+§14.3 f32 against 8 bits: 674,849 / 179,267 = 3.76 times smaller
+§14.3 the same first guess at 4 bits: 82.2% (ch14-save.txt); a different one: 17.8%, one byte in 5.6
+§14.3 f32 against 4 bits: 674,849 / 94,915 = 7.11 times smaller
+§14.3 the rise at 4 bits on the held-out text: 0.139 × 73,792 = 10,257 bits = 1,282 bytes
+§14.4 f32: 674,849 + 141,969 = 816,818 bytes, 8.855 bits a byte
+§14.4 8 bits: 179,267 + 142,043 = 321,310 bytes, 3.483 bits a byte
+§14.4 4 bits: 94,915 + 157,595 = 252,510 bytes, 2.738 bits a byte
+§14.4 2 bits: 52,739 + 404,366 = 457,105 bytes, 4.956 bits a byte
+§14.4 1.58 bits: 44,304 + 471,336 = 515,640 bytes, 5.590 bits a byte
+§14.4 f32 against 4 bits: 816,818 / 252,510 = 3.23
+§14.4 4 bits against xz -9: 252,510 - 215,932 = 36,578 bytes more; 1.17 times
+§14.4 f32 to 4 bits: the network 579,934 bytes smaller, the novel 15,626 bytes dearer
+§14.4 8 bits to 4: the network 84,352 bytes smaller, the novel 15,552 bytes dearer
+§14.4 4 bits to 2: the network 42,176 bytes smaller, the novel 246,771 bytes dearer
+§14.5 1, 3 and 9 grams, each on the far pan (+), off (0) or on the packet's pan (-):
+§14.5   2 = -1×1 +1×3
+§14.5   5 = -1×1 -1×3 +1×9
+§14.5   7 = +1×1 -1×3 +1×9
+§14.5   13 = +1×1 +1×3 +1×9
+§14.5 3 × 3 × 3 = 27 patterns; 1 + 3 + 9 = 13 grams on one side, 0, and 13 on the other
+§14.5 log2 3 = 1.5850 bits: 2^1 = 2 < 3 < 4 = 2^2
+§14.5 five ternary codes: 3^5 = 243 patterns ≤ 2^8 = 256, so 8 / 5 = 1.6 bits a code; 3^5 against 2^7.925
+§14.5 packed: 168,704 / 5 = 33,741 bytes (rounded up); + scales 10,544 + header 19 = 44,304 bytes; 2.101 bits a weight
+§14.5 codes -1, 0, +1, +1, -1 → 0, 1, 2, 2, 0 → 0 + 1×3 + 2×9 + 2×27 + 0×81 = 75
+§14.5 BitNet's rule on [0.3, -0.02, 0.1, -0.2]: average size (0.30 + 0.02 + 0.10 + 0.20) / 4 = 0.155; fp16 0.155029
+§14.5   +0.30 / 0.155 = +1.94, -0.02 / 0.155 = -0.13, +0.10 / 0.155 = +0.65, -0.20 / 0.155 = -1.29 → codes [1, 0, 1, -1]
+§14.5 Rohan's rule, the biggest by size: +0.30 / 0.30 = +1.00, -0.02 / 0.30 = -0.07, +0.10 / 0.30 = +0.33, -0.20 / 0.30 = -0.67 → codes [1, 0, 0, -1]
+§14.5 LLaMA 3B: 7.89 GB, perplexity 10.04, log2 3.328 bits a token (BitNet Table 1)
+§14.5 BitNet b1.58 3B: 2.22 GB, perplexity 9.91, log2 3.309 bits a token (BitNet Table 1)
+§14.5 7.89 / 2.22 = 3.55 times smaller
+§14.6 4-bit codes: 168,704 in all
+§14.6   code -8: 6,563 / 168,704 = 0.039; surprise log2(168,704 / 6,563) = 4.684 bits
+§14.6   code -1: 19,072 / 168,704 = 0.113; surprise log2(168,704 / 19,072) = 3.145 bits
+§14.6   code +0: 20,228 / 168,704 = 0.120; surprise log2(168,704 / 20,228) = 3.060 bits
+§14.6   code +1: 18,962 / 168,704 = 0.112; surprise log2(168,704 / 18,962) = 3.153 bits
+§14.6   code +7: 3,453 / 168,704 = 0.020; surprise log2(168,704 / 3,453) = 5.611 bits
+§14.6 entropy 3.783 bits a code; 168,704 × 3.783 / 8 = 79,777 bytes, against 84,352 packed (ch14-codes.txt: chapter 5's coder 79,864)
+§14.6 saved: 4,488 bytes; the file 94,915 - 4,488 = 90,427 bytes, 4.288 bits a weight
+§14.6 the far end's sum with the coded codes: 90,427 + 157,595 = 248,022 bytes
+§14.6 against the referees on the novel: 248,022 - 215,932 = 32,090 bytes above xz -9; 248,022 - 186,250 = 61,772 above bzip2 -9
+§14.6 code -8: 6,563, of them 5,272 blocks' biggest weights; code +7: 3,453
+§14.7 the telegram: 268.149 - 261.444 = 6.705 bits more at 4 bits; 0.106 a byte (ch14-telegram.txt)
+§14.7 8 bits: 262.212 - 261.444 = 0.768 bits more (ch14-telegram.txt)
+§14.7 2 bits: 347.85 - 261.444 = 86.406 bits more (ch14-telegram.txt)
+§14.7 1.58 bits: 347.385 - 261.444 = 85.941 bits more (ch14-telegram.txt)
+§14.8 Llama 3.1 8B, F16: 14.96 GiB × 2^30 × 8 / 16.0005 = 8.03 billion weights
+§14.8 Llama 3.1 8B, Q8_0: 7.95 GiB × 2^30 × 8 / 8.5008 = 8.03 billion weights
+§14.8 Llama 3.1 8B, Q4_K_M: 4.58 GiB × 2^30 × 8 / 4.8944 = 8.04 billion weights
+§14.8 LLaMA 3 8B Q8_0, 7.96 GiB: KL 0.001355 nats a token / ln 2 = 0.0020 bits a token (llama.cpp's perplexity README, research/notes-ch13.md)
+§14.8 LLaMA 3 8B Q4_K_M, 4.58 GiB: KL 0.031273 nats a token / ln 2 = 0.0451 bits a token (llama.cpp's perplexity README, research/notes-ch13.md)
+§14.8 LLaMA 3 8B Q2_K: KL 0.445132 nats a token / ln 2 = 0.6422 bits a token (llama.cpp's perplexity README, research/notes-ch13.md)
+§14.8 Q8_0: 32 × 8 + 16 = 272 bits for 32 weights, 8.5 a weight
+§14.8 Q4_K: 2 + 2 + 12 + 128 = 144 bytes for 256 weights, 4.5 a weight
+§14.8 F16: 14.96 GiB × 2^30 = 16.06 GB
+§14.8 OPT-125M against taar's network: 125,000,000 / 168,704 = 741
+§14.8 8.03 billion weights × 4.8944 / 8 = 4.91 GB
+§14.8 OPT-175B: RTN 4-bit log2(10.54 / 8.34) = 0.338 bits a token more; GPTQ 4-bit log2(8.37 / 8.34) = 0.005 (GPTQ Table 3)
+§14.8 OPT-125M: RTN 4-bit log2(37.28 / 27.65) = 0.431 bits a token more; GPTQ 4-bit log2(31.12 / 27.65) = 0.171 (GPTQ Table 3)
+-- answers --
+§G14.1 4 bits: held-out 1.963, +0.139 bits a byte (ch14-table.txt)
+§G14.2 the smallest sum: 4 bits, 252,510 bytes (ch14-mdl.txt)
+§G14.3 Rohan's ternary: 0.740 of the codes 0, against 0.300 by the average size (ch14-biggest.txt, ch14-table.txt)
+§G14.4 code -8: 6,563; code +7: 3,453 (ch14-codes.txt)
+§14.Y1 3 bits: 3.501 bits a weight, 73,827 bytes; held-out 2.456, +0.631; KL 0.7037 (ch14-three.txt)
+§14.Y2 small network, 8 bits: 35,243 + 183,573 = 218,816 bytes; against xz -9 215,932: +2,884; against bzip2 -9 186,250: +32,566 (ch14-small.txt)
+§14.Y2 small network, 7 bits: 31,099 + 183,891 = 214,990 bytes; against xz -9 215,932: -942; against bzip2 -9 186,250: +28,740 (ch14-small.txt)
+§14.Y2 small network, 6 bits: 26,955 + 185,055 = 212,010 bytes; against xz -9 215,932: -3,922; against bzip2 -9 186,250: +25,760 (ch14-small.txt)
+§14.Y2 small network, 5 bits: 22,811 + 189,718 = 212,529 bytes; against xz -9 215,932: -3,403; against bzip2 -9 186,250: +26,279 (ch14-small.txt)
+§14.Y2 small network, 4 bits: 18,667 + 210,612 = 229,279 bytes; against xz -9 215,932: +13,347; against bzip2 -9 186,250: +43,029 (ch14-small.txt)
+§14.Y3 2 bits on [0.12, -0.4, 0.05, 0.31]: codes -2 to +1; scale -0.40 / -2 = 0.199951; +0.12 / 0.2 = +0.60, -0.40 / 0.2 = -2.00, +0.05 / 0.2 = +0.25, +0.31 / 0.2 = +1.55 → codes [1, -2, 0, 1] (0.31 clamped to +1); back [0.2, -0.4, 0.0, 0.2]
+§ch14-1 a block of 32 at 4 bits: (32 × 4 + 16) / 32 = 4.5 bits a weight
+§ch14-2 the block [0.12, -0.4, 0.05, 0.31]: scale 0.05; 0.31 → code 6
+§ch14-4 log2 3 = 1.585 bits
+§ch14-5 a block of 64 at 4 bits: (64 × 4 + 16) / 64 = 4.25 bits a weight
+§ch14-8 8.03 billion × 4.8944 / 8 = 4.91 GB

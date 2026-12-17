@@ -1,0 +1,21 @@
+# command: cargo run -q --release -- quant --bits 3 --save lab/out/q3 lab/out/ch09-english.net; kl lab/out/ch09-english.net lab/out/q3.net data/english.txt (in code/; THREADS=4)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/lab/out/ch09-english.net (674849 bytes, sha256 6e4075d36996)
+# date: 2026-12-17
+wrote: q3.tq, 73827 bytes
+wrote: q3.tqc, 69587 bytes
+wrote: q3.net, 674849 bytes
+read back: both files give the same codes and scales
+
+text: data/english.txt (its last 10%, the held-out text), 73792 bytes
+first: ch09-english.net, 168704 parameters
+second: q3.net, 168704 parameters
+bits a byte on the text: first 1.825, second 2.456
+KL(first ‖ second): 0.7037 bits a byte, 0.4878 nats (weighed by the first's chances)
+KL(second ‖ first): 0.8589 bits a byte, 0.5953 nats (weighed by the second's chances)
+KL(first ‖ second), byte by byte: half the bytes below 0.4581; 99% below 4.0402; the largest 9.458 bits, at byte 39263 of them (.)
+the same first guess: 63.8% of the bytes
+Mitali's slip: 0.7037 bits a byte (KL(ch09-english.net ‖ q3.net)), english.txt held-out, 73792 bytes; 1.825 and 2.456 bits a byte on the text

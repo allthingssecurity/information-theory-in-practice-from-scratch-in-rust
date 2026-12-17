@@ -1,0 +1,31 @@
+# command: cargo run -q --release -- quant --bits 4 --save lab/out/q4 lab/out/ch09-english.net; kl lab/out/ch09-english.net lab/out/q4.net data/english.txt; xz/bzip2 on the files (in code/; THREADS=4)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/lab/out/ch09-english.net (674849 bytes, sha256 6e4075d36996)
+# date: 2026-12-17
+# version: bzip2, a block-sorting file compressor.  Version 1.0.8, 13-Jul-2019.; xz (XZ Utils) 5.8.4
+wrote: q4.tq, 94915 bytes
+wrote: q4.tqc, 90427 bytes
+wrote: q4.net, 674849 bytes
+read back: both files give the same codes and scales
+
+text: data/english.txt (its last 10%, the held-out text), 73792 bytes
+first: ch09-english.net, 168704 parameters
+second: q4.net, 168704 parameters
+bits a byte on the text: first 1.825, second 1.963
+KL(first ‖ second): 0.1629 bits a byte, 0.1129 nats (weighed by the first's chances)
+KL(second ‖ first): 0.1702 bits a byte, 0.1180 nats (weighed by the second's chances)
+KL(first ‖ second), byte by byte: half the bytes below 0.0928; 99% below 1.0343; the largest 4.366 bits, at byte 3840 of them (d)
+the same first guess: 82.2% of the bytes
+Mitali's slip: 0.1629 bits a byte (KL(ch09-english.net ‖ q4.net)), english.txt held-out, 73792 bytes; 1.825 and 1.963 bits a byte on the text
+
+lab/out/ch09-english.net, bzip2 -9: 644283 bytes
+lab/out/ch09-english.net, xz -9 -T1: 623240 bytes
+lab/out/q4.tq, bzip2 -9: 93933 bytes
+lab/out/q4.tq, xz -9 -T1: 89620 bytes
+lab/out/q4.tqc, bzip2 -9: 91152 bytes
+lab/out/q4.tqc, xz -9 -T1: 89624 bytes
+the scales alone, 10544 bytes; xz -9 -T1: 8944 bytes
+the codes alone, 84352 bytes; xz -9 -T1: 80660 bytes

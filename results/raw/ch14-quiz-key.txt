@@ -1,0 +1,48 @@
+# command: cargo run -q --release -- quiz ch14 --key (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/quiz/ch14.txt (5965 bytes, sha256 7abf54078c2c)
+# date: 2026-12-17
+**ch14-1.** A block of 32 weights is stored at 4 bits a weight, with one scale in fp16 (16 bits) for the whole block. How many bits does each weight cost, the scale included? (bits a weight)
+
+4.5 bits a weight: 32 × 4 + 16 = 144 bits for 32 weights. The scale adds 16 / 32 = 0.5 bit to every weight.
+
+**ch14-2.** A block holds four weights: 0.12, −0.40, 0.05 and 0.31. On the 4-bit grid (codes −8 to +7) the biggest weight, −0.40, lands on −8, so the scale is 0.05. What code does 0.31 get?
+
+6: 0.31 / 0.05 = 6.2, which rounds to 6. It comes back as 6 × 0.05 = 0.30, off by 0.01.
+
+**ch14-3.** Rohan says: "4 bits a weight is free." Chapter 9's network costs 1.825 bits a byte on the held-out text as trained. At 4 bits a weight, does the cost rise by less than 0.01, about 0.1, or more than 1 bit a byte?
+  (a) less than 0.01
+  (b) about 0.1
+  (c) more than 1
+
+(b): 1.963 bits a byte, 0.139 more, and KL 0.163 bits a byte. Not free; at 8 bits it nearly is (0.001 more).
+
+**ch14-4.** A ternary weight is one of three values, −1, 0 or +1. How many bits of information does one such weight hold if the three are equally likely? (three decimals)
+
+1.585 bits: log₂ 3 = 1.585, the "1.58" in BitNet b1.58's name. Packed five to a byte (3^5 = 243 fits in 256) each costs 8 / 5 = 1.6 bits.
+
+**ch14-5.** Make the blocks 64 weights long instead of 32, at 4 bits with one fp16 scale a block. How many bits a weight now, the scale included?
+
+4.25 bits a weight: the scale costs 16 / 64 = 0.25 bit a weight instead of 0.5. Fewer scales also fit the weights less closely, so the cost on the text rises a little.
+
+**ch14-6.** Rohan makes his ternary scale the block's biggest weight by size, instead of BitNet's average size. Compared with the average rule, will more of the codes be 0, or fewer?
+  (a) more of them 0
+  (b) fewer of them 0
+  (c) about the same
+
+(a): with the biggest weight as the scale 74% of the codes are 0, against 30% by the average size, and the held-out cost goes from 5.134 to 8.744 bits a byte, worse than no model at all.
+
+**ch14-7.** The 4-bit codes take 84,352 bytes packed, 4 bits each. Chapter 5's coder makes them 79,864 bytes and reads every code back. In one line, why can it make them smaller?
+
+The codes are not equally common: 0 and the small codes come far more often than −8 or +7, so the coder gives the common ones fewer bits; their entropy is 3.783 bits a code, not 4.
+
+**ch14-8.** Llama 3.1 8B has 8.03 billion weights. llama.cpp's Q4_K_M stores them at 4.8944 bits a weight. About how many gigabytes (10^9 bytes) is the file?
+
+About 4.91 GB: 8.03 billion × 4.8944 / 8 bytes. llama.cpp's README gives 4.58 GiB, the same size in units of 2^30 bytes.
+
+**ch14-9.** Below 4 bits a weight the network's file keeps shrinking, but the far end's sum (the network's file plus the novel coded with it) grows again. In one line, why?
+
+The coded novel grows faster than the file shrinks: from 4 bits to 2 the network saves 42,176 bytes, but its worse guesses cost the novel 246,771 bytes more.
+

@@ -65,6 +65,11 @@ const COMMANDS: &[(&str, &str, Run)] = &[
         taar::kl::main,
     ),
     (
+        "quant",
+        "a network stored in fewer bits a weight: KL and size (chapter 14)",
+        taar::quant::main,
+    ),
+    (
         "quiz",
         "the chapter's questions, offline: taar quiz ch01",
         taar::quiz::main,

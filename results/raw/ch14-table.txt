@@ -1,0 +1,16 @@
+# command: cargo run -q --release -- quant lab/out/ch09-english.net data/english.txt (in code/; THREADS=4)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/lab/out/ch09-english.net (674849 bytes, sha256 6e4075d36996)
+# date: 2026-12-17
+network: ch09-english.net, 168704 parameters in 5272 blocks of 32, each block with one fp16 scale
+held-out text: english.txt, the last 73792 bytes; KL is KL(as trained ‖ quantized), chapter 13's, in bits a byte
+setting           bits a weight  file bytes  held-out  rise    KL a byte  zeros
+f32 (as trained)         32.002      674849     1.825       -          -      -
+8 bits                    8.501      179267     1.825  +0.001     0.0007  0.008
+4 bits                    4.501       94915     1.963  +0.139     0.1629  0.120
+2 bits                    2.501       52739     4.531  +2.706     2.8523  0.443
+1.58 bits                 2.101       44304     5.134  +3.310     3.5286  0.300
+Mitali's slip: 4.501 bits a weight with the scales (4 bits): 1.963 bits a byte held-out, +0.139 on the network as trained; KL 0.1629 bits a byte; english.txt held-out, 73792 bytes
