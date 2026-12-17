@@ -1,0 +1,129 @@
+# Chapter 5, "Fractions of a bit": the tutor's questions.
+# Try it from code/: cargo run -q --release -- quiz ch05
+# Numbers: code/ch05-fractions-of-a-bit/byhand.py --answers, and
+# results/raw/ch05-*.txt.
+
+id: ch05-1
+ask: On a day of forms, ARRIVED SAFELY has the share 1/2, FATHER SERIOUS 1/4
+  (a third form has the last 1/4).
+  The number line starts as the whole stretch from 0 to 1. After ARRIVED
+  SAFELY, ARRIVED SAFELY, FATHER SERIOUS, how many bits is the width of the
+  stretch that is left?
+hint: Each form keeps its share of the stretch that is left.
+hint: The width is 1/2 × 1/2 × 1/4.
+hint: 1/16 is four halvings down from 1.
+answer: 4 bits: the width is 1/2 × 1/2 × 1/4 = 1/16, and log₂ 16 = 4, the
+  same as the surprises added, 1 + 1 + 2.
+accept: number 4 ±0.005
+from: code/ch05-fractions-of-a-bit/byhand.py
+skill: I can work out how wide the stretch of the number line is after a few symbols, and its bits.
+
+id: ch05-2
+ask: On chapter 4's day of eight forms, 7 of 8 forms say ARRIVED SAFELY and 1 says
+  FATHER SERIOUS. How many bits do the surprises of the day's 8 forms add up to?
+  (three decimals)
+hint: ARRIVED SAFELY's surprise is log₂(8/7), FATHER SERIOUS's log₂ 8.
+hint: log₂(8/7) = 0.193 bits; there are seven of them.
+hint: 7 × log₂(8/7) + 3.
+answer: 4.349 bits: 7 × 0.193 + 3 (unrounded, 1.349 + 3). The last
+  stretch is (7/8)^7 × 1/8 = 0.049087 wide, and log₂(1/0.049087) is the
+  same 4.349.
+accept: number 4.349 ±0.005
+from: code/ch05-fractions-of-a-bit/byhand.py
+
+id: ch05-3
+ask: The same day of eight forms, coded with a Huffman code (chapter 4) and with
+  the number line. Which is true?
+  (a) Huffman needs 8 binary digits, the number line 5
+  (b) both need 8
+  (c) Huffman needs 5, the number line 8
+hint: With two messages, what is the shortest codeword Huffman can give?
+hint: The number line needs about as many digits as the surprises add to,
+  4.349 bits, rounded up and at most 2 more.
+answer: (a): two messages get the codewords 0 and 1, one digit a form, 8
+  in all; the number line names its last stretch with the 5 digits 01011.
+accept: choice a
+from: results/raw/ch05-eight.txt
+skill: I can say why a Huffman code spends at least one binary digit a symbol and the number line does not.
+
+id: ch05-4
+ask: Rohan codes the telegram on the number line with f64 numbers in place
+  of whole numbers. Will it read back the same telegram?
+  (a) yes, f64 goes down to 10^-308
+  (b) no: it goes wrong after about 11 letters
+  (c) no: it goes wrong at the first letter
+hint: The width of the last stretch fits in an f64; does the low end keep
+  it?
+hint: An f64 keeps 53 binary digits; the first 11 letters used 51.900
+  bits.
+answer: (b): it reads back MANY HAPPY and the space after, then goes wrong
+  at letter 12. An f64 keeps 53 binary digits, and the low end needs more
+  digits than that to carry a stretch so narrow.
+accept: choice b
+from: results/raw/ch05-floats.txt
+
+id: ch05-5
+ask: taar's coder keeps the stretch on a ruler of whole-number marks. On a
+  ruler of 256 marks (0 to 255), the stretch is now marks 0 to 112. Which
+  binary digit can the coder write at once?
+hint: The middle of the ruler is at 128.
+hint: Both ends lie below 128, in the lower half.
+answer: 0: both ends are in the lower half, so the next digit is 0 whatever
+  comes after; the coder writes it and doubles the stretch to 0 to 225.
+accept: number 0
+from: code/ch05-fractions-of-a-bit/byhand.py
+skill: I can say which digit a stretch on the ruler settles, or that it must wait.
+
+id: ch05-6
+ask: Why does taar's coder wait, writing nothing yet, when the stretch lies
+  close around the middle of the ruler (from 64 to 191 on a ruler of 256)?
+  Answer in one line.
+hint: Where are the two ends: in the same half, or one in each?
+hint: The next digit is 0 if the message ends up below the middle, 1 if
+  above.
+answer: The stretch straddles the middle, so the next digit is not settled
+  yet; the coder zooms in on the middle and remembers one digit waiting,
+  which comes out as the opposite of the next digit written.
+accept: words straddl|middle|settle|decided|either half|both halves|one in each|each side|each half|not known|not yet|unknown|128|waiting|wait
+from: code/ch05-fractions-of-a-bit/byhand.py
+
+id: ch05-7
+ask: Why does taar's arithmetic coder use whole numbers and not
+  floating-point numbers? Answer in one line.
+hint: What happened to Rohan's telegram in f64?
+hint: The encoder and the decoder must cut the line in the same places.
+answer: Whole-number arithmetic gives the same result on every machine and
+  at both ends; rounding is done the same way by the encoder and the
+  decoder, so the decoder always finds the stretch the encoder chose.
+accept: words same|exact|every machine|both ends|round|precision|run out|53|too few|not enough|agree|differ|identical
+from: results/raw/ch05-floats.txt
+
+id: ch05-8
+ask: In taar, what does the coder get from the model, and what does it
+  never learn? Answer in one line.
+hint: Look at the Model trait: what does the encoder ask it for?
+hint: The coder never sees a letter.
+answer: The model gives whole-number counts: the total and each symbol's
+  stretch of it; the coder turns those into binary digits and never learns
+  what the symbols stand for (a byte, a letter, a form).
+accept: words count|stretch|total|chance|share|probabilit|frequenc
+from: code/taar/src/arith.rs
+skill: I can say what the model gives the coder, and why the coder needs nothing else.
+
+id: ch05-9
+ask: taar arith codes *Pride and Prejudice* with its own byte counts. The
+  surprises add up to 3,341,902.6 bits. How many binary digits does the
+  coded text take, the count table left out?
+  (a) about 3,368,700, like Huffman
+  (b) 3,341,903, less than one digit more
+  (c) about 3,000,000, below the surprises
+hint: The number line spends what the surprises add to, plus at most two
+  digits for the whole message.
+hint: No code can average fewer than the surprises add to with these
+  chances.
+answer: (b): 3,341,903 binary digits, 0.4 above the surprises' sum, against
+  Huffman's 3,368,730 (26,827.4 above). 4.529 bits a byte without the
+  table, 4.534 with it.
+accept: choice b
+from: results/raw/ch05-novel.txt
+skill: I can read taar arith's report: the coded text against the surprises, and the table it adds.

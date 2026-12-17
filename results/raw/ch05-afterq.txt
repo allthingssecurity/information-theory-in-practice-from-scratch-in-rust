@@ -1,0 +1,23 @@
+# command: cargo run -q --release -- huff ch05-fractions-of-a-bit/afterq.txt; arith ch05-fractions-of-a-bit/afterq.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/ch05-fractions-of-a-bit/afterq.txt (649 bytes, sha256 b8f23f9bf696)
+# date: 2026-12-17
+   2        1   9.342 bits        1  0         .
+average code length: 1.000 binary digits a byte (Huffman code), the 2 rows of share × digits added
+average surprise:    0.017 bits a byte (entropy)
+Kraft's sum: 1.000 (2 codewords: 1/2 to the power of each length, added)
+Mitali's slip: 1.000 bits a byte (Huffman code, 1 to 1 binary digits a codeword), afterq.txt, 649 bytes; 0.983 above the entropy
+
+counted: ch05-fractions-of-a-bit/afterq.txt, 649 bytes, 2 different
+message: ch05-fractions-of-a-bit/afterq.txt, 649 bytes
+the end: 2 more digits, 10 (none waiting)
+the wire: 011010010110
+read back: 649 bytes, the same as the message
+Mitali's slip: 12 binary digits for 649 bytes (arithmetic coding, 0.018 a byte), afterq.txt; the surprises add to 10.784 bits (0.017 a byte)
+
+wrote: lab/out/afterq-arith.taar, 19 bytes
+Mitali's slip: 0.234 bits a byte (arithmetic coding, table included), afterq.txt, 649 bytes; 0.018 without the table
+wrote: lab/out/afterq.taar, 351 bytes
+Mitali's slip: 4.327 bits a byte (Huffman code, table included), afterq.txt, 649 bytes; 1.000 without the table

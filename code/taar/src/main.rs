@@ -10,6 +10,11 @@ type Run = fn(&[String]) -> Result<(), String>;
 /// (name, one line of help, the function). Chapters add rows here.
 const COMMANDS: &[(&str, &str, Run)] = &[
     (
+        "arith",
+        "arithmetic coding: a file coded and read back (chapter 5)",
+        taar::arith::main,
+    ),
+    (
         "entropy",
         "the average surprise of a text, in bits a symbol (chapter 2)",
         taar::entropy::main,

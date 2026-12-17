@@ -1,0 +1,16 @@
+# command: cargo run -q --release -- arith --encode / --decode data/hindi.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# date: 2026-12-17
+read: data/hindi.txt, 1106879 bytes, 97 different
+model: each byte by its own count in the file (order-0)
+coded text: 3969650 binary digits in 496207 bytes (the last byte padded with 6 zeros)
+the surprises add to 3969649.6 bits: the coded text is 0.4 binary digits more
+count table: 97 counts, 487 bytes; the name: 5 bytes
+wrote: lab/out/hindi-arith.taar, 496699 bytes
+Mitali's slip: 3.590 bits a byte (arithmetic coding, table included), hindi.txt, 1106879 bytes; 3.586 without the table
+read: lab/out/hindi-arith.taar, 496699 bytes: a count table of 97 counts, then 496207 bytes of coded text
+wrote: lab/out/hindi.out.txt, 1106879 bytes
+# cmp: the two files are the same

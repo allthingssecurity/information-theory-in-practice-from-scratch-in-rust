@@ -1,0 +1,81 @@
+# command: cargo run -q --release -- arith --capitals data/english.txt ch01-the-price-of-a-word/telegram.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/ch01-the-price-of-a-word/telegram.txt (64 bytes, sha256 7689975c99a9)
+# date: 2026-12-17
+counted: data/english.txt, 737914 bytes (a and A as one), 71 different
+message: ch01-the-price-of-a-word/telegram.txt, 63 bytes
+  #  letter      seen  surprise     bits so far  digits  written
+  1  M          15378   5.585 bits       5.585       5  11001
+  2  A          43825   4.074 bits       9.658       6  0 (+2 waiting)
+  3  N          39650   4.218 bits      13.876      12  100010 (+1 waiting)
+  4  Y          13241   5.800 bits      19.677      19  1001010
+  5  space     123079   2.584 bits      22.260      22  010
+  6  H          35632   4.372 bits      26.633      24  10 (+1 waiting)
+  7  A          43825   4.074 bits      30.706      30  011010
+  8  P           8709   6.405 bits      37.111      35  10100 (+1 waiting)
+  9  P           8709   6.405 bits      43.516      43  10110111
+ 10  Y          13241   5.800 bits      49.316      49  110101
+ 11  space     123079   2.584 bits      51.900      51  00
+ 12  R          33978   4.441 bits      56.341      54  011 (+1 waiting)
+ 13  E          72582   3.346 bits      59.687      56  01 (+2 waiting)
+ 14  T          49335   3.903 bits      63.589      61  01110 (+1 waiting)
+ 15  U          15786   5.547 bits      69.136      68  1001101
+ 16  R          33978   4.441 bits      73.577      73  10000
+ 17  N          39650   4.218 bits      77.795      75  01 (+2 waiting)
+ 18  S          34943   4.400 bits      82.195      81  100010
+ 19  space     123079   2.584 bits      84.779      82  0 (+1 waiting)
+ 20  O          42025   4.134 bits      88.913      88  100011
+ 21  F          12617   5.870 bits      94.783      94  110011
+ 22  space     123079   2.584 bits      97.367      96  01 (+1 waiting)
+ 23  T          49335   3.903 bits     101.270     100  0110
+ 24  H          35632   4.372 bits     105.642     104  0110
+ 25  E          72582   3.346 bits     108.988     107  100 (+1 waiting)
+ 26  space     123079   2.584 bits     111.572     111  0101
+ 27  D          23183   4.992 bits     116.564     116  10011
+ 28  A          43825   4.074 bits     120.638     119  011 (+1 waiting)
+ 29  Y          13241   5.800 bits     126.438     124  10001 (+1 waiting)
+ 30  space     123079   2.584 bits     129.022     126  01 (+2 waiting)
+ 31  S          34943   4.400 bits     133.422     126   (+6 waiting)
+ 32  T          49335   3.903 bits     137.325     135  011111110 (+1 waiting)
+ 33  O          42025   4.134 bits     141.459     138  011 (+2 waiting)
+ 34  P           8709   6.405 bits     147.864     141  100 (+6 waiting)
+ 35  space     123079   2.584 bits     150.448     149  01111111
+ 36  1             83  13.118 bits     163.566     157  11011011 (+6 waiting)
+ 37  5             23  14.970 bits     178.536     172  100000001110010 (+5 waiting)
+ 38  space     123079   2.584 bits     181.119     178  011111 (+2 waiting)
+ 39  T          49335   3.903 bits     185.022     184  100001
+ 40  O          42025   4.134 bits     189.156     187  100 (+1 waiting)
+ 41  D          23183   4.992 bits     194.149     193  100101
+ 42  A          43825   4.074 bits     198.222     195  10 (+2 waiting)
+ 43  Y          13241   5.800 bits     204.023     200  01111 (+3 waiting)
+ 44  space     123079   2.584 bits     206.607     205  01111 (+1 waiting)
+ 45  S          34943   4.400 bits     211.007     210  10001
+ 46  T          49335   3.903 bits     214.910     214  1000
+ 47  O          42025   4.134 bits     219.044     217  010 (+1 waiting)
+ 48  P           8709   6.405 bits     225.449     223  100111 (+1 waiting)
+ 49  space     123079   2.584 bits     228.032     227  0101
+ 50  B           9491   6.281 bits     234.313     233  111001
+ 51  L          23004   5.003 bits     239.317     233   (+5 waiting)
+ 52  E          72582   3.346 bits     242.662     242  011111011
+ 53  S          34943   4.400 bits     247.063     245  100 (+1 waiting)
+ 54  S          34943   4.400 bits     251.463     251  100001
+ 55  I          40097   4.202 bits     255.665     254  100 (+1 waiting)
+ 56  N          39650   4.218 bits     259.883     259  10001
+ 57  G          10588   6.123 bits     266.006     265  011111
+ 58  S          34943   4.400 bits     270.407     269  1100 (+1 waiting)
+ 59  space     123079   2.584 bits     272.990     272  010
+ 60  D          23183   4.992 bits     277.983     274  01 (+3 waiting)
+ 61  A          43825   4.074 bits     282.056     281  1000010
+ 62  D          23183   4.992 bits     287.049     286  10010
+ 63  U          15786   5.547 bits     292.595     292  011111
+the end: 2 more digits, 01 (none waiting)
+the wire: 1100101000101001010010100110101010010110111110101000110101110100
+          1101100000110001001000111100110101100110100010110011011100010101
+          1111110011100011111111101101110000000111001001111110000110010010
+          1100111101111100011000010100111010111100101111101110010000110010
+          00101111111000100110000101001001111101
+read back: 63 bytes, the same as the message
+Mitali's slip: 294 binary digits for 63 bytes (arithmetic coding, 4.667 a byte), telegram.txt; the surprises add to 292.595 bits (4.644 a byte)

@@ -1,0 +1,51 @@
+# command: cargo run -q --release -- quiz ch05 --key (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/quiz/ch05.txt (6296 bytes, sha256 65f4607137ec)
+# date: 2026-12-17
+**ch05-1.** On a day of forms, ARRIVED SAFELY has the share 1/2, FATHER SERIOUS 1/4 (a third form has the last 1/4). The number line starts as the whole stretch from 0 to 1. After ARRIVED SAFELY, ARRIVED SAFELY, FATHER SERIOUS, how many bits is the width of the stretch that is left?
+
+4 bits: the width is 1/2 × 1/2 × 1/4 = 1/16, and log₂ 16 = 4, the same as the surprises added, 1 + 1 + 2.
+
+**ch05-2.** On chapter 4's day of eight forms, 7 of 8 forms say ARRIVED SAFELY and 1 says FATHER SERIOUS. How many bits do the surprises of the day's 8 forms add up to? (three decimals)
+
+4.349 bits: 7 × 0.193 + 3 (unrounded, 1.349 + 3). The last stretch is (7/8)^7 × 1/8 = 0.049087 wide, and log₂(1/0.049087) is the same 4.349.
+
+**ch05-3.** The same day of eight forms, coded with a Huffman code (chapter 4) and with the number line. Which is true?
+  (a) Huffman needs 8 binary digits, the number line 5
+  (b) both need 8
+  (c) Huffman needs 5, the number line 8
+
+(a): two messages get the codewords 0 and 1, one digit a form, 8 in all; the number line names its last stretch with the 5 digits 01011.
+
+**ch05-4.** Rohan codes the telegram on the number line with f64 numbers in place of whole numbers. Will it read back the same telegram?
+  (a) yes, f64 goes down to 10^-308
+  (b) no: it goes wrong after about 11 letters
+  (c) no: it goes wrong at the first letter
+
+(b): it reads back MANY HAPPY and the space after, then goes wrong at letter 12. An f64 keeps 53 binary digits, and the low end needs more digits than that to carry a stretch so narrow.
+
+**ch05-5.** taar's coder keeps the stretch on a ruler of whole-number marks. On a ruler of 256 marks (0 to 255), the stretch is now marks 0 to 112. Which binary digit can the coder write at once?
+
+0: both ends are in the lower half, so the next digit is 0 whatever comes after; the coder writes it and doubles the stretch to 0 to 225.
+
+**ch05-6.** Why does taar's coder wait, writing nothing yet, when the stretch lies close around the middle of the ruler (from 64 to 191 on a ruler of 256)? Answer in one line.
+
+The stretch straddles the middle, so the next digit is not settled yet; the coder zooms in on the middle and remembers one digit waiting, which comes out as the opposite of the next digit written.
+
+**ch05-7.** Why does taar's arithmetic coder use whole numbers and not floating-point numbers? Answer in one line.
+
+Whole-number arithmetic gives the same result on every machine and at both ends; rounding is done the same way by the encoder and the decoder, so the decoder always finds the stretch the encoder chose.
+
+**ch05-8.** In taar, what does the coder get from the model, and what does it never learn? Answer in one line.
+
+The model gives whole-number counts: the total and each symbol's stretch of it; the coder turns those into binary digits and never learns what the symbols stand for (a byte, a letter, a form).
+
+**ch05-9.** taar arith codes *Pride and Prejudice* with its own byte counts. The surprises add up to 3,341,902.6 bits. How many binary digits does the coded text take, the count table left out?
+  (a) about 3,368,700, like Huffman
+  (b) 3,341,903, less than one digit more
+  (c) about 3,000,000, below the surprises
+
+(b): 3,341,903 binary digits, 0.4 above the surprises' sum, against Huffman's 3,368,730 (26,827.4 above). 4.529 bits a byte without the table, 4.534 with it.
+

@@ -1,0 +1,14 @@
+# command: cargo run -q --release -- huff --order 4 data/english.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+counted: data/english.txt, 737914 bytes
+known     rows  entropy           Huffman, a code a row  whole digits waste
+    0        1  4.529 bits a byte  4.565 digits a byte      0.036
+    1       96  3.489 bits a byte  3.542 digits a byte      0.053
+    2     1453  2.644 bits a byte  2.753 digits a byte      0.109
+    3     9093  1.972 bits a byte  2.190 digits a byte      0.218
+    4    33587  1.562 bits a byte  1.892 digits a byte      0.330
+Mitali's slip: 4 bytes known: 1.892 binary digits a byte with one Huffman code a row, 0.330 above 1.562 bits a byte (order-4 entropy), english.txt, 737914 bytes; the 33587 code tables not counted

@@ -1,0 +1,33 @@
+# command: sh code/tools/taar-check.sh; sh code/ch05-fractions-of-a-bit/run.sh (Linux verification, at tag ch05)
+# machine: aarch64, 4 cores, 7 GiB, Ubuntu 26.04 LTS, Linux 7.0.0-28-generic (aarch64)
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# date: 2026-12-17
+# tag: ch05 = 0d0fecd "ch05: tag refresh (later fixes, quiz engine)"
+# os: Linux aarch64, kernel 7.0.0-28-generic
+# python: Python 3.14.4
+# referees: gzip 1.14; bzip2, a block-sorting file compressor.  Version 1.0.8, 13-Jul-2019.; xz (XZ Utils) 5.8.3; *** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***
+# timing: measured on one machine with other programs running; a reader's numbers will differ
+
+== sh code/tools/taar-check.sh
+test result: ok. 47 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+taar 0.5.0: builds clean, std only, tests pass (rustc 1.100.1 (20ddd0171 2026-11-25))
+taar-check exit: 0 (4 s)
+
+== sh code/ch05-fractions-of-a-bit/run.sh
+ch05: all runs match the book (results/raw/ch05-*.txt)
+run.sh exit: 0 (9 s)
+
+== results/raw against the tag (header lines starting '# ' left out)
+ 15 files changed, 20 insertions(+), 20 deletions(-)
+-- results/raw/ch05-test.txt
+-test result: ok. 47 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
++test result: ok. 47 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+== timed lines on this machine (yours will differ)
+results/raw/ch05-byhand.txt:§5.9 a letter a time: 4.667 binary digits a letter; surprises 4.644 bits a letter
+results/raw/ch05-time.txt:# runs: 5 (wall time: the median, and the fastest and slowest)
+results/raw/ch05-time.txt:# wall: median 0.02 s, min 0.02 s, max 0.02 s, 5 runs
+results/raw/ch05-time.txt:# wall: median 0.03 s, min 0.03 s, max 0.03 s, 5 runs

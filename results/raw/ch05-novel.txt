@@ -1,0 +1,13 @@
+# command: cargo run -q --release -- arith --encode data/english.txt lab/out/english-arith.taar (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+read: data/english.txt, 737914 bytes, 96 different
+model: each byte by its own count in the file (order-0)
+coded text: 3341903 binary digits in 417738 bytes (the last byte padded with 1 zero)
+the surprises add to 3341902.6 bits: the coded text is 0.4 binary digits more
+count table: 96 counts, 482 bytes; the name: 5 bytes
+wrote: lab/out/english-arith.taar, 418225 bytes
+Mitali's slip: 4.534 bits a byte (arithmetic coding, table included), english.txt, 737914 bytes; 4.529 without the table

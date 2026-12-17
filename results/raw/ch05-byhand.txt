@@ -1,0 +1,80 @@
+# command: python3 code/ch05-fractions-of-a-bit/byhand.py --answers (Python 3.15.2)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# date: 2026-12-17
+§5.0 4 bytes known: Huffman 1.892 digits a byte − entropy 1.562 bits = 0.330 wasted (results/raw/ch05-wall.txt)
+§5.0 the U after Q: log₂(649/648) = 0.0022 bits; a codeword is at least 1 binary digit: 450 times as much
+§5.1 weigh against 500 g: the packet is lighter; it lies between 0 g and 500 g, 500 g wide
+§5.1 weigh against 250 g: the packet is heavier; it lies between 250 g and 500 g, 250 g wide
+§5.1 weigh against 375 g: the packet is lighter; it lies between 250 g and 375 g, 125 g wide
+§5.1 three weighings: 1000 / 2^3 = 125 g; ten: 1000 / 2^10 = 0.977 g
+§5.2 form 1 (ARRIVED SAFELY): from 0.000000 to 0.875000, width 0.875000
+§5.2 form 2 (ARRIVED SAFELY): from 0.000000 to 0.765625, width 0.765625
+§5.2 form 3 (ARRIVED SAFELY): from 0.000000 to 0.669922, width 0.669922
+§5.2 form 4 (ARRIVED SAFELY): from 0.000000 to 0.586182, width 0.586182
+§5.2 form 5 (ARRIVED SAFELY): from 0.000000 to 0.512909, width 0.512909
+§5.2 form 6 (ARRIVED SAFELY): from 0.000000 to 0.448795, width 0.448795
+§5.2 form 7 (ARRIVED SAFELY): from 0.000000 to 0.392696, width 0.392696
+§5.2 form 8 (FATHER SERIOUS): from 0.343609 to 0.392696, width 0.049087
+§5.2 the width: (7/8)^7 × 1/8 = 823543/16777216 = 0.049087
+§5.2 surprises: ARRIVED SAFELY log₂(8/7) = 0.193, FATHER SERIOUS log₂ 8 = 3; 7 × 0.193 + 3 = 4.349 bits
+§5.2 log₂(1 / width) = log₂(16777216/823543) = 4.349 bits: the same number
+§5.2 chapter 2's entropy for shares 7/8 and 1/8: 0.544 bits a form; × 8 forms = 4.349
+§5.2 4 binary digits name a stretch 1/2^4 = 1/16 = 0.06250 wide
+§5.2 5 binary digits name a stretch 1/2^5 = 1/32 = 0.03125 wide
+§5.2 0.01011 in binary = 0/2 + 1/4 + 0/8 + 1/16 + 1/32 = 11/32 = 0.34375; its stretch runs to 3/8 = 0.37500
+§5.2 inside? 0.343609 <= 0.34375 and 0.37500 <= 0.392696: True
+§5.2 no 4 digits do: 0.0110 = 0.3750 to 0.4375 overshoots 0.392696; 0.0101 = 0.3125 starts below 0.343609
+§5.2 Huffman: two messages, codewords 0 and 1: 8 forms, 8 binary digits
+§5.3 read 1: the cut is at 0.875000; 0.34375 is below: ARRIVED SAFELY
+§5.3 read 2: the cut is at 0.765625; 0.34375 is below: ARRIVED SAFELY
+§5.3 read 3: the cut is at 0.669922; 0.34375 is below: ARRIVED SAFELY
+§5.3 read 4: the cut is at 0.586182; 0.34375 is below: ARRIVED SAFELY
+§5.3 read 5: the cut is at 0.512909; 0.34375 is below: ARRIVED SAFELY
+§5.3 read 6: the cut is at 0.448795; 0.34375 is below: ARRIVED SAFELY
+§5.3 read 7: the cut is at 0.392696; 0.34375 is below: ARRIVED SAFELY
+§5.3 read 8: the cut is at 0.343609; 0.34375 is above: FATHER SERIOUS
+§5.4 f64 keeps 53 binary digits: 2^-52 = 2.220e-16, the step after 1
+§5.4 the telegram's first 11 letters: 51.900 bits (results/raw/ch05-telegram.txt)
+§5.4 the last stretch's width: 2^-292.595 = 8.320e-89 (the float run printed 8.318e-89, results/raw/ch05-floats.txt)
+§5.5 a ruler of 256 marks, 0 to 255: halves at 128, quarters at 64 and 192
+§5.5 form 1 (ARRIVED SAFELY): 256 marks open; [0, 223]
+§5.5 form 2 (ARRIVED SAFELY): 224 marks open; [0, 195]
+§5.5 form 3 (ARRIVED SAFELY): 196 marks open; [0, 170]
+§5.5 form 4 (ARRIVED SAFELY): 171 marks open; [0, 148]
+§5.5 form 5 (ARRIVED SAFELY): 149 marks open; [0, 129]
+§5.5 form 6 (ARRIVED SAFELY): 130 marks open; [0, 112]; write 0, stretch: [0, 225]
+§5.5 form 7 (ARRIVED SAFELY): 226 marks open; [0, 196]
+§5.5 form 8 (FATHER SERIOUS): 197 marks open; [172, 196]; write 1, stretch: [88, 137]; wait, stretch: [48, 147]
+§5.5 the end: low 48 is below 64, so write 0 and the 2 waiting as 1s
+§5.5 the wire: 01011 (5 binary digits)
+§5.5 the first high end: 0 + 256 × 7 / 8 − 1 = 223; the second: 224 × 7 / 8 = 196.0 − 1 = 195
+§5.5 the third: 196 × 7 / 8 = 171.5, rounded down to 171, − 1 = 170
+§5.5 taar's ruler: 2^32 = 4,294,967,296 marks; a quarter is 2^30 = 1,073,741,824
+§5.7 the novel's surprises add to 3,341,902.6 bits; coded text 3,341,903 binary digits: 0.4 more (results/raw/ch05-novel.txt)
+§5.7 3,341,903 / 737,914 = 4.529 bits a byte; 3,341,903 / 8 = 417,737.875, so 417,738 bytes
+§5.7 the file: 5 + 482 + 417,738 = 418,225 bytes; × 8 / 737,914 = 4.534 bits a byte
+§5.7 the count table: 2 + 96 × 5 = 482 bytes
+§5.7 chapter 4's Huffman file: 421,361 bytes, 4.568 bits a byte; 3,136 bytes more than taar arith's
+§5.7 Huffman's coded text: 3,368,730 − 3,341,902.6 = 26,827.4 binary digits above the surprises
+§5.7 gzip -9: 264,633 bytes, 2.869 bits a byte (results/raw/ch04-compressors.txt)
+§5.8 after Q: U 648 of 649: log₂(649/648) = 0.00222 bits each; × 648 = 1.442 bits
+§5.8 the full stop, 1 of 649: log₂ 649 = 9.342 bits
+§5.8 all 649 letters: 1.442 + 9.342 = 10.784 bits; 0.017 bits a letter
+§5.8 arithmetic coding: 12 binary digits (results/raw/ch05-afterq.txt); Huffman: 649, 1 a letter
+§5.8 the files: taar arith 19 bytes (5 + 2 + 2 × 5 + 2), Huffman 351 bytes (13 + 256 + 82)
+§5.9 the telegram: 294 binary digits against 292.595 bits: 1.405 more; Huffman 297, 4.405 more
+§5.9 a letter a time: 4.667 binary digits a letter; surprises 4.644 bits a letter
+-- answers --
+§5.2 G5.1: 5 binary digits, 01011, for the 8 forms; the surprises add to 4.349 bits; Huffman needs 8
+§5.4 G5.2: no: the telegram reads back right for 11 letters (51.900 bits), then goes wrong (results/raw/ch05-floats.txt)
+§5.7 G5.3: 0.4 binary digits more than the surprises (Huffman: 26,827.4 more)
+§5.8 G5.4: 12 binary digits for 649 letters (10.784 bits of surprise)
+§5.11 5.Y1: width (3/4)^3 × 1/4 = 27/256 = 0.105; surprises 3 × 0.415 + 2 = 3.245 bits; Huffman 4 binary digits
+§5.11 5.Y2: FATHER SERIOUS first: [224, 255]; write 1, stretch: [192, 255]; write 1, stretch: [128, 255]; write 1, stretch: [0, 255]
+§5.11 5.Y2: 111: three digits settled, log₂ 8 = 3 bits
+§5.11 5.Y3: the Hindi novel: 496,699 bytes, 3.590 bits a byte with the table, 3.586 without; Huffman 3.619 without (results/raw/ch05-hindi.txt, ch04-hindi.txt)
+§quiz ch05-1: 1/2 × 1/2 × 1/4 = 1/16: log₂ 16 = 4.000 bits
+§quiz ch05-2: 7 × log₂(8/7) + 3 = 4.349 bits
+§quiz ch05-5: both ends below 128 on a 256-mark ruler: write 0
