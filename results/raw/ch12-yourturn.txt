@@ -1,0 +1,50 @@
+# command: cargo run -q --release -- sample --net lab/out/ch09-english.net --temp 0.7 --top-p 0.9 --bytes 400 "Elizabeth "; --seed 1 --bytes 400 "Elizabeth "; --counts 4 --green 2 --bytes 400; --detect (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/lab/out/ch09-english.net (674849 bytes, sha256 6e4075d36996)
+# date: 2026-12-17
+Elizabeth had the country. They had formerly comfort of giving one can get on a dear enough to know that he had been the least was in the housekeeper him so freading them to her friend by some of the particularly inclined to see him at a little to his character will soon comprehend they were at the possible for anybody. But it is not a wish to graces, she must be to give his about it.”
+
+“And the man of 
+
+bytes drawn:                       400
+average entropy of the draws:      0.919 bits a byte
+bits a byte by the model itself:   1.122
+8-byte pieces never seen before:   1.000
+Mitali's slip: 0.919 bits a byte of entropy in the draws, 1.122 by the model itself (400 bytes, temperature 0.7, top-p 0.9, seed 20130714)
+
+Elizabeth Kittyor thiptical rot servants
+of all the and keep to the country an accident it; hard some great sboreshing.
+
+
+
+
+WEROz--Mr. Collied, escand fearidion was a bad in a rousage home while Mrs. Bennet, ching, to though the
+gentlemen and come here bore start--aliaus, tit. _I_
+that whostly till I have the Elizabeth was disy returned.”
+
+“Nembly
+general proceed from her head the most, if they cheed of
+
+bytes drawn:                       400
+average entropy of the draws:      1.751 bits a byte
+bits a byte by the model itself:   1.909
+8-byte pieces never seen before:   1.000
+Mitali's slip: 1.751 bits a byte of entropy in the draws, 1.909 by the model itself (400 bytes, temperature 1, seed 1)
+
+Elizabeth some sleeplied the had to the purpose showever to simple
+happiness a so promise too little to trimmissister
+from Netherfield some that eached togethering. Had known dising-rooms to did schem in Meryton, to be myself; to day her quite grievously provoke toles it to excused in the Parson to trusion of times scarcely
+for thrown to punish, I carrivate Mrs. Bennet to them to go to act to tear Jane prop
+
+bytes drawn:                       400
+average entropy of the draws:      1.544 bits a byte
+bits a byte by the model itself:   1.825
+8-byte pieces never seen before:   1.000
+green bytes: 290 of 409, z = 8.46
+saved: lab/out/counts-marked.txt, 410 bytes
+Mitali's slip: 1.544 bits a byte of entropy in the draws, 1.825 by the model itself (400 bytes, temperature 1, green nudge 2, seed 20130714)
+lab/out/counts-marked.txt: 290 green of 409 bytes, z = 8.46
+lab/out/counts-marked.txt: 111 green of 181 pairs met once, z = 3.05

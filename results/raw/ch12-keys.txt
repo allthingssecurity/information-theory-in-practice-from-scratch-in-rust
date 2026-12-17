@@ -1,0 +1,24 @@
+# command: cargo run -q --release -- sample --keys data/english.txt; --key 9 --detect held-out.txt; python3 ch12-the-temperature-dial/referee.py --key 9 held-out.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+the held-out text (73792 bytes), written with no key, tested with keys 1 to 10 and taar's key 19310811
+
+key         every byte: green share  z (whole text)  400-byte windows with z > 4   each pair once: windows with z > 4
+1                            0.503             1.6             0 of 184                           0 of 184
+2                            0.502             0.8             0 of 184                           0 of 184
+3                            0.446           -29.4             0 of 184                           0 of 184
+4                            0.456           -23.9             1 of 184                           0 of 184
+5                            0.510             5.6             1 of 184                           0 of 184
+6                            0.541            22.3             4 of 184                           0 of 184
+7                            0.543            23.5             3 of 184                           0 of 184
+8                            0.478           -12.2             1 of 184                           0 of 184
+9                            0.590            49.1            64 of 184                           2 of 184
+10                           0.547            25.8             3 of 184                           0 of 184
+19310811                     0.474           -14.1             1 of 184                           0 of 184
+
+held-out.txt: 43558 green of 73791 bytes, z = 49.05
+held-out.txt: 467 green of 936 pairs met once, z = -0.07
+referee (python3, key 9): held-out.txt: 43558 green of 73791 bytes, z = 49.05

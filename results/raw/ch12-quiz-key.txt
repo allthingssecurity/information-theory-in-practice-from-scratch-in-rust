@@ -1,0 +1,44 @@
+# command: cargo run -q --release -- quiz ch12 --key (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/quiz/ch12.txt (5848 bytes, sha256 60dca7494f88)
+# date: 2026-12-17
+**ch12-1.** At the chai stall the scores are chai 3, coffee 1.5, lassi 1, nimbu-pani 0.5 and kadha 0. Turn the temperature down to 0.5: the scores become 6, 3, 2, 1 and 0. What is chai's share now? (three decimals)
+
+0.928: the e-powers add to 434.622, and 403.429 / 434.622 = 0.928. At temperature 1 it was 0.671; halving the temperature doubled every gap.
+
+**ch12-2.** Rohan turns the temperature of chapter 9's network down to 0 (greedy: always the likeliest byte) so that the text comes out "safe". Over 2,000 bytes after "Elizabeth ", what happens?
+  (a) the text reads better than at temperature 1, with no repeats
+  (b) the text goes round the same few words, a loop, for good
+  (c) the network stops after a sentence
+
+(b): from byte 8 it goes round " to the same time", a 17-byte loop, to the end. The same 8 bytes give the same likeliest byte every time, so once a stretch repeats, it repeats for good.
+
+**ch12-3.** A watermark test counts 64 bytes. Each is green or red by the green list of the byte before it, and each list holds half of the 256 bytes. 40 of the 64 are green. What is z?
+
+2.00: 8 more green bytes than the 32 chance gives, and the spread is √16 = 4, so z = 8 / 4 = 2. Not enough: the test asks for z above 4.
+
+**ch12-4.** Counting only the bytes the test colours (each byte that follows another), what is the fewest that can reach z = 4 at all, if every one of them is green? (counted bytes)
+
+16 counted bytes: all 16 green gives z = (16 − 8) / 2 = 4. The paper makes the same count for its hard watermark: 16 tokens or more.
+
+**ch12-5.** On the held-out text, top-p 0.9 keeps on average 4.4 bytes of 256 at each step. How many of the held-out text's 73,792 actual bytes did it cut away (give zero chance)? (a count)
+
+7,098 bytes, 9.6% of the text: at almost one step in ten, the byte the novel's writer used was outside the top 90%. A sampler with that cut could never write those bytes.
+
+**ch12-6.** Why does text drawn at temperature 1 cost the network fewer bits a byte (1.633) than the held-out novel does (1.825)?
+
+The drawn text was chosen by the network's own chances, so it pays about its own entropy; the novel was written by a person, whose bytes the network's chances fit less well. Its own text is easier for it than ours.
+
+**ch12-7.** Keshav tests the held-out novel, written with no key at all, with ten different keys. Will any key make windows of 400 bytes pass z = 4 far more often than chance allows?
+  (a) no: the novel knows no key, so z stays near 0 for every key
+  (b) yes: with one key, about a third of the windows pass
+  (c) yes, but only with taar's own key
+
+(b): with key 9, 64 of 184 windows pass, and the whole text has 0.590 of its bytes green, z = 49.05. The novel's commonest pairs happen to fall green under that key, so its bytes are not fair coins.
+
+**ch12-8.** The nudge of 2 on the green half makes the watermark easy to find. What does it cost the text, measured by the network's own undialled chances? (bits a byte, three decimals)
+
+0.130 bits a byte: the marked samples cost 1.713 bits a byte by the network's own chances, the unmarked ones 1.583. The nudge pushes some draws onto bytes the network found less likely.
+

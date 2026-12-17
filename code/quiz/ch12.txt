@@ -1,0 +1,114 @@
+# Chapter 12, "The temperature dial": the tutor's questions.
+# Try it from code/: cargo run -q --release -- quiz ch12
+# Numbers: code/ch12-the-temperature-dial/byhand.py --answers, and
+# results/raw/ch12-*.txt.
+
+id: ch12-1
+ask: At the chai stall the scores are chai 3, coffee 1.5, lassi 1, nimbu-pani
+  0.5 and kadha 0. Turn the temperature down to 0.5: the scores become 6, 3,
+  2, 1 and 0. What is chai's share now? (three decimals)
+hint: Divide each score by the temperature, then softmax: e to the power of
+  each, divided by their total.
+hint: e^6 = 403.429, e^3 = 20.086, e^2 = 7.389, e^1 = 2.718, e^0 = 1.
+hint: 403.429 / 434.622.
+answer: 0.928: the e-powers add to 434.622, and 403.429 / 434.622 = 0.928.
+  At temperature 1 it was 0.671; halving the temperature doubled every gap.
+accept: number 0.928 ±0.005
+from: code/ch12-the-temperature-dial/byhand.py
+skill: I can turn the temperature dial by hand: divide the scores, take shares, read the entropy.
+
+id: ch12-2
+ask: Rohan turns the temperature of chapter 9's network down to 0 (greedy:
+  always the likeliest byte) so that the text comes out "safe". Over 2,000
+  bytes after "Elizabeth ", what happens?
+  (a) the text reads better than at temperature 1, with no repeats
+  (b) the text goes round the same few words, a loop, for good
+  (c) the network stops after a sentence
+hint: Greedy has no chance left in it. The network sees only the last 8
+  bytes. What happens when 8 bytes come back that it has seen before?
+answer: (b): from byte 8 it goes round " to the same time", a 17-byte loop,
+  to the end. The same 8 bytes give the same likeliest byte every time, so
+  once a stretch repeats, it repeats for good.
+accept: choice b
+from: results/raw/ch12-dial.txt
+skill: I can say why greedy choosing makes a small model go round in a loop.
+
+id: ch12-3
+ask: A watermark test counts 64 bytes. Each is green or red by the green
+  list of the byte before it, and each list holds half of the 256 bytes. 40
+  of the 64 are green. What is z?
+hint: Without the key, about half would be green: 32. The spread is the
+  square root of n/4.
+hint: The square root of 64/4 is 4.
+hint: (40 − 32) / 4.
+answer: 2.00: 8 more green bytes than the 32 chance gives, and the spread is
+  √16 = 4, so z = 8 / 4 = 2. Not enough: the test asks for z above 4.
+accept: number 2 ±0.005
+from: code/ch12-the-temperature-dial/byhand.py
+skill: I can work out a z-score for a count of green bytes and say whether it passes 4.
+
+id: ch12-4
+ask: Counting only the bytes the test colours (each byte that follows another),
+  what is the fewest that can reach z = 4 at all, if every one of them is
+  green? (counted bytes)
+hint: With n bytes all green, z = (n − n/2) / √(n/4).
+hint: That simplifies to √n.
+answer: 16 counted bytes: all 16 green gives z = (16 − 8) / 2 = 4. The paper makes
+  the same count for its hard watermark: 16 tokens or more.
+accept: number 16
+from: code/ch12-the-temperature-dial/byhand.py
+skill: I can say how the shortest detectable text follows from the z formula.
+
+id: ch12-5
+ask: On the held-out text, top-p 0.9 keeps on average 4.4 bytes of 256 at
+  each step. How many of the held-out text's 73,792 actual bytes did it cut
+  away (give zero chance)? (a count)
+hint: The table in section 12.5 has a column for the held-out bytes cut away.
+answer: 7,098 bytes, 9.6% of the text: at almost one step in ten, the byte
+  the novel's writer used was outside the top 90%. A sampler with that cut
+  could never write those bytes.
+accept: number 7098
+from: results/raw/ch12-cuts.txt
+skill: I can say what a top-k or top-p cut removes, in bits and in bytes a writer used.
+
+id: ch12-6
+ask: Why does text drawn at temperature 1 cost the network fewer bits a
+  byte (1.633) than the held-out novel does (1.825)?
+hint: Whose chances chose each byte of the drawn text?
+hint: The network's chances are sharper on average (entropy 1.566) than the
+  novel bears out.
+answer: The drawn text was chosen by the network's own chances, so it pays
+  about its own entropy; the novel was written by a person, whose bytes the
+  network's chances fit less well. Its own text is easier for it than ours.
+accept: words own chances|its own|own entropy|entropy|chose|chosen by|drawn from|itself|wrote it|person|human|sharper|overconfident|too sure
+from: results/raw/ch12-dial.txt
+skill: I can compare a sample's bits a byte with held-out text and say what the gap means.
+
+id: ch12-7
+ask: Keshav tests the held-out novel, written with no key at all, with ten
+  different keys. Will any key make windows of 400 bytes pass z = 4 far more
+  often than chance allows?
+  (a) no: the novel knows no key, so z stays near 0 for every key
+  (b) yes: with one key, about a third of the windows pass
+  (c) yes, but only with taar's own key
+hint: The same pair of bytes always gets the same colour under one key, and
+  a novel repeats its pairs (t h, h e, e space) thousands of times.
+answer: (b): with key 9, 64 of 184 windows pass, and the whole text has 0.590
+  of its bytes green, z = 49.05. The novel's commonest pairs happen to fall
+  green under that key, so its bytes are not fair coins.
+accept: choice b
+from: results/raw/ch12-keys.txt
+skill: I can say why repeated pairs break the z test's fair-coin assumption, and the paper's remedy.
+
+id: ch12-8
+ask: The nudge of 2 on the green half makes the watermark easy to find.
+  What does it cost the text, measured by the network's own undialled
+  chances? (bits a byte, three decimals)
+hint: Compare the marked and unmarked samples' bits a byte by the model,
+  same seeds.
+hint: 1.713 and 1.583.
+answer: 0.130 bits a byte: the marked samples cost 1.713 bits a byte by the
+  network's own chances, the unmarked ones 1.583. The nudge pushes some
+  draws onto bytes the network found less likely.
+accept: number 0.130 ±0.005
+from: code/ch12-the-temperature-dial/byhand.py

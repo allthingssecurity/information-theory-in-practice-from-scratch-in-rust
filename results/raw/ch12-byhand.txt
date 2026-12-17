@@ -1,0 +1,74 @@
+# command: python3 code/ch12-the-temperature-dial/byhand.py --answers (Python 3.15.2)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# date: 2026-12-17
+§12.2 temperature 1.0: scores / 1.0 = [3.0, 1.5, 1.0, 0.5, 0.0]
+§12.2   e^ each = [20.086, 4.482, 2.718, 1.649, 1.0], total 29.934
+§12.2   shares = ['0.671', '0.150', '0.091', '0.055', '0.033'] (add to 1.000)
+§12.2   entropy = 1.505 bits
+§12.2 temperature 0.5: scores / 0.5 = [6.0, 3.0, 2.0, 1.0, 0.0]
+§12.2   e^ each = [403.429, 20.086, 7.389, 2.718, 1.0], total 434.622
+§12.2   shares = ['0.928', '0.046', '0.017', '0.006', '0.002'] (add to 1.000)
+§12.2   entropy = 0.471 bits
+§12.2 temperature 2.0: scores / 2.0 = [1.5, 0.75, 0.5, 0.25, 0.0]
+§12.2   e^ each = [4.482, 2.117, 1.649, 1.284, 1.0], total 10.531
+§12.2   shares = ['0.426', '0.201', '0.157', '0.122', '0.095'] (add to 1.000)
+§12.2   entropy = 2.101 bits
+§12.2   chai: share 0.671, surprise 0.576, product 0.386
+§12.2   coffee: share 0.150, surprise 2.740, product 0.410
+§12.2   lassi: share 0.091, surprise 3.461, product 0.314
+§12.2   nimbu-pani: share 0.055, surprise 4.182, product 0.230
+§12.2   kadha: share 0.033, surprise 4.904, product 0.164
+§12.2 surprises at temperature 1: chai log2(1/0.671) = 0.576, coffee log2(1/0.150) = 2.740 bits
+§12.2 chai's lead over coffee: 4.5 times at 1, 20.1 times at 0.5
+§12.2 the ceiling: five drinks alike, log2 5 = 2.322 bits
+§12.2 temperature 0: chai every time, 1 of 1, entropy 0 bits
+§12.3 chai's share unrounded: 0.67099, x 1000 = 670.99
+§12.3 marks out of 1,000: [670, 149, 90, 55, 33] (total 997)
+§12.3 stretches start at [0, 670, 819, 909, 964]; a drawn 700 falls in coffee's (670 to 818)
+§12.3 twelve draws, 1.769 bits a byte on average: 21.2 bits of chance in all (ch12-show.txt)
+§12.3 as many texts as 2^21.2 = 2,456,206 equally likely ones
+§12.4 GPT-2 Large against taar's network: 762,000,000 / 168,704 = 4,517 times (Holtzman et al. 2020, section 4.1; ch09-english.txt)
+§12.4 held-out: the model pays 1.825, its chances' entropy averages 1.566: 0.259 bits a byte apart (ch12-dial.txt)
+§12.4 temperature 0.0: entropy 0.0, bits a byte by the model 0.891, -0.934 against the held-out 1.825
+§12.4 temperature 0.5: entropy 0.887, bits a byte by the model 1.1, -0.725 against the held-out 1.825
+§12.4 temperature 1.0: entropy 1.63, bits a byte by the model 1.633, -0.192 against the held-out 1.825
+§12.4 temperature 1.5: entropy 2.488, bits a byte by the model 2.808, +0.983 against the held-out 1.825
+§12.5 top-k 2: keep ['chai', 'coffee'], holding 0.821; shared out again ['0.818', '0.182', '0.000', '0.000', '0.000']
+§12.5   kept surprises ['0.291', '2.455']
+§12.5   entropy 1.505 -> 0.685: 0.820 bits removed; 0.179 of the chance cut
+§12.5 top-p 0.9: keep ['chai', 'coffee', 'lassi'], holding 0.912; shared out again ['0.736', '0.164', '0.100', '0.000', '0.000']
+§12.5   kept surprises ['0.442', '2.606', '3.327']
+§12.5   entropy 1.505 -> 1.085: 0.420 bits removed; 0.088 of the chance cut
+§12.5 top-k 10: 4000 of 73792 held-out bytes cut away, 5.4% (ch12-cuts.txt)
+§12.5 top-k 2: 18179 of 73792 held-out bytes cut away, 24.6% (ch12-cuts.txt)
+§12.5 top-p 0.9: 7098 of 73792 held-out bytes cut away, 9.6% (ch12-cuts.txt)
+§12.6 the nudge's price: 1.713 - 1.583 = 0.130 bits a byte by the model (ch12-watermark.txt)
+§12.7 4 tosses, the home captain's wins 0 to 4: [1, 4, 6, 4, 1] ways of 16
+§12.7   average squared distance from 2: 16/16 = 1; spread sqrt(1) = 1 = sqrt(4/4)
+§12.7 16 tosses: average squared distance from 8 = 4; spread 2 = sqrt(16/4)
+§12.7 8 green of 16: expected 8, spread sqrt(16/4) = 2.000, z = (8 - 8) / 2.000 = 0.00
+§12.7 16 green of 16: expected 8, spread sqrt(16/4) = 2.000, z = (16 - 8) / 2.000 = 4.00
+§12.7 60 green of 100: expected 50, spread sqrt(100/4) = 5.000, z = (60 - 50) / 5.000 = 2.00
+§12.7 150 green of 200: expected 100, spread sqrt(200/4) = 7.071, z = (150 - 100) / 7.071 = 7.07
+§12.7 z above 4 by chance alone: 3.17e-05 (one-sided; the paper's 3 x 10^-5)
+§12.7 z = 2 or more by chance alone: 0.0228, about 1 text in 44
+§12.7 the marked sample: 150 - 104.5 = 45.5; spread sqrt(209/4) = 7.228
+§12.7 the plain sample: 100 green of 209, z = -0.62 (ch12-detect.txt)
+§12.7 nudge 4's price: 1.976 - 1.583 = 0.393 bits a byte (ch12-watermark.txt)
+§12.7 the marked sample: 150 green of 209, z = 6.29 (ch12-detect.txt)
+§12.8 2838 windows of 25 bytes, fair coins: 0.09 expected above z = 4; seen 3 (ch12-watermark.txt)
+§12.8 key 9, the whole held-out text: 43558 green of 73791 (0.590), z = 49.05 (ch12-keys.txt)
+-- answers --
+§G12.1 temperature 2: entropy 2.101 bits, against the ceiling 2.322
+§G12.2 greedy: entropy 0.0, a 17-byte loop from byte 8 (ch12-dial.txt)
+§G12.3 nudge 2: 21 of 50 found at 50 bytes, 48 of 50 at 200 (ch12-watermark.txt)
+§G12.4 key 9: 64 of 184 held-out windows of 400 bytes pass z = 4 (ch12-keys.txt)
+§12.Y2 each pair once: 111 green of 181, z = 3.05 (ch12-yourturn.txt)
+§12.Y1 temperature 4: shares ['0.303', '0.208', '0.184', '0.162', '0.143'], entropy 2.269 bits (0.053 below the ceiling)
+§12.Y3 seed 1: 1.751 bits a byte of entropy in 400 draws, against 1.630 over 2,000 with the default seed (ch12-yourturn.txt, ch12-dial.txt)
+§12.Y2 290 green of 409: z = (290 - 204.5) / 10.112 = 8.46
+§ch12-1 temperature 0.5: p(chai) = 0.928
+§ch12-3 40 green of 64: z = 2.00
+§ch12-4 16 green of 16: z = 4.00

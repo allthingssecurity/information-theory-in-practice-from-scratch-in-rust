@@ -1,0 +1,73 @@
+# command: cargo run -q --release -- sample --net lab/out/ch09-english.net --runs 50 --needs D data/english.txt, D = 2, 1, 4 (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/lab/out/ch09-english.net (674849 bytes, sha256 6e4075d36996)
+# date: 2026-12-17
+50 samples of 800 bytes, nudge 2 on the green half, key 19310811, seeds 20130714 on; z over the first N bytes; z > 4 counts as found
+
+every byte counted
+bytes N  marked: z (avg)  found     held-out: z (avg)  found  of windows
+     25            3.03   15/50              -0.26      3        2838
+     50            4.01   21/50              -0.36      3        1446
+    100            5.38   36/50              -0.52      2         730
+    200            7.09   48/50              -0.74      1         367
+    400            9.67   50/50              -1.04      1         184
+    800           13.22   50/50              -1.47      1          92
+
+each pair of bytes counted once (repeats skipped)
+bytes N  marked: z (avg)  found     held-out: z (avg)  found  of windows
+     25            1.69    0/50              -0.29      0        2838
+     50            2.33    3/50              -0.41      0        1446
+    100            2.84    5/50              -0.58      0         730
+    200            3.47   10/50              -0.67      0         367
+    400            4.00   26/50              -0.65      0         184
+    800            4.22   35/50              -0.52      0          92
+
+same seeds, marked and unmarked: entropy 1.425 and 1.580 bits a byte; bits a byte by the model 1.713 and 1.583
+
+50 samples of 800 bytes, nudge 1 on the green half, key 19310811, seeds 20130714 on; z over the first N bytes; z > 4 counts as found
+
+every byte counted
+bytes N  marked: z (avg)  found     held-out: z (avg)  found  of windows
+     25            1.98    8/50              -0.26      3        2838
+     50            2.43    9/50              -0.36      3        1446
+    100            2.93    7/50              -0.52      2         730
+    200            3.73   14/50              -0.74      1         367
+    400            4.86   32/50              -1.04      1         184
+    800            6.36   48/50              -1.47      1          92
+
+each pair of bytes counted once (repeats skipped)
+bytes N  marked: z (avg)  found     held-out: z (avg)  found  of windows
+     25            1.06    0/50              -0.29      0        2838
+     50            1.12    0/50              -0.41      0        1446
+    100            1.25    0/50              -0.58      0         730
+    200            1.51    0/50              -0.67      0         367
+    400            1.69    0/50              -0.65      0         184
+    800            1.80    0/50              -0.52      0          92
+
+same seeds, marked and unmarked: entropy 1.526 and 1.580 bits a byte; bits a byte by the model 1.583 and 1.583
+
+50 samples of 800 bytes, nudge 4 on the green half, key 19310811, seeds 20130714 on; z over the first N bytes; z > 4 counts as found
+
+every byte counted
+bytes N  marked: z (avg)  found     held-out: z (avg)  found  of windows
+     25            4.22   33/50              -0.26      3        2838
+     50            5.87   46/50              -0.36      3        1446
+    100            8.13   50/50              -0.52      2         730
+    200           11.10   50/50              -0.74      1         367
+    400           15.49   50/50              -1.04      1         184
+    800           21.67   50/50              -1.47      1          92
+
+each pair of bytes counted once (repeats skipped)
+bytes N  marked: z (avg)  found     held-out: z (avg)  found  of windows
+     25            2.52    5/50              -0.29      0        2838
+     50            3.41   21/50              -0.41      0        1446
+    100            4.65   37/50              -0.58      0         730
+    200            6.35   48/50              -0.67      0         367
+    400            7.67   50/50              -0.65      0         184
+    800            8.81   50/50              -0.52      0          92
+
+same seeds, marked and unmarked: entropy 1.239 and 1.580 bits a byte; bits a byte by the model 1.976 and 1.583
+

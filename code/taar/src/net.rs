@@ -245,9 +245,15 @@ impl Net {
         out
     }
 
+    /// The 256 scores of the next byte after `before` (at least `known`
+    /// bytes), before softmax turns them into shares.
+    pub fn scores(&self, before: &[u8]) -> Vec<f32> {
+        self.forward(before, &[before.len()]).pop().unwrap()
+    }
+
     /// The chances of the next byte after `before` (at least `known` bytes).
     pub fn chances(&self, before: &[u8]) -> Vec<f32> {
-        let mut s = self.forward(before, &[before.len()]).pop().unwrap();
+        let mut s = self.scores(before);
         shares(&mut s);
         s
     }

@@ -1,0 +1,27 @@
+# command: cargo run -q --release -- sample --net lab/out/ch09-english.net --show --bytes 12 "Elizabeth " (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/lab/out/ch09-english.net (674849 bytes, sha256 6e4075d36996)
+# date: 2026-12-17
+step  byte    chance  entropy (bits)  kept
+   1  t        0.073           3.889   256
+   2  u        0.108           2.098   256
+   3  r        0.905           0.756   256
+   4  n        0.783           1.135   256
+   5  e        0.808           1.191   256
+   6  d        0.998           0.029   256
+   7  space    0.900           0.749   256
+   8  t        0.350           3.218   256
+   9  o        0.812           0.799   256
+  10  space    0.851           1.041   256
+  11  p        0.038           4.106   256
+  12  r        0.459           2.223   256
+
+Elizabeth turned to pr
+
+bytes drawn:                       12
+average entropy of the draws:      1.769 bits a byte
+bits a byte by the model itself:   1.320
+8-byte pieces never seen before:   1.000
+Mitali's slip: 1.769 bits a byte of entropy in the draws, 1.320 by the model itself (12 bytes, temperature 1, seed 20130714)

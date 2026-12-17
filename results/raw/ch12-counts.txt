@@ -1,0 +1,48 @@
+# command: cargo run -q --release -- sample --counts K data/english.txt --bytes 300 "Elizabeth ", K = 2, 4, 8; --counts 4 --greedy (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+Elizabeth alme and Elizablecesider ark way.
+Howery me he yought bet anyough tho ho just. Car was you havent prudeand Mishe fer;--
+
+“but washo bouch owelf, an tionectin therettly cred; ” shembehell of I he of bethe ne sur rustis
+the in ounfuld buty-a Dare tinfing wor hadif ougheadder dough ch heaverem whe 
+
+bytes drawn:                       300
+average entropy of the draws:      2.618 bits a byte
+bits a byte by the model itself:   2.675
+8-byte pieces never seen before:   1.000
+Mitali's slip: 2.618 bits a byte of entropy in the draws, 2.675 by the model itself (300 bytes, temperature 1, seed 20130714)
+
+Elizabeth came vacant of imprudent of that you conting involved in that the on _my_ of his she cousiness,
+she had be over sure you have a failed only fixed her differably would easy aston, and applied they from
+the had but instrust, be sight haved, or at long near as I for consister what a costibusiness equal
+
+bytes drawn:                       300
+average entropy of the draws:      1.796 bits a byte
+bits a byte by the model itself:   1.819
+8-byte pieces never seen before:   0.997
+Mitali's slip: 1.796 bits a byte of entropy in the draws, 1.819 by the model itself (300 bytes, temperature 1, seed 20130714)
+
+Elizabeth had now brought on her air of decided opinion of that long, and the circumstances. Wherever he did not reflect, with manners were benefit of what
+she will never felt all the other subject; and he has been so ready told her, and
+especially, and there are to the
+imprudence
+between her likewise.” The
+
+bytes drawn:                       300
+average entropy of the draws:      0.981 bits a byte
+bits a byte by the model itself:   1.027
+8-byte pieces never seen before:   0.993
+Mitali's slip: 0.981 bits a byte of entropy in the draws, 1.027 by the model itself (300 bytes, temperature 1, seed 20130714)
+
+Elizabeth was a seconduct of the same to her and the same to her and the same to her and the same to her and the same to her and the same to her and the same to her and the same to her and the same to her and t
+
+bytes drawn:                       200
+average entropy of the draws:      0.000 bits a byte
+bits a byte by the model itself:   1.322
+8-byte pieces never seen before:   0.197
+goes round a 20-byte loop from byte 19
+Mitali's slip: 0.000 bits a byte of entropy in the draws, 1.322 by the model itself (200 bytes, greedy, seed 20130714)

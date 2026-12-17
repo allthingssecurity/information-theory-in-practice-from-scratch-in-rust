@@ -1,0 +1,40 @@
+# command: cargo run -q --release -- sample --net lab/out/ch09-english.net [--green 2] --bytes 200 --save lab/out/{marked,plain}.txt "Elizabeth "; sample --detect; python3 ch12-the-temperature-dial/referee.py (in code/; Python 3.15.2)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/lab/out/ch09-english.net (674849 bytes, sha256 6e4075d36996)
+# date: 2026-12-17
+Elizabeth just a vace being scrit spendmes of sive so sometimes placed
+to go to day to exactly.
+
+Bingley.
+
+“It so suspected to Mrs; they edever she a very propening even disgrace, so knows to temberly
+cried M
+
+bytes drawn:                       200
+average entropy of the draws:      1.637 bits a byte
+bits a byte by the model itself:   1.850
+8-byte pieces never seen before:   1.000
+green bytes: 150 of 209, z = 6.29
+saved: lab/out/marked.txt, 210 bytes
+Mitali's slip: 1.637 bits a byte of entropy in the draws, 1.850 by the model itself (200 bytes, temperature 1, green nudge 2, seed 20130714)
+
+Elizabeth turned to previous. And how feeling them. To whom Meryton _bought her, poor. I shall do all romething that she was business: for
+_That_
+with of changed himself forward business and complass, his
+disge
+
+bytes drawn:                       200
+average entropy of the draws:      1.598 bits a byte
+bits a byte by the model itself:   1.616
+8-byte pieces never seen before:   0.990
+saved: lab/out/plain.txt, 210 bytes
+Mitali's slip: 1.598 bits a byte of entropy in the draws, 1.616 by the model itself (200 bytes, temperature 1, seed 20130714)
+
+lab/out/marked.txt: 150 green of 209 bytes, z = 6.29
+lab/out/marked.txt: 84 green of 122 pairs met once, z = 4.16
+lab/out/plain.txt: 100 green of 209 bytes, z = -0.62
+lab/out/plain.txt: 63 green of 132 pairs met once, z = -0.52
+referee (python3, key 19310811): lab/out/marked.txt: 150 green of 209 bytes, z = 6.29
+referee (python3, key 19310811): lab/out/plain.txt: 100 green of 209 bytes, z = -0.62

@@ -1,0 +1,38 @@
+# command: cargo run -q --release -- sample --net lab/out/ch09-capitals.net (--greedy | --temp T) --bytes 40 "MANY HAPPY RETURNS OF THE DAY STOP " (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/lab/out/ch09-capitals.net (674849 bytes, sha256 d691557c5dc4)
+# date: 2026-12-17
+MANY HAPPY RETURNS OF THE DAY STOP HIM TO BE A LITTLE AS HER FRIENDS WHICH 
+
+bytes drawn:                       40
+average entropy of the draws:      0.000 bits a byte
+bits a byte by the model itself:   1.064
+8-byte pieces never seen before:   1.000
+Mitali's slip: 0.000 bits a byte of entropy in the draws, 1.064 by the model itself (40 bytes, greedy, seed 20130714)
+
+MANY HAPPY RETURNS OF THE DAY STOP ME THEIR SEEMED BY THE DANCES OF HER DES
+
+bytes drawn:                       40
+average entropy of the draws:      1.133 bits a byte
+bits a byte by the model itself:   1.415
+8-byte pieces never seen before:   1.000
+Mitali's slip: 1.133 bits a byte of entropy in the draws, 1.415 by the model itself (40 bytes, temperature 0.5, seed 20130714)
+
+MANY HAPPY RETURNS OF THE DAY STOP US TO HAVE A WEEK NOT LIKE OF SCHOON THE
+
+bytes drawn:                       40
+average entropy of the draws:      2.196 bits a byte
+bits a byte by the model itself:   1.771
+8-byte pieces never seen before:   1.000
+Mitali's slip: 2.196 bits a byte of entropy in the draws, 1.771 by the model itself (40 bytes, temperature 1, seed 20130714)
+
+MANY HAPPY RETURNS OF THE DAY STOP HEDISFANT CIET
+     ADEADED ONLY ENGROD·
+
+bytes drawn:                       40
+average entropy of the draws:      3.133 bits a byte
+bits a byte by the model itself:   3.183
+8-byte pieces never seen before:   1.000
+Mitali's slip: 3.133 bits a byte of entropy in the draws, 3.183 by the model itself (40 bytes, temperature 1.5, seed 20130714)

@@ -60,6 +60,11 @@ const COMMANDS: &[(&str, &str, Run)] = &[
         taar::quiz::main,
     ),
     (
+        "sample",
+        "text drawn from a model's chances, by a dial (chapter 12)",
+        taar::sample::main,
+    ),
+    (
         "surprise",
         "the surprise of each message or letter, in bits (chapter 1)",
         taar::surprise::main,

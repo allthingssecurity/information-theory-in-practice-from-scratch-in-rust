@@ -1,0 +1,31 @@
+# command: cargo run -q --release -- sample --net lab/out/ch09-english.net (--temp 0.25 | --greedy) --bytes 200 "Elizabeth " (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/lab/out/ch09-english.net (674849 bytes, sha256 6e4075d36996)
+# date: 2026-12-17
+Elizabeth was sure the world in the country at least the subject of the family were to give her a great deal of her sister that she had not be too much to be a sensible that she was really to the breakfast, and
+
+bytes drawn:                       200
+average entropy of the draws:      0.450 bits a byte
+bits a byte by the model itself:   0.920
+8-byte pieces never seen before:   0.984
+Mitali's slip: 0.450 bits a byte of entropy in the draws, 0.920 by the model itself (200 bytes, temperature 0.25, seed 20130714)
+
+Elizabeth was sure to the same time to the same time to the same time to the same time to the same time to the same time to the same time to the same time to the same time to the same time to the same time to t
+
+bytes drawn:                       200
+average entropy of the draws:      0.000 bits a byte
+bits a byte by the model itself:   0.906
+8-byte pieces never seen before:   0.124
+goes round a 17-byte loop from byte 8
+Mitali's slip: 0.000 bits a byte of entropy in the draws, 0.906 by the model itself (200 bytes, greedy, seed 20130714)
+
+My dear Lydia was so much as they were all the way to be sure to the same time to the same time to the same time to the same time to the same time to the same time to the same time to the same time to the sam
+
+bytes drawn:                       200
+average entropy of the draws:      0.000 bits a byte
+bits a byte by the model itself:   0.914
+8-byte pieces never seen before:   0.358
+goes round a 17-byte loop from byte 53
+Mitali's slip: 0.000 bits a byte of entropy in the draws, 0.914 by the model itself (200 bytes, greedy, seed 20130714)

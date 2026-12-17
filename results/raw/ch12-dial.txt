@@ -1,0 +1,42 @@
+# command: cargo run -q --release -- sample --net lab/out/ch09-english.net --dial data/english.txt "Elizabeth " (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/lab/out/ch09-english.net (674849 bytes, sha256 6e4075d36996)
+# date: 2026-12-17
+2000 bytes drawn after "Elizabeth ", seed 20130714, at each temperature (0 = greedy)
+
+temp  entropy (bits a byte)  bits a byte by the model  fresh 8-byte  loop
+0.00                  0.000                     0.891         0.012  17 bytes from byte 8
+0.25                  0.476                     0.967         0.682  none
+0.50                  0.887                     1.100         0.900  none
+1.00                  1.630                     1.633         0.989  none
+1.10                  1.701                     1.743         0.983  none
+1.25                  1.958                     2.073         0.984  none
+1.50                  2.488                     2.808         0.995  none
+2.00                  3.614                     4.508         1.000  none
+held-out text (73792 bytes): entropy 1.566, bits a byte by the model 1.825
+
+temp 0:
+Elizabeth was sure to the same time to the same time to the same time to the same time to the same time to the same time to the same time to the same time to the same tim
+
+temp 0.5:
+Elizabeth was consequence of her for the first she had not a respectable house, and of
+their conduct with the most anxiving her feelings were not offended the day possibl
+
+temp 1:
+Elizabeth turned to previous. And how feeling them. To whom Meryton _bought her, poor. I shall do all romething that she was business: for
+_That_
+with of changed himself 
+
+temp 1.5:
+Elizabeth set
+sort of semment;
+for if nothing more to strollowed him before)
+Sirclve-urengly.
+
+“Yether men. To besh younger conqerebourn in farm
+and
+smiled a gent Till
+
