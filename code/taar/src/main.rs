@@ -50,6 +50,11 @@ const COMMANDS: &[(&str, &str, Run)] = &[
         taar::netzip::main,
     ),
     (
+        "bpe",
+        "a tokenizer learned by merging pairs: BPE (chapter 11)",
+        taar::bpe::main,
+    ),
+    (
         "quiz",
         "the chapter's questions, offline: taar quiz ch01",
         taar::quiz::main,

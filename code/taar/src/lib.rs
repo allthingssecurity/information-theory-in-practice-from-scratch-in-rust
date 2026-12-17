@@ -23,12 +23,15 @@
 //! small network to guess the next byte from the 8 bytes before it, by
 //! stepping downhill, and prices held-out text with it (`net`). Chapter 10
 //! hands that network's chances to chapter 5's coder and writes files with
-//! them, the same at both ends to the last binary digit (`netzip`). It is
+//! them, the same at both ends to the last binary digit (`netzip`). Chapter
+//! 11 learns a tokenizer by merging the commonest pair of pieces, and
+//! measures what its cutting costs each language (`bpe`). It is
 //! learning code: not audited, and not meant for anyone's real data.
 
 #![forbid(unsafe_code)]
 
 pub mod arith;
+pub mod bpe;
 pub mod context;
 pub mod data;
 pub mod entropy;

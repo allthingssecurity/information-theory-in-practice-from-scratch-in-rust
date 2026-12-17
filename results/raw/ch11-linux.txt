@@ -1,0 +1,106 @@
+# command: sh code/tools/taar-check.sh; sh code/ch11-why-hindi-costs-more/run.sh (Linux verification, at tag ch11)
+# machine: aarch64, 4 cores, 7 GiB, Ubuntu 26.04 LTS, Linux 7.0.0-28-generic (aarch64)
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# date: 2026-12-17
+# tag: ch11 = 033d7aa "ch11: tag refresh (later fixes, quiz engine)"
+# os: Linux aarch64, kernel 7.0.0-28-generic
+# python: Python 3.14.4
+# referees: gzip 1.14; bzip2, a block-sorting file compressor.  Version 1.0.8, 13-Jul-2019.; xz (XZ Utils) 5.8.3; *** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***
+# timing: measured on one machine with other programs running; a reader's numbers will differ
+
+== sh code/tools/taar-check.sh
+test result: ok. 84 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+taar 0.11.0: builds clean, std only, tests pass (rustc 1.100.1 (20ddd0171 2026-11-25))
+taar-check exit: 0 (6 s)
+
+== sh code/ch11-why-hindi-costs-more/run.sh
+ch11: FLORES is not set: the FLORES-200 step is skipped; results/raw/ch11-flores.txt is the saved run
+ch11: all runs match the book (results/raw/ch11-*.txt)
+run.sh exit: 0 (91 s)
+
+== results/raw against the tag (header lines starting '# ' left out)
+ 17 files changed, 22 insertions(+), 22 deletions(-)
+-- results/raw/ch11-test.txt
+-test result: ok. 84 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
++test result: ok. 84 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+== timed lines on this machine (yours will differ)
+(none)
+
+
+== tiktoken referee, count.py from the ch11 tag (Python 3.14.4, tiktoken from code/referees/tiktoken/README.md)
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.prefix, expected .../tiktoken-venv, got .../tk/../tiktoken-venv
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.exec_prefix, expected .../tiktoken-venv, got .../tk/../tiktoken-venv
+tiktoken 0.14.0
+cl100k_base: 100277 pieces, file sha256 223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7
+o200k_base: 200019 pieces, file sha256 446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d
+english.txt (its last 10%): 73792 bytes, 72760 characters, 12893 words
+  cl100k_base: 17302 tokens, 4.265 bytes a token, 4.205 characters a token, 1.342 tokens a word
+  o200k_base: 17211 tokens, 4.287 bytes a token, 4.228 characters a token, 1.335 tokens a word
+hindi.txt (its last 10%): 110688 bytes, 43402 characters, 8850 words
+  cl100k_base: 43503 tokens, 2.544 bytes a token, 0.998 characters a token, 4.916 tokens a word
+  o200k_base: 15086 tokens, 7.337 bytes a token, 2.877 characters a token, 1.705 tokens a word
+
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.prefix, expected .../tiktoken-venv, got .../tk/../tiktoken-venv
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.exec_prefix, expected .../tiktoken-venv, got .../tk/../tiktoken-venv
+tiktoken 0.14.0
+cl100k_base: 100277 pieces, file sha256 223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7
+o200k_base: 200019 pieces, file sha256 446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d
+bulletin-en.txt: 799 bytes, 799 characters, 141 words
+  cl100k_base: 220 tokens, 3.632 bytes a token, 3.632 characters a token, 1.560 tokens a word
+  o200k_base: 211 tokens, 3.787 bytes a token, 3.787 characters a token, 1.496 tokens a word
+bulletin-hi.txt: 2593 bytes, 1021 characters, 206 words
+  cl100k_base: 1041 tokens, 2.491 bytes a token, 0.981 characters a token, 5.053 tokens a word
+  o200k_base: 339 tokens, 7.649 bytes a token, 3.012 characters a token, 1.646 tokens a word
+
+== the tiktoken referee's environment, made as code/referees/tiktoken/README.md says
+$ python3 -m venv tiktoken-venv
+The virtual environment was not created successfully because ensurepip is not
+available.  On Debian/Ubuntu systems, you need to install the python3-venv
+package using the following command.
+
+    apt install python3.14-venv
+
+You may need to use sudo with that command.  After installing the python3-venv
+package, recreate your virtual environment.
+
+Failing command: .../tiktoken-venv/bin/python3
+
+exit: 1
+$ sudo apt install python3-venv
+Upgrading:
+Installing:
+Installing dependencies:
+Summary:
+Setting up python3-pkg-resources (78.1.1-0.1ubuntu0.26.04.1) ...
+Setting up python3-setuptools-whl (78.1.1-0.1ubuntu0.26.04.1) ...
+Setting up python3-setuptools (78.1.1-0.1ubuntu0.26.04.1) ...
+Setting up python3-pip-whl (25.1.1+dfsg-1ubuntu2) ...
+Setting up libpython3.14-minimal:arm64 (3.14.4-1ubuntu0.2) ...
+Setting up python3.14-gdbm (3.14.4-1ubuntu0.2) ...
+Setting up python3.14-minimal (3.14.4-1ubuntu0.2) ...
+Setting up libpython3.14-stdlib:arm64 (3.14.4-1ubuntu0.2) ...
+Setting up libpython3.14:arm64 (3.14.4-1ubuntu0.2) ...
+Setting up python3.14 (3.14.4-1ubuntu0.2) ...
+Setting up python3.14-venv (3.14.4-1ubuntu0.2) ...
+Setting up python3-venv (3.14.3-0ubuntu2) ...
+$ python3 -m venv tiktoken-venv
+exit: 0
+$ tiktoken-venv/bin/pip install -r infotheory-book/code/referees/tiktoken/requirements.txt
+ERROR: Could not open requirements file: [Errno 2] No such file or directory: 'infotheory-book/code/referees/tiktoken/requirements.txt'
+exit: 0
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import tiktoken,sys; print("tiktoken", tiktoken.__version__, sys.version.split()[0])
+    ^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'tiktoken'
+13M	tiktoken-venv
+(the checkout was at ch09, before code/referees/tiktoken existed: requirements.txt taken from the ch11 tag)
+tiktoken==0.14.0
+$ tiktoken-venv/bin/pip install -r tiktoken-requirements.txt
+exit: 0 (2 s)
+tiktoken 0.14.0 python 3.14.4
+25M	tiktoken-venv

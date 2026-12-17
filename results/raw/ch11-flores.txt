@@ -1,0 +1,18 @@
+# command: python referees/tiktoken/flores.py ../../flores200_dataset (in code/; Python 3.15.2; FLORES-200 from dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: flores200_dataset/dev/eng_Latn.dev (126287 bytes, sha256 51a25f527fd8)
+# input: flores200_dataset/dev/hin_Deva.dev (323267 bytes, sha256 639d0f659eb7)
+# input: flores200_dataset/devtest/eng_Latn.devtest (133108 bytes, sha256 612e9fbe8799)
+# input: flores200_dataset/devtest/hin_Deva.devtest (338106 bytes, sha256 5f5fd39acadc)
+# date: 2026-12-17
+tiktoken 0.14.0
+dev: 997 sentences; characters, English 125194, Hindi 125383
+  r50k_base: English 25741 tokens, Hindi 191602: 7.443 times
+  cl100k_base: English 25801 tokens, Hindi 123680: 4.794 times
+  o200k_base: English 25536 tokens, Hindi 40277: 1.577 times
+devtest: 1012 sentences; characters, English 131966, Hindi 131079
+  r50k_base: English 27044 tokens, Hindi 200483: 7.413 times
+  cl100k_base: English 27182 tokens, Hindi 129364: 4.759 times
+  o200k_base: English 26873 tokens, Hindi 42292: 1.574 times

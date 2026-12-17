@@ -1,0 +1,23 @@
+# command: cargo run -q --release -- bpe --merges 4000 --train data/english.txt --train data/hindi.txt --show ch11-why-hindi-costs-more/gpt-4o-hi.txt ch11-why-hindi-costs-more/gpt-4o-en.txt ch11-why-hindi-costs-more/taar.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# input: ch11-why-hindi-costs-more/gpt-4o-hi.txt (220 bytes, sha256 2cb60c81c672)
+# input: ch11-why-hindi-costs-more/gpt-4o-en.txt (83 bytes, sha256 cc43a6d29d76)
+# input: ch11-why-hindi-costs-more/taar.txt (10 bytes, sha256 493a925d4cda)
+# date: 2026-12-17
+learned: 4000 merges from data/english.txt (737914 bytes) and data/hindi.txt (1106879 bytes)
+vocabulary: 4256 pieces (256 bytes and 4000 merges)
+the first merges: ‹224 164›  ‹224 165›  ा  े  क  e_  र  न  ह  स
+gpt-4o-hi.txt: 33 tokens
+  न|म|स्|ते,_|मेरा_|नाम_|जी|पी|ट|ी|-|4|o_|है।_|मैं_|एक_|न|ए_|प्रकार_|का_|भाष|ा_|म|ॉ|ड|ल_|हूँ।_|आपसे_|मिल|कर_|अच्छा_|लगा|!
+gpt-4o-en.txt: 40 tokens
+  H|ell|o|,_|my_|name_|is_|G|PT|-|4|o|._|I|'|m_|a_|new_|t|y|p|e_|of_|l|ang|u|age_|mo|de|l|,_|it|'|s_|ni|ce_|to_|meet_|you|!
+taar.txt: 1 token
+  तार
+Mitali's slip: 33 tokens for gpt-4o-hi.txt, 40 tokens for gpt-4o-en.txt, 1 token for taar.txt (BPE, 4256 pieces, learned from english.txt and hindi.txt)
+
+grep -o 'तार' data/hindi.txt | wc -l
+76

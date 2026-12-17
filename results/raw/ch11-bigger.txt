@@ -1,0 +1,27 @@
+# command: cargo run -q --release -- bpe --merges 16000 --train data/english.txt --held-out --sweep data/english.txt data/hindi.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# date: 2026-12-17
+learned: 11440 merges from data/english.txt (its first 90%, 664122 bytes)
+vocabulary: 11696 pieces (256 bytes and 11440 merges)
+the first merges: e_  th  er  d_  t_  in  s_  ,_  an  __
+english.txt (its last 10%, the held-out text): 73792 bytes, 72760 characters, 12893 words
+  14859 tokens: 4.966 bytes a token, 4.897 characters a token, 1.152 tokens a word
+  as a code, 13.514 bits a token: 2.721 bits a byte; read back: the same 73792 bytes
+hindi.txt (its last 10%, the held-out text): 110688 bytes, 43402 characters, 8850 words
+  109944 tokens: 1.007 bytes a token, 0.395 characters a token, 12.423 tokens a word
+  as a code, 13.514 bits a token: 13.423 bits a byte; read back: the same 110688 bytes
+characters a token after the first merges:
+ merges     english.txt       hindi.txt
+      0           0.986           0.392
+    250           2.153           0.395
+    500           2.582           0.395
+   1000           3.079           0.395
+   2000           3.646           0.395
+   4000           4.215           0.395
+   8000           4.720           0.395
+  11440           4.897           0.395
+Mitali's slip: 4.897 characters a token on english.txt held-out, 0.395 characters a token on hindi.txt held-out (BPE, 11696 pieces, learned from english.txt)

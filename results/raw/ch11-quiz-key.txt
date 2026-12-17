@@ -1,0 +1,44 @@
+# command: cargo run -q --release -- quiz ch11 --key (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/quiz/ch11.txt (5122 bytes, sha256 4de77294acd4)
+# date: 2026-12-17
+**ch11-1.** taar's tokenizer learned 4,000 merges from the English novel only. On the Hindi novel's held-out text, about how many characters does one of its tokens hold?
+  (a) about 3
+  (b) about 1
+  (c) fewer than half a character
+
+(c): 0.395 characters a token, 1.007 bytes a token. The English novel has no Devanagari, so no merge joins a Hindi character's three bytes; Hindi stays in bytes, 2.533 tokens a character.
+
+**ch11-2.** तार (taar) is 9 bytes: 224 164 164, 224 164 190, 224 164 176. Its first merge joins the pair 224 164 into one token. Into how many tokens is it cut after that merge?
+
+6 tokens: 224 164 comes three times, once at the start of each character, and each time two bytes become one token: 9 − 3 = 6.
+
+**ch11-3.** tiktoken's cl100k_base cuts Keshav's 7 a.m. bulletin into 220 tokens in English and 1,041 in Hindi. How many times the English tokens is the Hindi? (three decimals)
+
+4.732 times: 1,041 / 220 = 4.732, the invoice's ₹8,710 / ₹1,840 = 4.73.
+
+**ch11-4.** A tokenizer has 4,256 pieces. If every piece got the same room, how many bits would one token's number take? (three decimals)
+
+12.055 bits: log₂ 4,256 = 12.055, between 12 (4,096 pieces) and 13 (8,192).
+
+**ch11-5.** Rohan asks for 16,000 merges in place of 4,000, still learned from the English novel only. On the Hindi held-out text, the characters a token
+  (a) rise a lot
+  (b) stay where they were
+  (c) fall
+
+(b): 0.395 characters a token at 4,000 merges and at 11,440 (where learning stopped). Every merge joins pieces the English novel showed, and none of them is a Devanagari byte.
+
+**ch11-6.** The tokenizer that read both novels learned 224 164 and 224 165 as its first two merges. Why those two? Answer in one line.
+
+Every Devanagari character starts with 224 then 164 or 165, so in Hindi those pairs come more often than any other; they say only "a Devanagari character starts here".
+
+**ch11-7.** The Hindi bulletin costs 4.73 times the English one in cl100k_base's tokens, but chapter 6's models give it only 1.20 times the bits. Where is the rest of the tax? Answer in one line.
+
+In the cutting, not the content: each Hindi token carries about a quarter of the bits an English token carries (4.2 against 16.7), so the same news needs about four times the tokens.
+
+**ch11-8.** What does "fertility 4.9" mean for a tokenizer on Hindi text? Answer in one line.
+
+The tokenizer makes 4.9 tokens a word on average (cl100k_base on the Hindi held-out text: 4.916; English 1.342).
+

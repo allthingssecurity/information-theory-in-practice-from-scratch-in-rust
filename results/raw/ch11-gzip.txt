@@ -1,0 +1,9 @@
+# command: tail -c N TEXT | gzip -9 / xz -9 / bzip2 -9 | wc -c (in code/; Apple gzip 487.40.2; xz (XZ Utils) 5.8.4; bzip2 1.0.8)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# date: 2026-12-17
+data/english.txt, last 73792 bytes: gzip 28165 xz 26124 bzip2 23209
+data/hindi.txt, last 110688 bytes: gzip 23656 xz 20792 bzip2 17127

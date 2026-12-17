@@ -1,0 +1,80 @@
+# command: python3 code/ch11-why-hindi-costs-more/byhand.py --answers (Python 3.15.2)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# date: 2026-12-17
+§11.1 Rule 49: a word of up to 15 letters is one word; BLESSINGS has 9 letters, one word; 20 letters: 15 + 5, two words
+§11.1 Rule 52: figures five to a word: 15 is one word, 123456 is 5 + 1, 2 words
+§11.1 the telegram: 12 words, the longest 9 letters
+§11.1 जन्मदिन की बहुत-बहुत शुभकामनाएँ: 4 words by the spaces, 5 with Rule 53's hyphen; the longest 10 characters
+§11.2 'TO TOP STOP STOP': 16 bytes, the words 'TO_', 'TOP_', 'STOP_', 'STOP'
+§11.2 merge 1: pairs TO 4, OP 3, P_ 2, ST 2, O_ 1; TO comes 4 times
+§11.2   the words: TO|_  TO|P|_  S|TO|P|_  S|TO|P
+§11.2 merge 2: pairs TOP 3, P_ 2, STO 2, TO_ 1; TOP comes 3 times
+§11.2   the words: TO|_  TOP|_  S|TOP|_  S|TOP
+§11.2 merge 3: pairs STOP 2, TOP_ 2, TO_ 1; STOP comes 2 times (a tie with TOP_: the smaller numbers win)
+§11.2   the words: TO|_  TOP|_  STOP|_  STOP
+§11.2 pairs now: TO_ 1, TOP_ 1, STOP_ 1: none comes twice, stop
+§11.2 16 bytes became 7 tokens, 2.286 bytes a token; vocabulary 256 + 3 = 259
+§11.2 TO is piece 256, TOP 257, STOP 258; S then TOP is (83, 257), TOP then a space (257, 32): 83 < 257, so S then TOP wins the tie
+§11.2 तार: 3 characters, 9 bytes: [224, 164, 164, 224, 164, 190, 224, 164, 176]
+§11.2 its pairs: (224, 164) comes 3 times, every other pair once: merge 224 164 first; 9 bytes become 6 tokens
+§11.4 English held-out, English-only tokenizer: 72760 / 17263 = 4.215 characters a token, 73792 / 17263 = 4.275 bytes a token, 17263 / 12893 = 1.339 tokens a word (results/raw/ch11-english-only.txt)
+§11.4 Hindi held-out, the same tokenizer: 43402 / 109947 = 0.395 characters a token, 110688 / 109947 = 1.007 bytes a token, 109947 / 8850 = 12.423 tokens a word
+§11.4 a token's number among 4,256: 2^12 = 4,096 < 4,256 < 8,192 = 2^13; log₂ 4,256 = 12.055 bits
+§11.4 as a code, English held-out: 17,263 × 12.055 = 208,110 bits, / 73,792 bytes = 2.820 bits a byte
+§11.4 as a code, Hindi held-out: 109,947 × 12.055 / 110,688 = 11.975 bits a byte, more than 8
+§11.4 16,000 merges asked, 11,440 learned: Hindi 109,947 − 109,944 = 3 tokens fewer (results/raw/ch11-bigger.txt)
+§11.5 the training text: Hindi 996,191 / (664,122 + 996,191) = 60% of the bytes
+§11.5 both novels: English 72760 / 19278 = 3.774 characters a token, Hindi 43402 / 14221 = 3.052 (results/raw/ch11-both.txt)
+§11.5 gzip -9 on the English held-out text alone: 28,165 × 8 / 73,792 = 3.053 bits a byte (results/raw/ch11-gzip.txt)
+§11.5 the merge list: 4,000 merges × 2 numbers = 8,000 numbers; each below 8,192 = 2^13, so 13 binary digits: 104,000 binary digits = 13,000 bytes
+§11.5 the English-only tokens: 208,110 bits = 26,014 bytes; with the list 39,014 bytes, against gzip's 28,165
+§11.6 cl100k_base, held-out: English 72760 / 17302 = 4.205 characters a token, Hindi 43402 / 43503 = 0.998; Hindi fertility 43503 / 8850 = 4.916, English 17302 / 12893 = 1.342 (results/raw/ch11-tiktoken.txt)
+§11.6 o200k_base, held-out: English 72760 / 17211 = 4.228, Hindi 43402 / 15086 = 2.877 characters a token
+§11.6 GPT-4o's page: Hindi 90 / 31 = 2.9 times fewer; English 27 / 24 = 1.1
+§11.6 FLORES-200 dev, cl100k_base: 123,680 / 25,801 = 4.794 (Petrov et al.: 4.79; results/raw/ch11-flores.txt)
+§11.6 the grapheme ता: 2 characters, 6 bytes
+§11.7 the 7 a.m. bulletin, cl100k_base: 1,041 / 220 = 4.732 (results/raw/ch11-tiktoken.txt)
+§11.7 at ₹2 for 1,000 tokens: English 220 × 2 / 1,000 = ₹0.44, Hindi 1,041 × 2 / 1,000 = ₹2.08; ₹2.08 / ₹0.44 = 4.73
+§11.7 two messages: A, 8 characters, one token every 4: 2 tokens; B, 10 characters, one token each: 10 tokens; 10 / 2 = 5; 10 / 8 = 1.25 times as long, 4 times as finely: 1.25 × 4 = 5
+§11.7 characters a token, English 799 / 220 = 3.632; upside down, 220 / 799 = 0.275 tokens a character
+§11.7 characters: Hindi 1,021 / English 799 = 1.278
+§11.7 tokens a character: English 220 / 799 = 0.275, Hindi 1,041 / 1,021 = 1.020; Hindi over English 3.703
+§11.7 characters × tokens a character: 1.278 × 3.703 = 4.732
+§11.7 taar, English only: Hindi 2,590 / English 351 = 7.38 times (results/raw/ch11-tiktoken.txt, ch11-bulletins.txt)
+§11.7 taar, both novels: Hindi 467 / English 377 = 1.24 times (results/raw/ch11-tiktoken.txt, ch11-bulletins.txt)
+§11.7 cl100k_base: Hindi 1,041 / English 220 = 4.73 times (results/raw/ch11-tiktoken.txt, ch11-bulletins.txt)
+§11.7 o200k_base: Hindi 339 / English 211 = 1.61 times (results/raw/ch11-tiktoken.txt, ch11-bulletins.txt)
+§11.7 the invoice: ₹8,710 / ₹1,840 = 4.734
+§11.8 the telegram, taar, English only: English 62 tokens for 63 bytes, Hindi 156 tokens for 61 characters (157 bytes) (results/raw/ch11-telegram.txt, ch11-tiktoken.txt)
+§11.8 the telegram, taar, both novels: English 63 tokens for 63 bytes, Hindi 29 tokens for 61 characters (157 bytes) (results/raw/ch11-telegram.txt, ch11-tiktoken.txt)
+§11.8 the telegram, cl100k_base: English 19 tokens for 63 bytes, Hindi 68 tokens for 61 characters (157 bytes) (results/raw/ch11-telegram.txt, ch11-tiktoken.txt)
+§11.8 the telegram, o200k_base: English 18 tokens for 63 bytes, Hindi 27 tokens for 61 characters (157 bytes) (results/raw/ch11-telegram.txt, ch11-tiktoken.txt)
+§11.8 cl100k_base, Hindi over English: 68 / 19 = 3.58
+§11.9 the bulletin's bits, Hindi over English: 4405.614 / 3679.65 = 1.197; the characters 1.278 (results/raw/ch11-bulletin-bits.txt)
+§11.9 bits a character: English 3679.65 / 799 = 4.605, Hindi 4405.614 / 1,021 = 4.315
+§11.9 bits a token, cl100k_base: English 3679.65 / 220 = 16.73, Hindi 4405.614 / 1,041 = 4.23; 16.73 / 4.23 = 3.95 times
+§11.9 1.197 times the bits × 3.95 = 4.73 times the tokens
+-- answers --
+§G11.1 far fewer than one: 0.395 characters a token, 1.007 bytes a token (results/raw/ch11-english-only.txt)
+§G11.2 unchanged: 0.395 characters a token at 250, 4,000 and 11,440 merges (results/raw/ch11-english-only.txt)
+§G11.3 1,041 / 220 = 4.732, the invoice's 4.73; the bytes alone would give 3.245 (results/raw/ch11-tiktoken.txt)
+§11.Y1 merge 1: EN, 3 times; the words S|EN|D|_  M|O|N|E|Y|_  S|EN|D|_  M|O|N|E|Y|_  S|EN|D
+§11.Y1 merge 2: SEN, 3 times; the words SEN|D|_  M|O|N|E|Y|_  SEN|D|_  M|O|N|E|Y|_  SEN|D
+§11.Y1 merge 3: SEND, 3 times; the words SEND|_  M|O|N|E|Y|_  SEND|_  M|O|N|E|Y|_  SEND
+§11.Y1 merge 4: EY, 2 times; the words SEND|_  M|O|N|EY|_  SEND|_  M|O|N|EY|_  SEND
+§11.Y1 merge 5: MO, 2 times; the words SEND|_  MO|N|EY|_  SEND|_  MO|N|EY|_  SEND
+§11.Y1 merge 6: NEY, 2 times; the words SEND|_  MO|NEY|_  SEND|_  MO|NEY|_  SEND
+§11.Y1 merge 7: SEND_, 2 times; the words SEND_  MO|NEY|_  SEND_  MO|NEY|_  SEND
+§11.Y1 merge 8: MONEY, 2 times; the words SEND_  MONEY|_  SEND_  MONEY|_  SEND
+§11.Y1 merge 9: MONEY_, 2 times; the words SEND_  MONEY_  SEND_  MONEY_  SEND
+§11.Y1 9 merges; 26 bytes became 5 tokens
+§11.Y2 English ₹1,840 × 211 / 220 = ₹1,765; Hindi ₹8,710 × 339 / 1,041 = ₹2,836; ₹2,836 / ₹1,765 = 1.61 times (= 339 / 211)
+§11.Y2 tokens a character, o200k_base: English 211 / 799 = 0.264, Hindi 339 / 1,021 = 0.332; 0.332 / 0.264 = 1.26, × 1.278 = 1.61
+§11.Y3 learned from Hindi only: English 72760 / 71015 = 1.025 characters a token, Hindi 43402 / 12029 = 3.608; plain bytes: English 72760 / 73792 = 0.986 (results/raw/ch11-yourturn.txt)
+§quiz ch11-2: 9 bytes, (224, 164) three times: 9 − 3 = 6 tokens
+§quiz ch11-3: 1,041 / 220 = 4.732
+§quiz ch11-4: 2^12 = 4096 < 4,256 < 8192 = 2^13: log₂ 4,256 = 12.055 bits
+§P4.R2 2.079 nats a byte × 1.4427 = 2.999 bits a byte; ln 8 = 2.0794
+§P4.R3 2 bits a byte × 100,000 bytes = 200,000 bits; / 8 = 25,000 bytes

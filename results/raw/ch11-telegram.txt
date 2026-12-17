@@ -1,0 +1,26 @@
+# command: cargo run -q --release -- bpe --merges 4000 --train data/english.txt [--train data/hindi.txt] --show ch01-the-price-of-a-word/telegram.txt ch11-why-hindi-costs-more/telegram-hi.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# input: ch01-the-price-of-a-word/telegram.txt (64 bytes, sha256 7689975c99a9)
+# input: ch11-why-hindi-costs-more/telegram-hi.txt (158 bytes, sha256 60e114b85789)
+# date: 2026-12-17
+learned: 4000 merges from data/english.txt (737914 bytes)
+vocabulary: 4256 pieces (256 bytes and 4000 merges)
+the first merges: e_  th  er  d_  t_  in  s_  ,_  an  y_
+telegram.txt: 62 tokens
+  M|A|N|Y|_|H|A|P|P|Y|_|R|E|T|U|R|N|S|_|O|F|_|T|H|E|_|D|A|Y|_|S|T|O|P|_|1|5|_|T|O|D|A|Y|_|S|T|O|P|_|B|L|E|S|S|IN|G|S|_|D|A|D|U
+telegram-hi.txt: 156 tokens
+  ‹224›|‹164›|‹156›|‹224›|‹164›|‹168›|‹224›|‹165›|‹141›|‹224›|‹164›|‹174›|‹224›|‹164›|‹166›|‹224›|‹164›|‹191›|‹224›|‹164›|‹168›|_|‹224›|‹164›|‹149›|‹224›|‹165›|‹128›|_|‹224›|‹164›|‹172›|‹224›|‹164›|‹185›|‹224›|‹165›|‹129›|‹224›|‹164›|‹164›|-|‹224›|‹164›|‹172›|‹224›|‹164›|‹185›|‹224›|‹165›|‹129›|‹224›|‹164›|‹164›|_|‹224›|‹164›|‹182›|‹224›|‹165›|‹129›|‹224›|‹164›|‹173›|‹224›|‹164›|‹149›|‹224›|‹164›|‹190›|‹224›|‹164›|‹174›|‹224›|‹164›|‹168›|‹224›|‹164›|‹190›|‹224›|‹164›|‹143›|‹224›|‹164›|‹129›|‹224›|‹165›|‹164›|_|‹224›|‹164›|‹134›|‹224›|‹164›|‹156›|_|1|5|_|‹224›|‹164›|‹149›|‹224›|‹165›|‹128›|_|‹224›|‹164›|‹185›|‹224›|‹165›|‹129›|‹224›|‹164›|‹136›|‹224›|‹165›|‹164›|_|‹224›|‹164›|‹134›|‹224›|‹164›|‹182›|‹224›|‹165›|‹128›|‹224›|‹164›|‹176›|‹224›|‹165›|‹141›|‹224›|‹164›|‹181›|‹224›|‹164›|‹190›|‹224›|‹164›|‹166›|,_|‹224›|‹164›|‹166›|‹224›|‹164›|‹190›|‹224›|‹164›|‹166›|‹224›|‹165›|‹130›
+Mitali's slip: 62 tokens for telegram.txt, 156 tokens for telegram-hi.txt (BPE, 4256 pieces, learned from english.txt)
+
+learned: 4000 merges from data/english.txt (737914 bytes) and data/hindi.txt (1106879 bytes)
+vocabulary: 4256 pieces (256 bytes and 4000 merges)
+the first merges: ‹224 164›  ‹224 165›  ा  े  क  e_  र  न  ह  स
+telegram.txt: 63 tokens
+  M|A|N|Y|_|H|A|P|P|Y|_|R|E|T|U|R|N|S|_|O|F|_|T|H|E|_|D|A|Y|_|S|T|O|P|_|1|5|_|T|O|D|A|Y|_|S|T|O|P|_|B|L|E|S|S|I|N|G|S|_|D|A|D|U
+telegram-hi.txt: 29 tokens
+  जन्|म|दिन_|की_|बहु|त|-|बहुत_|शु|भ|का|मन|ाए|ँ|।_|आज_|1|5|_|की_|हुई।_|आश|ी|र्|वा|द|,_|दा|दू
+Mitali's slip: 63 tokens for telegram.txt, 29 tokens for telegram-hi.txt (BPE, 4256 pieces, learned from english.txt and hindi.txt)

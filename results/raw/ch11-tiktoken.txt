@@ -1,0 +1,65 @@
+# command: python referees/tiktoken/count.py ... (in code/; Python 3.15.2, tiktoken from code/referees/tiktoken/README.md)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# input: ch11-why-hindi-costs-more/bulletin-en.txt (799 bytes, sha256 a97bd3ee22a1)
+# input: ch11-why-hindi-costs-more/bulletin-hi.txt (2593 bytes, sha256 a2670549fe0f)
+# input: ch01-the-price-of-a-word/telegram.txt (64 bytes, sha256 7689975c99a9)
+# input: ch11-why-hindi-costs-more/telegram-hi.txt (158 bytes, sha256 60e114b85789)
+# date: 2026-12-17
+tiktoken 0.14.0
+cl100k_base: 100277 pieces, file sha256 223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7
+o200k_base: 200019 pieces, file sha256 446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d
+english.txt (its last 10%): 73792 bytes, 72760 characters, 12893 words
+  cl100k_base: 17302 tokens, 4.265 bytes a token, 4.205 characters a token, 1.342 tokens a word
+  o200k_base: 17211 tokens, 4.287 bytes a token, 4.228 characters a token, 1.335 tokens a word
+hindi.txt (its last 10%): 110688 bytes, 43402 characters, 8850 words
+  cl100k_base: 43503 tokens, 2.544 bytes a token, 0.998 characters a token, 4.916 tokens a word
+  o200k_base: 15086 tokens, 7.337 bytes a token, 2.877 characters a token, 1.705 tokens a word
+
+tiktoken 0.14.0
+cl100k_base: 100277 pieces, file sha256 223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7
+o200k_base: 200019 pieces, file sha256 446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d
+english.txt: 737914 bytes, 728714 characters, 127360 words
+  cl100k_base: 171510 tokens, 4.302 bytes a token, 4.249 characters a token, 1.347 tokens a word
+  o200k_base: 170258 tokens, 4.334 bytes a token, 4.280 characters a token, 1.337 tokens a word
+hindi.txt: 1106879 bytes, 433989 characters, 89097 words
+  cl100k_base: 433590 tokens, 2.553 bytes a token, 1.001 characters a token, 4.866 tokens a word
+  o200k_base: 150575 tokens, 7.351 bytes a token, 2.882 characters a token, 1.690 tokens a word
+bulletin-en.txt: 799 bytes, 799 characters, 141 words
+  cl100k_base: 220 tokens, 3.632 bytes a token, 3.632 characters a token, 1.560 tokens a word
+  o200k_base: 211 tokens, 3.787 bytes a token, 3.787 characters a token, 1.496 tokens a word
+bulletin-hi.txt: 2593 bytes, 1021 characters, 206 words
+  cl100k_base: 1041 tokens, 2.491 bytes a token, 0.981 characters a token, 5.053 tokens a word
+  o200k_base: 339 tokens, 7.649 bytes a token, 3.012 characters a token, 1.646 tokens a word
+
+tiktoken 0.14.0
+cl100k_base: 100277 pieces, file sha256 223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7
+o200k_base: 200019 pieces, file sha256 446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d
+telegram.txt: 63 bytes, 63 characters, 12 words
+  cl100k_base: 19 tokens, 3.316 bytes a token, 3.316 characters a token, 1.583 tokens a word
+    M|ANY|_HAPP|Y|_RETURNS|_OF|_THE|_DAY|_STOP|_|15|_TODAY|_STOP|_B|LESS|INGS|_D|AD|U
+  o200k_base: 18 tokens, 3.500 bytes a token, 3.500 characters a token, 1.500 tokens a word
+    M|ANY|_HAPPY|_RETURNS|_OF|_THE|_DAY|_STOP|_|15|_TODAY|_STOP|_B|LESS|INGS|_D|AD|U
+telegram-hi.txt: 157 bytes, 61 characters, 10 words
+  cl100k_base: 68 tokens, 2.309 bytes a token, 0.897 characters a token, 6.800 tokens a word
+    ‹224 164›|‹156›|न|‹224 165 141 224 164›|‹174›|‹224 164›|‹166›|‹224 164 191 224 164›|‹168›|_क|ी|‹32 224 164›|‹172›|ह|ु|त|-|‹224 164›|‹172›|ह|ु|त|‹32 224 164›|‹182›|ु|‹224 164›|‹173›|क|‹224 164 190 224 164›|‹174›|न|‹224 164 190 224 164›|‹143›|‹224 164›|‹129›|‹224 165›|‹164›|‹32 224 164›|‹134›|‹224 164›|‹156›|_|15|_क|ी|_ह|ु|‹224 164›|‹136›|‹224 165›|‹164›|‹32 224 164›|‹134›|‹224 164›|‹182›|ी|र|‹224 165 141 224 164›|‹181›|‹224 164 190 224 164›|‹166›|,|‹32 224 164›|‹166›|‹224 164 190 224 164›|‹166›|‹224 165›|‹130›
+  o200k_base: 27 tokens, 5.815 bytes a token, 2.259 characters a token, 2.700 tokens a word
+    ज|न्म|दिन|_की|_बहुत|-|बह|ुत|_शुभ|काम|न|ाएँ|।|_आज|_|15|_की|_हुई|।|_आ|शी|र्व|ाद|,|_द|ाद|ू
+gpt-4o-hi.txt: 219 bytes, 87 characters, 17 words
+  cl100k_base: 90 tokens, 2.433 bytes a token, 0.967 characters a token, 5.294 tokens a word
+    न|म|स|‹224 165 141 224 164›|‹164›|े|,|_म|े|र|ा|‹32 224 164›|‹168›|‹224 164 190 224 164›|‹174›|‹32 224 164›|‹156›|ी|प|ी|‹224 164›|‹159›|ी|-|4|o|_ह|‹224 165›|‹136›|‹224 165›|‹164›|_म|‹224 165›|‹136›|ं|‹32 224 164›|‹143›|क|‹32 224 164›|‹168›|‹224 164›|‹143›|_प|्र|क|‹224 164 190 224 164›|‹176›|_क|ा|‹32 224 164›|‹173›|‹224 164 190 224 164›|‹183›|ा|_म|‹224 165›|‹137›|‹224 164›|‹161›|ल|_ह|‹224 165›|‹130›|‹224 164›|‹129›|‹224 165›|‹164›|‹32 224 164›|‹134›|प|स|े|_म|‹224 164 191 224 164›|‹178›|क|र|‹32 224 164›|‹133›|‹224 164›|‹154›|‹224 165 141 224 164›|‹155›|ा|‹32 224 164›|‹178›|‹224 164›|‹151›|ा|!
+  o200k_base: 31 tokens, 7.065 bytes a token, 2.806 characters a token, 1.824 tokens a word
+    न|म|स्त|े|,|_मेरा|_नाम|_जी|पी|टी|-|4|o|_है|।|_मैं|_एक|_नए|_प्रकार|_का|_भाषा|_मॉडल|_हूँ|।|_आप|से|_मिल|कर|_अच्छा|_लगा|!
+gpt-4o-en.txt: 82 bytes, 82 characters, 17 words
+  cl100k_base: 27 tokens, 3.037 bytes a token, 3.037 characters a token, 1.588 tokens a word
+    Hello|,|_my|_name|_is|_G|PT|-|4|o|.|_I|'m|_a|_new|_type|_of|_language|_model|,|_it|'s|_nice|_to|_meet|_you|!
+  o200k_base: 24 tokens, 3.417 bytes a token, 3.417 characters a token, 1.412 tokens a word
+    Hello|,|_my|_name|_is|_GPT|-|4|o|.|_I'm|_a|_new|_type|_of|_language|_model|,|_it's|_nice|_to|_meet|_you|!
+taar.txt: 9 bytes, 3 characters, 1 word
+  cl100k_base: 3 tokens, 3.000 bytes a token, 1.000 characters a token, 3.000 tokens a word
+    त|‹224 164 190 224 164›|‹176›
+  o200k_base: 2 tokens, 4.500 bytes a token, 1.500 characters a token, 2.000 tokens a word
+    त|ार

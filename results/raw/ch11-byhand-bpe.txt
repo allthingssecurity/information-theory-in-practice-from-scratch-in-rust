@@ -1,0 +1,20 @@
+# command: cargo run -q --release -- bpe --merges 10 --train ch11-why-hindi-costs-more/stop.txt --show ch11-why-hindi-costs-more/stop.txt; the same for send.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: ch11-why-hindi-costs-more/stop.txt (17 bytes, sha256 73eed4fd6e44)
+# input: ch11-why-hindi-costs-more/send.txt (27 bytes, sha256 a49874f27dfe)
+# date: 2026-12-17
+learned: 3 merges from ch11-why-hindi-costs-more/stop.txt (16 bytes)
+vocabulary: 259 pieces (256 bytes and 3 merges)
+the first merges: TO  TOP  STOP
+stop.txt: 7 tokens
+  TO|_|TOP|_|STOP|_|STOP
+Mitali's slip: 7 tokens for stop.txt (BPE, 259 pieces, learned from stop.txt)
+
+learned: 9 merges from ch11-why-hindi-costs-more/send.txt (26 bytes)
+vocabulary: 265 pieces (256 bytes and 9 merges)
+the first merges: EN  SEN  SEND  EY  MO  NEY  SEND_  MONEY  MONEY_
+send.txt: 5 tokens
+  SEND_|MONEY_|SEND_|MONEY_|SEND
+Mitali's slip: 5 tokens for send.txt (BPE, 265 pieces, learned from send.txt)

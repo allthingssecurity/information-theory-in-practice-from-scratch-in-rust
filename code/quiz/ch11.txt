@@ -1,0 +1,107 @@
+# Chapter 11, "Why Hindi costs more": the tutor's questions.
+# Try it from code/: cargo run -q --release -- quiz ch11
+# Numbers: code/ch11-why-hindi-costs-more/byhand.py --answers, and
+# results/raw/ch11-*.txt.
+
+id: ch11-1
+ask: taar's tokenizer learned 4,000 merges from the English novel only. On
+  the Hindi novel's held-out text, about how many characters does one of its
+  tokens hold?
+  (a) about 3
+  (b) about 1
+  (c) fewer than half a character
+hint: Which bytes did the English novel never show it?
+hint: A Devanagari character is 3 bytes, and no merge joins its bytes.
+answer: (c): 0.395 characters a token, 1.007 bytes a token. The English
+  novel has no Devanagari, so no merge joins a Hindi character's three
+  bytes; Hindi stays in bytes, 2.533 tokens a character.
+accept: choice c
+from: results/raw/ch11-english-only.txt
+skill: I can say what a tokenizer learned from one language does to another, and why.
+
+id: ch11-2
+ask: तार (taar) is 9 bytes: 224 164 164, 224 164 190, 224 164 176. Its
+  first merge joins the pair 224 164 into one token. Into how many tokens is
+  it cut after that merge?
+hint: How many times does the pair 224 164 come in the 9 bytes?
+hint: Each time it comes, two bytes become one token.
+hint: Each character starts with that pair once.
+answer: 6 tokens: 224 164 comes three times, once at the start of each
+  character, and each time two bytes become one token: 9 − 3 = 6.
+accept: number 6
+from: code/ch11-why-hindi-costs-more/byhand.py
+skill: I can learn a few BPE merges by hand: count the pairs, merge the commonest, count again.
+
+id: ch11-3
+ask: tiktoken's cl100k_base cuts Keshav's 7 a.m. bulletin into 220 tokens
+  in English and 1,041 in Hindi. How many times the English tokens is the
+  Hindi? (three decimals)
+hint: Divide the Hindi tokens by the English tokens.
+hint: 1,041 / 220.
+answer: 4.732 times: 1,041 / 220 = 4.732, the invoice's ₹8,710 / ₹1,840 =
+  4.73.
+accept: number 4.732 ±0.005
+from: code/ch11-why-hindi-costs-more/byhand.py
+skill: I can compute a token tax from the tokens of the same text in two languages.
+
+id: ch11-4
+ask: A tokenizer has 4,256 pieces. If every piece got the same room, how
+  many bits would one token's number take? (three decimals)
+hint: How many yes/no questions pick one of 4,256?
+hint: 2^12 = 4,096 and 2^13 = 8,192, so it is between 12 and 13.
+hint: A calculator: log₂ 4,256.
+answer: 12.055 bits: log₂ 4,256 = 12.055, between 12 (4,096 pieces) and
+  13 (8,192).
+accept: number 12.055 ±0.005
+from: code/ch11-why-hindi-costs-more/byhand.py
+
+id: ch11-5
+ask: Rohan asks for 16,000 merges in place of 4,000, still learned from the
+  English novel only. On the Hindi held-out text, the characters a token
+  (a) rise a lot
+  (b) stay where they were
+  (c) fall
+hint: What does a merge learned from English join?
+hint: Look for a pair of Devanagari bytes in the English novel.
+answer: (b): 0.395 characters a token at 4,000 merges and at 11,440 (where
+  learning stopped). Every merge joins pieces the English novel showed, and
+  none of them is a Devanagari byte.
+accept: choice b
+from: results/raw/ch11-bigger.txt
+
+id: ch11-6
+ask: The tokenizer that read both novels learned 224 164 and 224 165 as its
+  first two merges. Why those two? Answer in one line.
+hint: Look at chapter 2's three bytes for each Devanagari character.
+hint: Write the UTF-8 bytes of two or three Devanagari characters: what do they
+  have in common?
+answer: Every Devanagari character starts with 224 then 164 or 165, so in
+  Hindi those pairs come more often than any other; they say only "a
+  Devanagari character starts here".
+accept: words every devanagari|every hindi|each devanagari|each hindi|start|begin|first two bytes|first bytes|lead|224 then|always|commonest|most common|most frequent
+from: results/raw/ch11-both.txt
+
+id: ch11-7
+ask: The Hindi bulletin costs 4.73 times the English one in cl100k_base's
+  tokens, but chapter 6's models give it only 1.20 times the bits. Where is
+  the rest of the tax? Answer in one line.
+hint: Divide the bits of each bulletin by its tokens.
+hint: An English token carries 16.7 bits of the bulletin, a Hindi token
+  4.2.
+answer: In the cutting, not the content: each Hindi token carries about a
+  quarter of the bits an English token carries (4.2 against 16.7), so the
+  same news needs about four times the tokens.
+accept: words cutting|cut|tokeni|fewer bits|smaller pieces|less information per token|less per token|bits a token|bits per token|pieces
+from: code/ch11-why-hindi-costs-more/byhand.py
+skill: I can explain why the same news costs more tokens in Hindi though it carries about the same bits.
+
+id: ch11-8
+ask: What does "fertility 4.9" mean for a tokenizer on Hindi text? Answer in
+  one line.
+hint: Fertility counts tokens against something a reader can count.
+hint: Something you can count by the spaces.
+answer: The tokenizer makes 4.9 tokens a word on average (cl100k_base on
+  the Hindi held-out text: 4.916; English 1.342).
+accept: words word
+from: results/raw/ch11-tiktoken.txt
+skill: I can read "this tokenizer is 4.79× worse for Hindi" and "fertility" as tokens for the same text.

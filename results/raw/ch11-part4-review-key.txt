@@ -1,0 +1,25 @@
+# command: cargo run -q --release -- quiz part4-review --key (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/quiz/part4-review.txt (2606 bytes, sha256 e8324b1068b6)
+# date: 2026-12-17
+**p4-1.** Two providers print "perplexity 6.8" and "perplexity 19.4" on the same Hindi news. Why can you not tell from these two numbers which model predicts the news better? Answer in one line.
+
+Each perplexity is per token, and the two tokenizers cut the text into tokens of different sizes; turned into bits a byte on the same text, the 19.4 was the better model (0.764 bits a byte against 1.257).
+
+**p4-2.** A training log prints a loss of 2.079 nats a byte. How many bits a byte is that? (three decimals)
+
+2.999 bits a byte: 2.079 × 1.4427 = 2.999, about 3 bits a byte (2.079 is ln 8 to three decimals: the price of one of 8 equally likely bytes).
+
+**p4-3.** A model spends 2 bits a byte on a text of 100,000 bytes, and an arithmetic coder writes what the model's chances say. About how many bytes is the coded file?
+
+About 25,000 bytes: 2 × 100,000 = 200,000 bits, and 200,000 / 8 = 25,000 bytes (the coder adds a few bytes at the end).
+
+**p4-4.** A model's loss on the text it was trained on falls step after step. Its loss on the held-out text
+  (a) always falls with it
+  (b) can stop falling and rise while the training loss still falls
+  (c) always stays where it started
+
+(b): the held-out loss can flatten and rise while the training loss still falls: the model fits its own text better than new text (overfitting, chapter 3). In chapter 9's Your turn the training bits fell from 1.798 to 1.612 between steps 3,600 and 4,800, while the held-out bits stood near 2.6 and rose from 2.605 to 2.612.
+
