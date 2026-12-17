@@ -1,0 +1,27 @@
+# command: cargo run -q --release -- netzip --net lab/out/ch09-english.net --counts 5 data/english.txt --encode --held-out data/english.txt lab/out/mixed.tz; --decode; cmp; the same for data/hindi.txt with --counts 7 (in code/; THREADS=4)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# input: code/lab/out/ch09-english.net (674849 bytes, sha256 6e4075d36996)
+# input: code/lab/out/ch09-hindi.net (805921 bytes, sha256 bdaa33dde6c5)
+# date: 2026-12-17
+read: data/english.txt, its last 73792 bytes (the held-out text)
+network: ch09-english.net, 168704 parameters, 8 bytes known; counts: chapter 6's, up to 5 bytes known, read on the first 664122 bytes of english.txt, fixed; each byte's marks from both; fingerprint c35e02b861372b43
+by the network's chances: 134689.2 bits (1.825 a byte); by the marks: 125501.4 bits (1.701 a byte)
+coded text: 125502 binary digits, 15688 bytes; header 21 bytes
+wrote: lab/out/mixed.tz, 15709 bytes
+Mitali's slip: 1.703 bits a byte (the network's and the counts' marks, arithmetic coding, header included), english.txt held-out, 73792 bytes
+wrote: lab/out/mixed.txt, 73792 bytes
+cmp: the same 73792 bytes
+without the counts: taar netzip: coded with another guesser (its fingerprint c35e02b861372b43, this one's b84eaa3f187afd19)
+
+read: data/hindi.txt, its last 110688 bytes (the held-out text)
+network: ch09-hindi.net, 201472 parameters, 16 bytes known; counts: chapter 6's, up to 7 bytes known, read on the first 996191 bytes of hindi.txt, fixed; each byte's marks from both; fingerprint 5887ca9eb8db0119
+by the network's chances: 107965.6 bits (0.975 a byte); by the marks: 106384.6 bits (0.961 a byte)
+coded text: 106385 binary digits, 13299 bytes; header 21 bytes
+wrote: lab/out/hindi-mixed.tz, 13320 bytes
+Mitali's slip: 0.963 bits a byte (the network's and the counts' marks, arithmetic coding, header included), hindi.txt held-out, 110688 bytes
+wrote: lab/out/hindi-mixed.txt, 110688 bytes
+cmp: the same 110688 bytes

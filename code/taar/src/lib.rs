@@ -21,8 +21,10 @@
 //! perplexity, a number of equally likely choices, per byte, per character
 //! and per word, and converts one into another (`ppl`). Chapter 9 trains a
 //! small network to guess the next byte from the 8 bytes before it, by
-//! stepping downhill, and prices held-out text with it (`net`). It is learning
-//! code: not audited, and not meant for anyone's real data.
+//! stepping downhill, and prices held-out text with it (`net`). Chapter 10
+//! hands that network's chances to chapter 5's coder and writes files with
+//! them, the same at both ends to the last binary digit (`netzip`). It is
+//! learning code: not audited, and not meant for anyone's real data.
 
 #![forbid(unsafe_code)]
 
@@ -33,6 +35,7 @@ pub mod entropy;
 pub mod huffman;
 pub mod model;
 pub mod net;
+pub mod netzip;
 pub mod ppl;
 pub mod quiz;
 pub mod surprise;

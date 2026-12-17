@@ -1,0 +1,161 @@
+# command: sh code/tools/taar-check.sh; sh code/ch10-prediction-is-compression/run.sh (Linux verification, at tag ch10)
+# machine: aarch64, 4 cores, 7 GiB, Ubuntu 26.04 LTS, Linux 7.0.0-28-generic (aarch64)
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# date: 2026-12-17
+# tag: ch10 = 501668a "ch10: tag refresh (later fixes, quiz engine)"
+# os: Linux aarch64, kernel 7.0.0-28-generic
+# python: Python 3.14.4
+# referees: gzip 1.14; bzip2, a block-sorting file compressor.  Version 1.0.8, 13-Jul-2019.; xz (XZ Utils) 5.8.3; *** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***
+# timing: measured on one machine with other programs running; a reader's numbers will differ
+
+== sh code/tools/taar-check.sh
+test result: ok. 78 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+taar 0.10.0: builds clean, std only, tests pass (rustc 1.100.1 (20ddd0171 2026-11-25))
+taar-check exit: 0 (6 s)
+
+== sh code/ch10-prediction-is-compression/run.sh
+tail: invalid number of bytes: '.../infotheory-book/code/lab/out/ch10/held-out.txt lab/out/held-out-sys.txt differ: byte 43, line 2'
+tail: invalid number of bytes: '.../infotheory-book/code/lab/out/ch10/held-out.txt lab/out/held-out-sys.txt differ: byte 43, line 2'
+run.sh exit: 1 (139 s)
+
+== results/raw against the tag (header lines starting '# ' left out)
+ 15 files changed, 39 insertions(+), 39 deletions(-)
+-- results/raw/ch10-heldout.txt
+-time: 0.25 s on 4 threads, 297323 bytes a second (yours will differ)
++time: 0.26 s on 4 threads, 281762 bytes a second (yours will differ)
+-time: 0.89 s on 1 thread, 83124 bytes a second (yours will differ)
++time: 0.87 s on 1 thread, 85118 bytes a second (yours will differ)
+-- results/raw/ch10-hindi.txt
+-time: 0.43 s on 4 threads, 259782 bytes a second (yours will differ)
++time: 0.44 s on 4 threads, 250146 bytes a second (yours will differ)
+-time: 1.54 s on 1 thread, 71914 bytes a second (yours will differ)
++time: 1.52 s on 1 thread, 72960 bytes a second (yours will differ)
+-- results/raw/ch10-mdl.txt
+-gzip -9                               0   264633   264633  2.869
++gzip -9                               0   264512   264512  2.868
+-- results/raw/ch10-referees.txt
+-english held-out, gzip -9: alone 28186 bytes (3.056 bits a byte); whole 264633 - first 90% 238179 = 26454 bytes (2.868 bits a byte)
++english held-out, gzip -9: alone 28186 bytes (3.056 bits a byte); whole 264512 - first 90% 238064 = 26448 bytes (2.867 bits a byte)
+-hindi held-out, gzip -9: alone 23675 bytes (1.711 bits a byte); whole 224079 - first 90% 201841 = 22238 bytes (1.607 bits a byte)
++hindi held-out, gzip -9: alone 23675 bytes (1.711 bits a byte); whole 223918 - first 90% 201679 = 22239 bytes (1.607 bits a byte)
+-- results/raw/ch10-same.txt
+-time: 0.88 s on 1 thread, 84174 bytes a second (yours will differ)
++time: 0.99 s on 1 thread, 74521 bytes a second (yours will differ)
+-coded text: 134965 binary digits, 16871 bytes; header 21 bytes
++coded text: 134966 binary digits, 16871 bytes; header 21 bytes
+-lab/out/held-out.tz lab/out/held-out-sys.tz differ: char 36, line 1
++lab/out/held-out.tz lab/out/held-out-sys.tz differ: byte 36, line 1
+-held-out.txt lab/out/held-out-sys.txt differ: char 43, line 2
+-from byte 43, the text:  “Oh, my dear, dear Jane, I am so/happ
+-from byte 43, read back: %ard I am entirely.”//“Oh, my dear t
++held-out.txt lab/out/held-out-sys.txt differ: byte 43, line 2
++from byte .../infotheory-book/code/lab/out/ch10/held-out.txt lab/out/held-out-sys.txt differ: byte 43, line 2, the text: 
++from byte .../infotheory-book/code/lab/out/ch10/held-out.txt lab/out/held-out-sys.txt differ: byte 43, line 2, read back: 
+-- results/raw/ch10-test.txt
+-test result: ok. 78 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
++test result: ok. 78 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+== timed lines on this machine (yours will differ)
+results/raw/ch10-byhand.txt:§10.9 ts_zip at up to 1 MB a second: enwik9's 1,000 MB take at least 1,000 seconds = 16.7 minutes
+results/raw/ch10-byhand.txt:§G10.3 encode 2.42 s on 4 threads, decode 8.84 s on 1: 8.84 / 2.42 = 3.7 times; the same guesses, shared among 4 threads or made one at a time (results/raw/ch10-novel.txt)
+results/raw/ch10-heldout.txt:time: 0.26 s on 4 threads, 281762 bytes a second (yours will differ)
+results/raw/ch10-heldout.txt:time: 0.87 s on 1 thread, 85118 bytes a second (yours will differ)
+results/raw/ch10-hindi.txt:time: 0.44 s on 4 threads, 250146 bytes a second (yours will differ)
+results/raw/ch10-hindi.txt:time: 1.52 s on 1 thread, 72960 bytes a second (yours will differ)
+results/raw/ch10-same.txt:time: 0.99 s on 1 thread, 74521 bytes a second (yours will differ)
+results/raw/ch10-speed.txt:# runs: 5 (wall time: the median, and the fastest and slowest)
+results/raw/ch10-speed.txt:# wall: median 0.02 s, min 0.02 s, max 0.06 s, 5 runs
+results/raw/ch10-speed.txt:# wall: median 0.00 s, min 0.00 s, max 0.00 s, 5 runs
+results/raw/ch10-speed.txt:# wall: median 0.03 s, min 0.03 s, max 0.03 s, 5 runs
+results/raw/ch10-speed.txt:# wall: median 0.01 s, min 0.01 s, max 0.01 s, 5 runs
+results/raw/ch10-speed.txt:# wall: median 0.15 s, min 0.13 s, max 0.23 s, 5 runs
+results/raw/ch10-speed.txt:# wall: median 0.00 s, min 0.00 s, max 0.00 s, 5 runs
+results/raw/ch10-speed.txt:# wall: median 1.31 s, min 1.23 s, max 1.49 s, 5 runs
+results/raw/ch10-speed.txt:# wall: median 0.97 s, min 0.96 s, max 1.13 s, 5 runs
+
+######## rerun at ch10 with two fixes applied to the tag's files (git diff --stat:  17 files changed, 56 insertions(+), 47 deletions(-))
+# code/ch10-prediction-is-compression/run.sh: cmp's position read from "char N" (macOS) or "byte N" (GNU diffutils 3.12)
+# code/lab/env.sh: timeit's first run no longer opens /dev/stdout (on Linux that emptied ch10-novel.txt)
+
+== sh code/ch10-prediction-is-compression/run.sh
+ch10: all runs match the book (results/raw/ch10-*.txt)
+run.sh exit: 0 (131 s)
+
+== results/raw against the tag (header lines starting "# " left out)
+-- results/raw/ch10-heldout.txt
+-time: 0.25 s on 4 threads, 297323 bytes a second (yours will differ)
++time: 0.27 s on 4 threads, 277344 bytes a second (yours will differ)
+-time: 0.89 s on 1 thread, 83124 bytes a second (yours will differ)
++time: 0.86 s on 1 thread, 85533 bytes a second (yours will differ)
+-- results/raw/ch10-hindi.txt
+-time: 0.43 s on 4 threads, 259782 bytes a second (yours will differ)
++time: 0.52 s on 4 threads, 214024 bytes a second (yours will differ)
+-time: 1.54 s on 1 thread, 71914 bytes a second (yours will differ)
++time: 1.50 s on 1 thread, 73556 bytes a second (yours will differ)
+-- results/raw/ch10-mdl.txt
+-gzip -9                               0   264633   264633  2.869
++gzip -9                               0   264512   264512  2.868
+-- results/raw/ch10-novel.txt
+-time: 2.39 s on 4 threads, 308281 bytes a second (yours will differ)
++time: 2.68 s on 4 threads, 275717 bytes a second (yours will differ)
+-time: 8.89 s on 1 thread, 82959 bytes a second (yours will differ)
++time: 8.75 s on 1 thread, 84297 bytes a second (yours will differ)
+-- results/raw/ch10-referees.txt
+-english held-out, gzip -9: alone 28186 bytes (3.056 bits a byte); whole 264633 - first 90% 238179 = 26454 bytes (2.868 bits a byte)
++english held-out, gzip -9: alone 28186 bytes (3.056 bits a byte); whole 264512 - first 90% 238064 = 26448 bytes (2.867 bits a byte)
+-hindi held-out, gzip -9: alone 23675 bytes (1.711 bits a byte); whole 224079 - first 90% 201841 = 22238 bytes (1.607 bits a byte)
++hindi held-out, gzip -9: alone 23675 bytes (1.711 bits a byte); whole 223918 - first 90% 201679 = 22239 bytes (1.607 bits a byte)
+-- results/raw/ch10-same.txt
+-time: 0.88 s on 1 thread, 84174 bytes a second (yours will differ)
++time: 0.97 s on 1 thread, 75800 bytes a second (yours will differ)
+-coded text: 134965 binary digits, 16871 bytes; header 21 bytes
++coded text: 134966 binary digits, 16871 bytes; header 21 bytes
+-lab/out/held-out.tz lab/out/held-out-sys.tz differ: char 36, line 1
++lab/out/held-out.tz lab/out/held-out-sys.tz differ: byte 36, line 1
+-held-out.txt lab/out/held-out-sys.txt differ: char 43, line 2
++held-out.txt lab/out/held-out-sys.txt differ: byte 43, line 2
+-- results/raw/ch10-test.txt
+-test result: ok. 78 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
++test result: ok. 78 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+== results/raw/ch10-same.txt on Linux
+# command: THREADS=1 cargo run -q --release -- netzip --net lab/out/ch09-english.net --encode --held-out data/english.txt lab/out/held-out-1.tz; cmp; --encode --held-out --system; --decode (in code/)
+# machine: aarch64, 4 cores, 7 GiB, Ubuntu 26.04 LTS, Linux 7.0.0-28-generic (aarch64)
+coded text: 134966 binary digits, 16871 bytes; header 21 bytes
+wrote: lab/out/held-out-1.tz, 16892 bytes
+time: 0.97 s on 1 thread, 75800 bytes a second (yours will differ)
+cmp: held-out.tz and held-out-1.tz are the same file
+
+read: data/english.txt, its last 73792 bytes (the held-out text)
+network: ch09-english.net, 168704 parameters, 8 bytes known; fingerprint b84eaa3f187afd19
+e^x and tanh: the system's own (Rust's exp and tanh)
+by the network's chances: 134689.2 bits (1.825 a byte); by the marks: 134964.9 bits (1.829 a byte)
+coded text: 134966 binary digits, 16871 bytes; header 21 bytes
+wrote: lab/out/held-out-sys.tz, 16892 bytes
+Mitali's slip: 1.831 bits a byte (the network's chances, arithmetic coding, header included), english.txt held-out, 73792 bytes
+lab/out/held-out.tz lab/out/held-out-sys.tz differ: byte 36, line 1
+wrote: lab/out/held-out-sys.txt, 73792 bytes
+held-out.txt lab/out/held-out-sys.txt differ: byte 43, line 2
+from byte 43, the text:  “Oh, my dear, dear Jane, I am so/happ
+from byte 43, read back: %ard I am entirely.”//“Oh, my dear t
+
+== results/raw/ch10-speed.txt on Linux
+# command: gzip/bzip2/xz -c data/english.txt, then -d -c; ctx --encode / --decode data/english.txt, timed (in code/)
+# machine: aarch64, 4 cores, 7 GiB, Ubuntu 26.04 LTS, Linux 7.0.0-28-generic (aarch64)
+# runs: 5 (wall time: the median, and the fastest and slowest)
+# timing: measured on one machine with other programs running; a reader's numbers will differ
+# gzip -9 -c, then gzip -d -c
+# wall: median 0.02 s, min 0.02 s, max 0.02 s, 5 runs
+# wall: median 0.00 s, min 0.00 s, max 0.00 s, 5 runs
+# bzip2 -9 -c, then bzip2 -d -c
+# wall: median 0.03 s, min 0.03 s, max 0.03 s, 5 runs
+# wall: median 0.01 s, min 0.01 s, max 0.01 s, 5 runs
+# xz -9 -T1 -c, then xz -d -c
+# wall: median 0.14 s, min 0.13 s, max 0.14 s, 5 runs
+# wall: median 0.00 s, min 0.00 s, max 0.00 s, 5 runs
+# taar ctx --encode, then --decode (chapter 6)
+# wall: median 1.23 s, min 1.22 s, max 1.28 s, 5 runs
+# wall: median 0.95 s, min 0.77 s, max 0.97 s, 5 runs

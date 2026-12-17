@@ -1,0 +1,24 @@
+# command: THREADS=1 cargo run -q --release -- netzip --net lab/out/ch09-english.net --encode --held-out data/english.txt lab/out/held-out-1.tz; cmp; --encode --held-out --system; --decode (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/lab/out/ch09-english.net (674849 bytes, sha256 6e4075d36996)
+# date: 2026-12-17
+coded text: 134966 binary digits, 16871 bytes; header 21 bytes
+wrote: lab/out/held-out-1.tz, 16892 bytes
+time: 0.88 s on 1 thread, 84174 bytes a second (yours will differ)
+cmp: held-out.tz and held-out-1.tz are the same file
+
+read: data/english.txt, its last 73792 bytes (the held-out text)
+network: ch09-english.net, 168704 parameters, 8 bytes known; fingerprint b84eaa3f187afd19
+e^x and tanh: the system's own (Rust's exp and tanh)
+by the network's chances: 134689.2 bits (1.825 a byte); by the marks: 134964.9 bits (1.829 a byte)
+coded text: 134965 binary digits, 16871 bytes; header 21 bytes
+wrote: lab/out/held-out-sys.tz, 16892 bytes
+Mitali's slip: 1.831 bits a byte (the network's chances, arithmetic coding, header included), english.txt held-out, 73792 bytes
+lab/out/held-out.tz lab/out/held-out-sys.tz differ: char 36, line 1
+wrote: lab/out/held-out-sys.txt, 73792 bytes
+held-out.txt lab/out/held-out-sys.txt differ: char 43, line 2
+from byte 43, the text:  “Oh, my dear, dear Jane, I am so/happ
+from byte 43, read back: %ard I am entirely.”//“Oh, my dear t

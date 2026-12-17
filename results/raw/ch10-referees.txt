@@ -1,0 +1,20 @@
+# command: cargo run -q --release -- xent --order K --held-out TEXT TEXT; gzip/bzip2/xz on the held-out text alone, and on the whole text less its first 90% (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# date: 2026-12-17
+# version: Apple gzip 487.40.2; bzip2, a block-sorting file compressor.  Version 1.0.8, 13-Jul-2019.; xz (XZ Utils) 5.8.4
+coded with the model's chances: 135581 binary digits; the surprises add to 135579.6 bits
+Mitali's slip: 1.837 bits a byte (cross-entropy, the chances of english.txt, order 4, fixed), english.txt held-out, 73792 bytes
+coded with the model's chances: 132746 binary digits; the surprises add to 132744.7 bits
+Mitali's slip: 1.799 bits a byte (cross-entropy, the chances of english.txt, order 5, fixed), english.txt held-out, 73792 bytes
+coded with the model's chances: 118417 binary digits; the surprises add to 118416.6 bits
+Mitali's slip: 1.070 bits a byte (cross-entropy, the chances of hindi.txt, order 7, fixed), hindi.txt held-out, 110688 bytes
+english held-out, gzip -9: alone 28186 bytes (3.056 bits a byte); whole 264633 - first 90% 238179 = 26454 bytes (2.868 bits a byte)
+english held-out, bzip2 -9: alone 23209 bytes (2.516 bits a byte); whole 186250 - first 90% 169103 = 17147 bytes (1.859 bits a byte)
+english held-out, xz -9 -T1: alone 26124 bytes (2.832 bits a byte); whole 215932 - first 90% 195676 = 20256 bytes (2.196 bits a byte)
+hindi held-out, gzip -9: alone 23675 bytes (1.711 bits a byte); whole 224079 - first 90% 201841 = 22238 bytes (1.607 bits a byte)
+hindi held-out, bzip2 -9: alone 17127 bytes (1.238 bits a byte); whole 146076 - first 90% 130988 = 15088 bytes (1.090 bits a byte)
+hindi held-out, xz -9 -T1: alone 20792 bytes (1.503 bits a byte); whole 168448 - first 90% 152848 = 15600 bytes (1.127 bits a byte)

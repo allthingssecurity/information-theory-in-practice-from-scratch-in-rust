@@ -1,0 +1,12 @@
+# command: cargo run -q --release -- netzip --net lab/out/ch09-capitals.net --encode telegram.txt lab/out/telegram.tz; python3 ch10-prediction-is-compression/referee.py lab/out/ch09-capitals.net lab/out/telegram.tz telegram.txt (in code/; Python 3.15.2)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/ch01-the-price-of-a-word/telegram.txt (64 bytes, sha256 7689975c99a9)
+# input: code/lab/out/ch09-capitals.net (674849 bytes, sha256 d691557c5dc4)
+# date: 2026-12-17
+# telegram.txt: the telegram's 63 bytes without the line end (head -c 63)
+telegram.tz: 54 bytes
+referee: fingerprint in the file bf7c70c09a2373ff, of the network bf7c70c09a2373ff: the same
+referee (32 bits, taar's e^x and tanh): 63 bytes read back, the same as telegram.txt
+referee (64 bits, math.exp and math.tanh): 63 bytes read back, different from telegram.txt from byte 13: b'MANY HAPPY RATHER AN'

@@ -1,0 +1,21 @@
+# command: wc -c of the networks, the coded texts and the referees' files (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/lab/out/ch09-english.net (674849 bytes, sha256 6e4075d36996)
+# date: 2026-12-17
+the novel, 737914 bytes           model    coded      sum  bits a byte
+gzip -9                               0   264633   264633  2.869
+bzip2 -9                              0   186250   186250  2.019
+xz -9                                 0   215932   215932  2.341
+chapter 6, learns as it goes          0   182432   182432  1.978
+chapter 9's network              674849   141969   816818  8.855
+
+the held-out text, 73792 bytes    model    coded      sum  bits a byte
+xz -9, alone                          0    26124    26124  2.832
+chapter 6, learns as it goes          0    22812    22812  2.473
+the network                      674849    16892   691741  74.994
+the network and the counts      1980808    15709  1996517  216.448
+the counts' table, up to 5 bytes known, read on the first 90%: 1305959 bytes (ctx --fixed 5, as chapter 9 measured it)
+the programs themselves (gzip, bzip2, xz, taar) are counted in no row

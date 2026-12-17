@@ -1,0 +1,21 @@
+# command: cargo run -q --release -- netzip --net lab/out/ch09-hindi.net --encode --held-out data/hindi.txt lab/out/hindi.tz; --decode; tail -c 110688 data/hindi.txt | cmp (in code/; THREADS=4)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# input: code/lab/out/ch09-hindi.net (805921 bytes, sha256 bdaa33dde6c5)
+# date: 2026-12-17
+read: data/hindi.txt, its last 110688 bytes (the held-out text)
+network: ch09-hindi.net, 201472 parameters, 16 bytes known; fingerprint 73c6239a06d16a81
+by the network's chances: 107965.6 bits (0.975 a byte); by the marks: 108456.2 bits (0.980 a byte)
+coded text: 108458 binary digits, 13558 bytes; header 21 bytes
+wrote: lab/out/hindi.tz, 13579 bytes
+with the network counted: 805921 + 13579 = 819500 bytes, 59.230 bits a byte
+time: 0.43 s on 4 threads, 259782 bytes a second (yours will differ)
+Mitali's slip: 0.981 bits a byte (the network's chances, arithmetic coding, header included), hindi.txt held-out, 110688 bytes
+
+read: lab/out/hindi.tz, 13579 bytes
+network: ch09-hindi.net, 201472 parameters, 16 bytes known; fingerprint 73c6239a06d16a81
+wrote: lab/out/hindi.txt, 110688 bytes
+time: 1.54 s on 1 thread, 71914 bytes a second (yours will differ)
+cmp: the same 110688 bytes

@@ -1,0 +1,12 @@
+# command: cargo run -q --release -- train --hidden 64 --save lab/out/small.net data/english.txt; netzip --net lab/out/small.net --encode data/english.txt lab/out/small.tz; --held-out (in code/; THREADS=4)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+network: 8 bytes known, 16 numbers a byte, two hidden layers of 64, 256 scores: 33152 parameters
+saved: lab/out/small.net, 132641 bytes
+Mitali's slip: 2.044 bits a byte (held-out, a network of 33152 parameters after 60000 steps, seed 20130714), english.txt last 10%, 73792 bytes
+wrote: lab/out/small.tz, 183484 bytes
+with the network counted: 132641 + 183484 = 316125 bytes, 3.427 bits a byte
+Mitali's slip: 2.050 bits a byte (the network's chances, arithmetic coding, header included), english.txt held-out, 73792 bytes

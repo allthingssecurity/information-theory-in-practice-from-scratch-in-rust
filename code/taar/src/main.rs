@@ -45,6 +45,11 @@ const COMMANDS: &[(&str, &str, Run)] = &[
         taar::net::main,
     ),
     (
+        "netzip",
+        "a file coded by the network's chances, and read back (chapter 10)",
+        taar::netzip::main,
+    ),
+    (
         "quiz",
         "the chapter's questions, offline: taar quiz ch01",
         taar::quiz::main,

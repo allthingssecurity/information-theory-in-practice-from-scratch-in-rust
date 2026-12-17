@@ -1,0 +1,73 @@
+# command: python3 code/ch10-prediction-is-compression/byhand.py --answers (Python 3.15.2)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# date: 2026-12-17
+§10.2 ARRIVED SAFELY: chance 3/4; 3/4 × 12 = 9 (9.0), rounded down 9; 1 + 9 = 10 marks
+§10.2 MANY HAPPY RETURNS: chance 1/8; 1/8 × 12 = 3/2 (1.5), rounded down 1; 1 + 1 = 2 marks
+§10.2 SEND MONEY: chance 1/16; 1/16 × 12 = 3/4 (0.75), rounded down 0; 1 + 0 = 1 mark
+§10.2 FATHER SERIOUS: chance 1/16; 1/16 × 12 = 3/4 (0.75), rounded down 0; 1 + 0 = 1 mark
+§10.2 the marks add up to 10 + 2 + 1 + 1 = 14
+§10.2 ARRIVED SAFELY: by its chance log₂ 4/3 = 0.415 bits; by its marks log₂(14/10) = 0.485 bits
+§10.2 MANY HAPPY RETURNS: by its chance log₂ 8 = 3.000 bits; by its marks log₂(14/2) = 2.807 bits
+§10.2 SEND MONEY: by its chance log₂ 16 = 4.000 bits; by its marks log₂(14/1) = 3.807 bits
+§10.2 FATHER SERIOUS: by its chance log₂ 16 = 4.000 bits; by its marks log₂(14/1) = 3.807 bits
+§10.2 on average, weighing each by its chance: 1.186 bits by the chances, 1.191 by the marks: 0.005 bits more a telegram
+§10.2 taar's ruler, a chance of 1/2: 1/2 × 65,280 = 32640; 1 + 32640 = 32641 marks
+§10.2 taar's ruler, a chance of 1/4: 1/4 × 65,280 = 16320; 1 + 16320 = 16321 marks
+§10.2 every total is at most 256 + 65,280 = 65,536 marks: the rounding down only takes marks away
+§10.3 near end: 3/4 × 12 = 9 exactly; 1 + 9 = 10 marks for ARRIVED SAFELY, 14 in all
+§10.3 far end: 0.7499999 × 12 = 8.9999988, rounded down 8; 1 + 8 = 9 marks, 13 in all
+§10.3 the line ends at the cut after ARRIVED SAFELY: near end 10/14 = 0.714 of the line, far end 9/13 = 0.692
+§10.3 a point between 0.692 and 0.714 reads ARRIVED SAFELY at the near end and MANY HAPPY RETURNS at the far end
+§10.4 by the chances: 134689.2 bits / 73792 bytes = 1.825 bits a byte (results/raw/ch10-heldout.txt)
+§10.4 by the marks: 134964.9 / 73792 = 1.829; the marks cost 275.7 bits more, 0.004 a byte
+§10.4 coded: 134966 binary digits; 134966 / 8 = 16870.75, so 16871 bytes; 134966 − 134964.9 = 1.1 digits more than the marks' bits
+§10.4 the file: 16871 + 21 (header) = 16892 bytes; 16892 × 8 / 73792 = 1.831 bits a byte
+§10.4 xz -9, the held-out text alone: 26124 bytes, 26124 × 8 / 73792 = 2.832 bits a byte; the network's file is 9232 bytes smaller
+§10.4 xz -9, whole less first 90%: 20256 bytes, 20256 × 8 / 73792 = 2.196 bits a byte; the network's file is 3364 bytes smaller
+§10.4 bzip2 -9, whole less first 90%: 17147 bytes, 17147 × 8 / 73792 = 1.859 bits a byte; the network's file is 255 bytes smaller
+§10.4 counts, 4 bytes known (ch 7): 135581 binary digits = 16948 bytes, 1.837 bits a byte (results/raw/ch10-referees.txt)
+§10.4 counts, 5 bytes known (ch 8): 132746 binary digits = 16594 bytes, 1.799 bits a byte (results/raw/ch10-referees.txt)
+§10.4 against the counts with 5 bytes known: 16892 − 16594 = 298 bytes with the network's header; 16871 − 16594 = 277 on coded text alone
+§10.4 Hindi: 13579 bytes × 8 / 110688 = 0.981 bits a byte (results/raw/ch10-hindi.txt)
+§10.5 guesser B's marks: 4 + 8 + 1 + 1 = 14
+§10.5 on one ruler: 10+4 + 2+8 + 1+1 + 1+1 = 14 + 10 + 2 + 2 = 28
+§10.5 ARRIVED SAFELY: A alone log₂(14/10) = 0.485, B alone log₂(14/4) = 1.807, both log₂(28/14) = 1.000 bits
+§10.5 MANY HAPPY RETURNS: A alone log₂(14/2) = 2.807, B alone log₂(14/8) = 0.807, both log₂(28/10) = 1.485 bits
+§10.5 SEND MONEY: A alone log₂(14/1) = 3.807, B alone log₂(14/1) = 3.807, both log₂(28/2) = 3.807 bits
+§10.5 FATHER SERIOUS: A alone log₂(14/1) = 3.807, B alone log₂(14/1) = 3.807, both log₂(28/2) = 3.807 bits
+§10.5 a byte's marks on the joined ruler are at least its marks on either one, and the ruler is about twice as long: at most log₂ 2 = 1 bit more than the better guesser
+§10.5 the network alone: 16892 bytes × 8 / 73792 = 1.831 bits a byte (results/raw/ch10-heldout.txt, ch10-mixed.txt)
+§10.5 the network and the counts: 15709 bytes × 8 / 73792 = 1.703 bits a byte (results/raw/ch10-heldout.txt, ch10-mixed.txt)
+§10.5 Hindi, the network and the counts: 13320 × 8 / 110688 = 0.963; the network alone 0.981
+§10.7 4,096 (embeddings) + 33,024 (hidden layer 1) + 65,792 (hidden layer 2) + 65,792 (scores) = 168,704 parameters
+§10.7 the file: 33 bytes of header + 168,704 × 4 bytes = 674,849 bytes
+§10.7 the network and the coded novel: 674,849 + 141,969 = 816,818 bytes; × 8 / 737,914 = 8.855 bits a byte
+§10.7 against xz's 215,932: 3.78 times as big; chapter 6's 182,432: 4.48 times
+§10.7 the coded novel alone: 141,969 × 8 / 737,914 = 1.539 bits a byte
+§10.7 each new byte like the held-out ones saves 2.196 − 1.831 = 0.365 bits against xz; the network's 674,849 bytes are 5,398,792 bits; 5,398,792 / 0.365 = 14.8 million bytes before it pays
+§10.8 byte 41, the D of TODAY: 1 mark of 65,517: log₂ 65,517 = 16.000 bits
+§10.8 byte 9, the second P: 62,949 marks of 65,520: log₂(65,520/62,949) = 0.058 bits
+§10.8 the telegram: 257 binary digits; its 261.444 bits by the chances are 4.444 more: the 1 mark each lifts the bytes the network all but ruled out
+§10.9 Chinchilla 70B, Table A5, gutenberg_pg_19: 0.548 bits a byte; a byte stored as it is costs 8 bits, 8 / 0.548 = 14.6 times as many
+§10.9 Delétang et al., Table 1, Chinchilla 70B on enwik9: 8.3% of 8 bits = 0.664 bits a byte; gzip's 32.3% = 2.584
+§10.9 the adjusted rate: 70,000,000,000 parameters × 2 bytes = 140,000,000,000 bytes; / 1,000,000,000 = 140 = 14,000%; 14,000 + 8.3 = 14,008.3%
+§10.9 ImageNet, the same paper: abstract 43.4%, Table 1 48.0%: 4.6 points apart
+§10.9 ts_zip on enwik8: 13,825,741 × 8 / 100,000,000 = 1.106 bits a byte; xz 24,865,244 × 8 / 100,000,000 = 1.989
+§10.9 ts_zip's model: 169,000,000 parameters × 1 byte = about 169 MB, 12.2 times the coded enwik8
+§10.9 ts_zip at up to 1 MB a second: enwik9's 1,000 MB take at least 1,000 seconds = 16.7 minutes
+§10.9 the Hutter Prize record: 100,424,672 × 8 / 1,000,000,000 = 0.803 bits a byte, decompressor included
+
+Answers
+§G10.1 the system's e^x: 134965 binary digits against 134966, both 16871 bytes coded; read back with taar's own e^x, wrong from byte 43 (results/raw/ch10-same.txt)
+§G10.2 73792 × 1.825 / 8 = 16834 bytes by the rounded 1.825 (134689.2 / 8 = 16836 by the chances' own bits); the file is 16892: 58 more: the marks' rounding, 34.5 bytes; the 21-byte header; about 2 from rounding 1.825; the coder's last digits, 0.4
+§G10.3 encode 2.42 s on 4 threads, decode 8.84 s on 1: 8.84 / 2.42 = 3.7 times; the same guesses, shared among 4 threads or made one at a time (results/raw/ch10-novel.txt)
+§G10.4 674,849 + 141,969 = 816,818 bytes, 3.78 times xz's 215,932
+§10.Y1 16 × 256 + (128 × 64 + 64) + (64 × 64 + 64) + (64 × 256 + 256) = 33,152 parameters; 33 + 4 × 33,152 = 132,641 bytes of network
+§10.Y2 674,849 × 8 / (1.859 − 1.831) = 192,814,000 bytes, about 261 novels
+§ch10-1 1 + 1/4 × 65,280 = 1 + 16,320 = 16321 marks
+§ch10-3 8.3% of 8 bits = 0.664 bits a byte
+§ch10-4 674,849 + 141,969 = 816,818 bytes
+§ch10-7 100,424,672 × 8 / 10^9 = 0.803 bits a byte
+§ch10-10 (2 + 8) marks of 28: log₂(28/10) = 1.485 bits

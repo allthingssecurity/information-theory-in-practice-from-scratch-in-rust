@@ -1,0 +1,20 @@
+# command: gzip/bzip2/xz -c data/english.txt, then -d -c; ctx --encode / --decode data/english.txt, timed (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+# runs: 5 (wall time: the median, and the fastest and slowest)
+# timing: measured on one machine with other programs running; a reader's numbers will differ
+# gzip -9 -c, then gzip -d -c
+# wall: median 0.05 s, min 0.04 s, max 0.05 s, 5 runs
+# wall: median 0.02 s, min 0.02 s, max 0.03 s, 5 runs
+# bzip2 -9 -c, then bzip2 -d -c
+# wall: median 0.05 s, min 0.04 s, max 0.05 s, 5 runs
+# wall: median 0.03 s, min 0.02 s, max 0.03 s, 5 runs
+# xz -9 -T1 -c, then xz -d -c
+# wall: median 0.15 s, min 0.14 s, max 0.16 s, 5 runs
+# wall: median 0.02 s, min 0.02 s, max 0.03 s, 5 runs
+# taar ctx --encode, then --decode (chapter 6)
+# wall: median 1.26 s, min 1.24 s, max 1.30 s, 5 runs
+# wall: median 0.78 s, min 0.76 s, max 0.80 s, 5 runs

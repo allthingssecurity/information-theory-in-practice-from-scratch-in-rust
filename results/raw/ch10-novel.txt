@@ -1,0 +1,25 @@
+# command: cargo run -q --release -- netzip --net lab/out/ch09-english.net --encode data/english.txt lab/out/english.tz; --decode lab/out/english.tz lab/out/english.tz.txt; cmp (in code/; THREADS=4)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/lab/out/ch09-english.net (674849 bytes, sha256 6e4075d36996)
+# date: 2026-12-17
+# runs: 5 (wall time: the median, and the fastest and slowest)
+# timing: measured on one machine with other programs running; a reader's numbers will differ
+read: data/english.txt, 737914 bytes
+network: ch09-english.net, 168704 parameters, 8 bytes known; fingerprint b84eaa3f187afd19
+by the network's chances: 1132258.4 bits (1.534 a byte); by the marks: 1135579.8 bits (1.539 a byte)
+coded text: 1135581 binary digits, 141948 bytes; header 21 bytes
+wrote: lab/out/english.tz, 141969 bytes
+with the network counted: 674849 + 141969 = 816818 bytes, 8.855 bits a byte
+time: 2.39 s on 4 threads, 308281 bytes a second (yours will differ)
+Mitali's slip: 1.539 bits a byte (the network's chances, arithmetic coding, header included), english.txt, 737914 bytes
+# wall: median 2.42 s, min 2.40 s, max 2.44 s, 5 runs
+
+read: lab/out/english.tz, 141969 bytes
+network: ch09-english.net, 168704 parameters, 8 bytes known; fingerprint b84eaa3f187afd19
+wrote: lab/out/english.tz.txt, 737914 bytes
+time: 8.89 s on 1 thread, 82959 bytes a second (yours will differ)
+# wall: median 8.84 s, min 8.80 s, max 8.91 s, 5 runs
+cmp: the same 737914 bytes

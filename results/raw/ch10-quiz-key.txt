@@ -1,0 +1,52 @@
+# command: cargo run -q --release -- quiz ch10 --key (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/quiz/ch10.txt (7273 bytes, sha256 864afe46f3ff)
+# date: 2026-12-17
+**ch10-1.** The network gives a byte a chance of 1/4. By chapter 6's rule (1 mark for every byte, then 65,280 marks shared out by the chances, each rounded down), how many marks does that byte get? (type the number)
+
+16,321 marks: 1 + 65,280 / 4 = 1 + 16,320. The 1 is there so that a byte the network all but ruled out can still be coded.
+
+**ch10-2.** Mitali codes the held-out text with the network on 4 threads, then again on 1 thread. The two files are
+  (a) the same file, every byte the same
+  (b) the same size, with a few bytes different
+  (c) different sizes (answer a, b or c)
+
+(a) the same file: cmp finds no difference (results/raw/ch10-same.txt). Each guess is made with the same steps in the same order on whichever thread makes it, so the threads change only the time.
+
+**ch10-3.** "Language Modeling Is Compression" (Table 1, arXiv 2309.10668 v2) gives Chinchilla 70B a compression rate (the coded size as a share of the raw size) of 8.3% on enwik9. How many bits a byte is that? (type the number, three decimals)
+
+0.664 bits a byte: 8.3% of 8 bits. The model's own size is not in that number.
+
+**ch10-4.** Chapter 9's network is a 674,849-byte file; the novel coded with it is 141,969 bytes. How many bytes must the far end hold to read the novel back from nothing? (type the number)
+
+816,818 bytes: 674,849 + 141,969, 3.78 times xz's 215,932 (results/raw/ch10-mdl.txt). The coded text alone is small; the model is not.
+
+**ch10-5.** In one line: why can the encoder share its work among 4 threads while the decoder works on 1?
+
+The decoder has each byte only after it decoded it, and it needs the bytes before to guess the next, so it must go one byte at a time; the encoder has every byte already and can make all the guesses at once.
+
+**ch10-6.** Rohan codes the held-out text with the system's own e^x and tanh; Mitali reads the file back with taar's own. The far end gets
+  (a) an error message at the first byte
+  (b) the text, exactly, because the two e^x agree to about 7 digits
+  (c) the right text for a while, then other bytes (answer a, b or c)
+
+(c) the right text for a while, then other bytes: on the author's Mac up to byte 42 (results/raw/ch10-same.txt); another system's library may go wrong at another place (Ubuntu 26.04's also went wrong at byte 43). One mark moved, the cut moved with it, and from there the far end reads a different stretch of the number line.
+
+**ch10-7.** The Hutter Prize record, read on its page on 17 December 2026, is 100,424,672 bytes for the 1,000,000,000 bytes of enwik9, decompressor included. How many bits a byte is that? (type the number, three decimals)
+
+0.803 bits a byte, with the program that reads it back counted in.
+
+**ch10-8.** In one line: why does this book quote "48.0%" for Chinchilla on ImageNet, with the table and the version, and not the "43.4%" of the same paper's abstract?
+
+The abstract and Table 1 disagree, so a bare number is ambiguous; quoting the table, its row and the version lets anyone find and check the exact number.
+
+**ch10-9.** Chapter 6's model codes the novel to 182,432 bytes and sends no model at all. In one line: why does the far end not need its model?
+
+Both ends start from the same empty counts and learn the same counts from the same bytes as they go, so the far end builds the model itself.
+
+**ch10-10.** Two guessers share one ruler. Guesser A gives MANY HAPPY RETURNS 2 marks of its 14, guesser B gives it 8 of its 14. Laid end to end, the ruler has 28 marks. What does MANY HAPPY RETURNS cost by both together, in bits? (type the number, three decimals)
+
+1.485 bits: 10 marks of 28. A alone would cost 2.807 bits, B alone 0.807: together never more than about 1 bit above the better one.
+
