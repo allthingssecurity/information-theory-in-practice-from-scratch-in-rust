@@ -28,7 +28,9 @@
 //! measures what its cutting costs each language (`bpe`). Chapter 12 turns
 //! a model's chances into text, one seeded draw at a time, with a dial on
 //! how much each draw gambles and a watermark a counter can find
-//! (`sample`). It is
+//! (`sample`). Chapter 13 compares two networks' chances byte by byte in KL
+//! (`kl`), trains a small student on a big network's chances (`distil`),
+//! and nudges a network toward a reward on a KL leash (`tune`). It is
 //! learning code: not audited, and not meant for anyone's real data.
 
 #![forbid(unsafe_code)]
@@ -37,8 +39,10 @@ pub mod arith;
 pub mod bpe;
 pub mod context;
 pub mod data;
+pub mod distil;
 pub mod entropy;
 pub mod huffman;
+pub mod kl;
 pub mod model;
 pub mod net;
 pub mod netzip;
@@ -46,6 +50,7 @@ pub mod ppl;
 pub mod quiz;
 pub mod sample;
 pub mod surprise;
+pub mod tune;
 pub mod xent;
 
 /// The version `taar --version` prints.

@@ -1,0 +1,51 @@
+# command: python3 code/ch13-kl-everywhere/byhand.py --answers (Python 3.15.2)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# date: 2026-12-17
+§13 multiplications a byte: 128 × 256 + 256 × 256 + 256 × 256 = 163,840 (the 8 bytes' 128 numbers into 256, then 256 into 256, then 256 into 256 scores)
+§13.1 teacher p = (0.500, 0.250, 0.125, 0.125) for e, a, i, o; student q = (0.250, 0.250, 0.250, 0.250)
+§13.1 the byte that came, e: the student pays log2(1/0.25) = 2.000 bits
+§13.1 the teacher's whole row: cross-entropy = 0.5 × 2.000 + 0.25 × 2.000 + 0.125 × 2.000 + 0.125 × 2.000 = 2.000 bits
+§13.1 the teacher's own entropy = 1.750 bits; KL(p || q) = 2.000 - 1.750 = 0.250 bits
+§13.1 a better student q = (0.400, 0.300, 0.200, 0.100): cross-entropy 1.801, KL 0.051 bits; a perfect one, q = p: KL 0.000
+§13.3 held-out: teacher 1.825, hard student 2.044, soft student 2.056 bits a byte (ch13-hard.txt, ch13-soft.txt)
+§13.3 KL(teacher || student): hard 0.542, soft 0.514 bits a byte; the soft one is 0.028 nearer the teacher and 0.012 further from the text
+§13.4 a tenth: hard student 2.687 at step 6,000, 3.030 at 60,000 (rose 0.343); soft student 2.264 (ch13-tenth.txt)
+§13.4 temperature 2: each share to the power 1/2: (0.707, 0.500, 0.354, 0.354), total 1.914, shared out (0.369, 0.261, 0.185, 0.185)
+§13.4 entropy 1.750 bits at temperature 1, 1.937 at 2; i against e: 0.250 at 1, 0.500 at 2
+§13.5 p = (0.900, 0.100), q = (0.500, 0.500): KL(p || q) = 0.9 × log2(0.9/0.5) + 0.1 × log2(0.1/0.5) = 0.763 + (-0.232) = 0.531 bits
+§13.5 KL(q || p) = 0.5 × log2(0.5/0.9) + 0.5 × log2(0.5/0.1) = -0.424 + 1.161 = 0.737 bits
+§13.5 measured: KL(teacher || soft student) 0.514, KL(soft student || teacher) 0.7547 bits a byte (ch13-kl-soft.txt)
+§13.6 the original rho = (0.500, 0.250, 0.250); the reward pays 1 for the third
+§13.6 no leash: all on the third, (0, 0, 1): reward 1, KL(tuned || original) = 1 × log2(1/0.25) = 2.000 bits; KL(original || tuned) = inf
+§13.6 price 1 a bit, tried (0.500, 0.250, 0.250): reward 0.250, KL(tried || original) 0.000 bits, reward - 1 × KL = 0.250
+§13.6 price 1 a bit, tried (0.200, 0.100, 0.700): reward 0.700, KL(tried || original) 0.643 bits, reward - 1 × KL = 0.057
+§13.6 price 1 a bit, tried (0.400, 0.200, 0.400): reward 0.400, KL(tried || original) 0.078 bits, reward - 1 × KL = 0.322
+§13.6 beta = 1: weights rho × 2^(reward/beta) = (0.500, 0.250, 0.500), total 1.250, pi = (0.400, 0.200, 0.400)
+§13.6 beta = 1: reward 0.400, KL(pi || rho) 0.078 bits, reward - beta × KL = 0.322 = beta × log2(1.250) = 0.322; KL(rho || pi) 0.072 bits
+§13.6 beta = 0.25: weights rho × 2^(reward/beta) = (0.500, 0.250, 4.000), total 4.750, pi = (0.105, 0.053, 0.842)
+§13.6 beta = 0.25: reward 0.842, KL(pi || rho) 1.120 bits, reward - beta × KL = 0.562 = beta × log2(4.750) = 0.562; KL(rho || pi) 1.248 bits
+§13.6 a paper's beta in nats a token, in bits: 0.02 × ln 2 = 0.0139; 0.05 × ln 2 = 0.0347
+§13.7 no leash: reward 0.0093 -> 0.231 a byte, KL 4.7288 bits a byte, held-out 9.507 (log2 256 = 8) (ch13-tune-0.txt)
+§13.7 held-out positions where some byte earns 1: 18100 of 73792 = 0.2453 a byte, the most any network could earn (data/english.txt)
+§13.7 beta = 0.25: reward 0.0597 (6.4 times the original's), KL 0.1231, held-out 1.900 (+0.075) (ch13-tune-0.25.txt)
+§13.8 the tuned copy, beta = 0.25: KL(original || tuned) in nats = bits × ln 2; llama.cpp prints nats a token
+§13.8 LLaMA 3 8B, the 7.96 GiB copy against the 14.97 GiB original: 0.001355 nats a token = 0.00195 bits a token
+§13.8 LLaMA 3 8B, the 4.58 GiB copy against the 14.97 GiB original: 0.031273 nats a token = 0.04512 bits a token
+§13.8 nudge p = 0.5 by 0.05: d^2 / (2 p (1 - p)) = 0.0025 / 0.5 = 0.00500 nats; exact KL((0.55, 0.45) || (0.5, 0.5)) = 0.55 × ln 1.1 + 0.45 × ln 0.9 = 0.0524 - 0.0474 = 0.00501 nats (0.0072 bits)
+§13.8 Fisher information 1 / (p (1 - p)): 4 at p = 0.5, 101.0 at p = 0.01, 25.3 times as much
+§13.8 three times in four, counted on 100 forms: sqrt(0.75 × 0.25 / 100) = 0.043
+§13.9 the capitals network: 4.421 bits a byte × 56 bytes = 247.6 bits
+§13.9 its student: 4.112 bits a byte × 56 bytes = 230.3 bits
+-- answers --
+§G13.1 hard student 2.044, soft 2.056 bits a byte held-out; KL 0.542 and 0.514 (ch13-hard.txt, ch13-soft.txt)
+§G13.2 a tenth, hard: 2.687 at step 6,000, 3.030 at 60,000; soft 2.264 (ch13-tenth.txt)
+§G13.3 KL(soft student || teacher) 0.7547, against 0.514 the other way (ch13-kl-soft.txt)
+§G13.4 no leash: held-out 9.507 bits a byte, above log2 256 = 8 (ch13-tune-0.txt)
+§13.Y1 beta = 0.5: weights (0.500, 0.250, 1.000), total 1.750, pi = (0.286, 0.143, 0.571); reward 0.571, KL(pi || rho) 0.336 bits; reward - 0.5 × KL = 0.404 = 0.5 × log2(1.750)
+§13.Y2 p = (0.500, 0.500, 0.000), q = (0.250, 0.250, 0.500): KL(p || q) = 1.000 bits; KL(q || p) = inf
+§ch13-1 teacher (0.500, 0.250, 0.125, 0.125), student (0.250, 0.250, 0.250, 0.250): KL = 0.250 bits
+§ch13-2 p = (0.75, 0.25), q = (0.5, 0.5): KL(p || q) = 0.189 bits
+§ch13-4 beta = 1: pi = (0.400, 0.200, 0.400), reward 0.400
+§ch13-6 0.031273 nats = 0.0451 bits

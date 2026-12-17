@@ -1,0 +1,44 @@
+# command: cargo run -q --release -- quiz ch13 --key (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/quiz/ch13.txt (6214 bytes, sha256 97aee12147ea)
+# date: 2026-12-17
+**ch13-1.** After "th", the teacher gives e 0.5, a 0.25, i 0.125 and o 0.125. A new student gives each of the four 0.25. What is KL(teacher ‖ student), in bits?
+
+0.25 bits: the student pays 2 bits a byte on the teacher's chances, the teacher's own entropy is 1.75, and the difference is the student's extra cost.
+
+**ch13-2.** Two networks give two bytes these chances: p = (0.75, 0.25) and q = (0.5, 0.5). What is KL(p ‖ q), in bits? (three decimals)
+
+0.189 bits: 0.75 × 0.585 = 0.439, less 0.25, is 0.189.
+
+**ch13-3.** A student network of 33,152 parameters is trained on only the first 66,412 bytes of the novel, on the bytes that came (hard targets), for 60,000 steps. Measured on the held-out text, what happens between step 6,000 and step 60,000?
+  (a) its bits a byte keep falling, as with the whole text
+  (b) its bits a byte rise: it learns the small text's own bytes and pays for it on text it has not seen
+  (c) nothing changes after step 6,000
+
+(b): 2.687 bits a byte at step 6,000, 3.030 at 60,000. The same student trained on the teacher's chances over the same 66,412 bytes ends at 2.264.
+
+**ch13-4.** The original gives three bytes the chances 1/2, 1/4 and 1/4; a reward pays 1 for the third. With the leash at β = 1, the best tuned chances are the original's times 2^(reward/β), shared out again. What share does the third byte get?
+
+0.4: the weights 0.5, 0.25 and 0.5 add to 1.25, so the shares are 0.4, 0.2 and 0.4. The reward expected is 0.4, and KL(tuned ‖ original) is 0.078 bits.
+
+**ch13-5.** Without the leash (β = 0), taar's network tuned toward "radio" and "news" ends at 9.507 bits a byte on the held-out novel, worse than the 8 bits of a network that knows nothing. In one line, why did nothing stop it?
+
+Nothing in the cost asked it to stay near the original: the reward paid only for n, e, w, r, a, d, i, o in the right places, and at every other byte the network was free to move its chances anywhere. With β the cost charges for every bit of KL(tuned ‖ original).
+
+**ch13-6.** llama.cpp reports a mean KLD of 0.031273 for a smaller copy of LLaMA 3 8B against the original. Its unit is nats a token. How many bits a token is that? (four decimals)
+
+0.0451 bits a token: 0.031273 / 0.693147.
+
+**ch13-7.** Which way round does llama.cpp's --kl-divergence take KL, for an original model and a changed copy of it?
+  (a) KL(original ‖ changed): weighed by the original's chances
+  (b) KL(changed ‖ original): weighed by the changed copy's chances
+  (c) both, averaged
+
+(a): each token's extra, log p_base − log p_new, is weighed by the original's chance. That is the direction distillation lowers too (teacher first). The KL penalty in tuning is the other way round.
+
+**ch13-8.** The student trained on the teacher's chances is nearer the teacher (KL 0.514 bits a byte, against 0.542 for the student trained on the bytes), but it pays a little more on the held-out novel (2.056 bits a byte against 2.044). How can both be true? One line.
+
+KL measures the distance from the teacher, not from the text: the teacher is wrong in places too (1.825 bits a byte), and copying it more closely copies its mistakes as well.
+

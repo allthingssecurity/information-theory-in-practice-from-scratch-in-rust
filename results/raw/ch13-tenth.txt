@@ -1,0 +1,44 @@
+# command: cargo run -q --release -- distil --teacher lab/out/ch09-english.net [--hard] --first 66412 --save lab/out/ch13-{hard,soft}-tenth.net data/english.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/lab/out/ch09-english.net (674849 bytes, sha256 6e4075d36996)
+# date: 2026-12-17
+text: data/english.txt, 737914 bytes; training text: the first 66412 bytes; held-out text: the last 73792 bytes
+teacher: ch09-english.net, 168704 parameters; it only measures: the student learns from the bytes that came
+student: 8 bytes known, 16 numbers a byte, two hidden layers of 64: 33152 parameters
+recipe: 60000 steps of 256 examples, learning rate 0.5 falling to 0, seed 20130714; 4 threads
+   step   held-out text      KL(teacher ‖ student)   minutes (yours will differ)
+      0   8.068 bits a byte  6.502 bits a byte         0.01
+   6000   2.687 bits a byte  1.122 bits a byte         0.10
+  12000   2.753 bits a byte  1.199 bits a byte         0.17
+  18000   2.821 bits a byte  1.275 bits a byte         0.23
+  24000   2.862 bits a byte  1.326 bits a byte         0.31
+  30000   2.908 bits a byte  1.375 bits a byte         0.38
+  36000   2.942 bits a byte  1.410 bits a byte         0.46
+  42000   2.982 bits a byte  1.449 bits a byte         0.53
+  48000   3.012 bits a byte  1.481 bits a byte         0.59
+  54000   3.028 bits a byte  1.497 bits a byte         0.66
+  60000   3.030 bits a byte  1.502 bits a byte         0.74
+saved: lab/out/ch13-hard-tenth.net, 132641 bytes
+Mitali's slip: 3.030 bits a byte (held-out, a student of 33152 parameters, the bytes that came), english.txt last 10%, 73792 bytes; KL(teacher ‖ student) 1.502 bits a byte
+
+text: data/english.txt, 737914 bytes; training text: the first 66412 bytes; held-out text: the last 73792 bytes
+teacher: ch09-english.net, 168704 parameters; the student learns its chances at temperature 1
+student: 8 bytes known, 16 numbers a byte, two hidden layers of 64: 33152 parameters
+recipe: 60000 steps of 256 examples, learning rate 0.5 falling to 0, seed 20130714; 4 threads
+   step   held-out text      KL(teacher ‖ student)   minutes (yours will differ)
+      0   8.068 bits a byte  6.502 bits a byte         0.01
+   6000   2.419 bits a byte  0.850 bits a byte         0.21
+  12000   2.330 bits a byte  0.768 bits a byte         0.39
+  18000   2.304 bits a byte  0.744 bits a byte         0.55
+  24000   2.294 bits a byte  0.733 bits a byte         0.70
+  30000   2.281 bits a byte  0.724 bits a byte         0.85
+  36000   2.278 bits a byte  0.722 bits a byte         1.00
+  42000   2.272 bits a byte  0.716 bits a byte         1.16
+  48000   2.266 bits a byte  0.710 bits a byte         1.37
+  54000   2.266 bits a byte  0.709 bits a byte         1.61
+  60000   2.264 bits a byte  0.707 bits a byte         1.80
+saved: lab/out/ch13-soft-tenth.net, 132641 bytes
+Mitali's slip: 2.264 bits a byte (held-out, a student of 33152 parameters, the teacher's chances at temperature 1), english.txt last 10%, 73792 bytes; KL(teacher ‖ student) 0.707 bits a byte

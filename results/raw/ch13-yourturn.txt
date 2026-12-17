@@ -1,0 +1,45 @@
+# command: cargo run -q --release -- distil --teacher lab/out/ch09-english.net --temperature 2 --first 66412 data/english.txt; tune --net lab/out/ch09-english.net --beta 0.25 --words darcy data/english.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/lab/out/ch09-english.net (674849 bytes, sha256 6e4075d36996)
+# date: 2026-12-17
+text: data/english.txt, 737914 bytes; training text: the first 66412 bytes; held-out text: the last 73792 bytes
+teacher: ch09-english.net, 168704 parameters; the student learns its chances at temperature 2
+student: 8 bytes known, 16 numbers a byte, two hidden layers of 64: 33152 parameters
+recipe: 60000 steps of 256 examples, learning rate 0.5 falling to 0, seed 20130714; 4 threads
+   step   held-out text      KL(teacher ‖ student)   minutes (yours will differ)
+      0   8.068 bits a byte  6.502 bits a byte         0.01
+   6000   2.419 bits a byte  0.859 bits a byte         0.15
+  12000   2.342 bits a byte  0.787 bits a byte         0.31
+  18000   2.314 bits a byte  0.762 bits a byte         0.47
+  24000   2.307 bits a byte  0.755 bits a byte         0.66
+  30000   2.296 bits a byte  0.745 bits a byte         0.83
+  36000   2.284 bits a byte  0.734 bits a byte         1.00
+  42000   2.279 bits a byte  0.730 bits a byte         1.14
+  48000   2.273 bits a byte  0.725 bits a byte         1.29
+  54000   2.270 bits a byte  0.723 bits a byte         1.43
+  60000   2.267 bits a byte  0.720 bits a byte         1.58
+Mitali's slip: 2.267 bits a byte (held-out, a student of 33152 parameters, the teacher's chances at temperature 2), english.txt last 10%, 73792 bytes; KL(teacher ‖ student) 0.720 bits a byte
+
+text: data/english.txt; tuned on the first 664122 bytes; measured on the last 73792 bytes (held-out)
+original: ch09-english.net, 168704 parameters; the tuned copy starts equal to it
+reward: 1 for a byte that starts or goes on spelling darcy; leash: β = 0.25 a bit of KL(tuned ‖ original)
+recipe: 3000 steps of 256 positions, learning rate 0.5 falling to 0, seed 20130714; 4 threads
+   step   reward a byte   KL(tuned ‖ original)   reward − β × KL   held-out text
+      0   0.0056          0.0000 bits a byte      +0.0056           1.825 bits a byte
+    300   0.0426          0.0926 bits a byte      +0.0194           1.881 bits a byte
+    600   0.0432          0.0947 bits a byte      +0.0195           1.883 bits a byte
+    900   0.0435          0.0959 bits a byte      +0.0195           1.883 bits a byte
+   1200   0.0433          0.0948 bits a byte      +0.0196           1.883 bits a byte
+   1500   0.0432          0.0944 bits a byte      +0.0196           1.883 bits a byte
+   1800   0.0433          0.0947 bits a byte      +0.0196           1.883 bits a byte
+   2100   0.0435          0.0955 bits a byte      +0.0196           1.883 bits a byte
+   2400   0.0433          0.0949 bits a byte      +0.0196           1.883 bits a byte
+   2700   0.0434          0.0951 bits a byte      +0.0196           1.883 bits a byte
+   3000   0.0434          0.0953 bits a byte      +0.0196           1.883 bits a byte
+KL(original ‖ tuned), the other way: 0.0562 bits a byte
+the best rows, worked out (original × 2^(reward / β)): reward 0.0441 a byte, KL 0.0968 bits a byte, reward − β × KL +0.0199, 1.884 bits a byte
+time: 0.30 minutes on 4 threads (yours will differ)
+Mitali's slip: reward 0.0434 a byte, KL(tuned ‖ original) 0.0953 bits a byte (β = 0.25), 1.883 bits a byte on english.txt held-out, 73792 bytes

@@ -1,0 +1,26 @@
+# command: cargo run -q --release -- kl lab/out/ch09-english.net lab/out/ch13-tuned-0.25.net data/english.txt; the same with the two networks swapped (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/lab/out/ch09-english.net (674849 bytes, sha256 6e4075d36996)
+# date: 2026-12-17
+text: data/english.txt (its last 10%, the held-out text), 73792 bytes
+first: ch09-english.net, 168704 parameters
+second: ch13-tuned-0.25.net, 168704 parameters
+bits a byte on the text: first 1.825, second 1.900
+KL(first ‖ second): 0.0782 bits a byte, 0.0542 nats (weighed by the first's chances)
+KL(second ‖ first): 0.1231 bits a byte, 0.0853 nats (weighed by the second's chances)
+KL(first ‖ second), byte by byte: half the bytes below 0.0005; 99% below 1.0655; the largest 1.421 bits, at byte 3460 of them (n)
+the same first guess: 89.6% of the bytes
+Mitali's slip: 0.0782 bits a byte (KL(ch09-english.net ‖ ch13-tuned-0.25.net)), english.txt held-out, 73792 bytes; 1.825 and 1.900 bits a byte on the text
+
+text: data/english.txt (its last 10%, the held-out text), 73792 bytes
+first: ch13-tuned-0.25.net, 168704 parameters
+second: ch09-english.net, 168704 parameters
+bits a byte on the text: first 1.900, second 1.825
+KL(first ‖ second): 0.1231 bits a byte, 0.0853 nats (weighed by the first's chances)
+KL(second ‖ first): 0.0782 bits a byte, 0.0542 nats (weighed by the second's chances)
+KL(first ‖ second), byte by byte: half the bytes below 0.0005; 99% below 1.2296; the largest 1.434 bits, at byte 44784 of them (y)
+the same first guess: 89.6% of the bytes
+Mitali's slip: 0.1231 bits a byte (KL(ch13-tuned-0.25.net ‖ ch09-english.net)), english.txt held-out, 73792 bytes; 1.900 and 1.825 bits a byte on the text

@@ -55,6 +55,16 @@ const COMMANDS: &[(&str, &str, Run)] = &[
         taar::bpe::main,
     ),
     (
+        "distil",
+        "a small student network trained on a teacher's chances (chapter 13)",
+        taar::distil::main,
+    ),
+    (
+        "kl",
+        "two networks' chances compared: KL a byte, both ways (chapter 13)",
+        taar::kl::main,
+    ),
+    (
         "quiz",
         "the chapter's questions, offline: taar quiz ch01",
         taar::quiz::main,
@@ -68,6 +78,11 @@ const COMMANDS: &[(&str, &str, Run)] = &[
         "surprise",
         "the surprise of each message or letter, in bits (chapter 1)",
         taar::surprise::main,
+    ),
+    (
+        "tune",
+        "a network nudged by a reward, on a KL leash (chapter 13)",
+        taar::tune::main,
     ),
     (
         "xent",

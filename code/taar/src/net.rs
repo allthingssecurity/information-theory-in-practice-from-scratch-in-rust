@@ -153,6 +153,24 @@ struct Layer {
     n_out: usize,
 }
 
+/// What a step is judged by: given the positions of a shard and their
+/// scores (256 a position, row after row), turn every score into the
+/// cost's slope for it, in place, and return the cost.
+pub type Rule<'a> = dyn Fn(&[usize], &mut [f32]) -> f64 + Sync + 'a;
+
+/// Chapter 9's cost: the surprise of the byte that came, in nats; each
+/// score's slope is its share, less 1 if its byte came.
+pub fn came(text: &[u8], at: &[usize], d: &mut [f32]) -> f64 {
+    let mut nats = 0.0;
+    for (row, &i) in d.as_chunks_mut::<BYTES>().0.iter_mut().zip(at) {
+        shares(row);
+        let came = text[i] as usize;
+        nats -= (row[came] as f64).ln();
+        row[came] -= 1.0; // each score's slope: share, less 1 if it came
+    }
+    nats
+}
+
 /// The byte guesser: `known` bytes before, each looked up as `width`
 /// numbers (its embedding), then two hidden layers of `hidden` numbers
 /// squashed by tanh, then 256 scores. All its parameters are one list.
@@ -258,26 +276,28 @@ impl Net {
         s
     }
 
-    /// The bytes at `at`, guessed: their surprise in nats, added. With
-    /// `slopes`, the way back too: every parameter's slope for this cost is
-    /// added into `slopes`. `back` holds each layer's weights sideways.
-    fn pass(
+    /// The 256 scores of each byte at `at`, before softmax, row after row.
+    pub fn scores_at(&self, text: &[u8], at: &[usize]) -> Vec<f32> {
+        self.forward(text, at).pop().unwrap()
+    }
+
+    /// The bytes at `at`, guessed and judged by `rule`, which turns every
+    /// row of 256 scores into the cost's slope for each score and returns
+    /// the cost. With `slopes`, the way back too: every parameter's slope
+    /// for this cost is added into `slopes`. `back` holds each layer's
+    /// weights sideways.
+    pub fn pass(
         &self,
         text: &[u8],
         at: &[usize],
         back: &[Vec<f32>],
         slopes: Option<&mut [f32]>,
+        rule: &Rule,
     ) -> f64 {
         let mut acts = self.forward(text, at);
         let mut d = acts.pop().unwrap(); // the scores
-        let mut nats = 0.0;
-        for (row, &i) in d.as_chunks_mut::<BYTES>().0.iter_mut().zip(at) {
-            shares(row);
-            let came = text[i] as usize;
-            nats -= (row[came] as f64).ln();
-            row[came] -= 1.0; // each score's slope: share, less 1 if it came
-        }
-        let Some(g) = slopes else { return nats };
+        let cost = rule(at, &mut d);
+        let Some(g) = slopes else { return cost };
         for (n, l) in self.layers.iter().enumerate().rev() {
             for dr in d.chunks_exact(l.n_out) {
                 for (gb, &v) in g[l.b..l.b + l.n_out].iter_mut().zip(dr) {
@@ -301,7 +321,7 @@ impl Net {
                 e.iter_mut().zip(ds).for_each(|(e, &v)| *e += v);
             }
         }
-        nats
+        cost
     }
 
     /// Each layer's weights sideways, one thread a layer (three).
@@ -325,7 +345,7 @@ pub fn bits(net: &Net, text: &[u8], at: &[usize], threads: usize) -> f64 {
         let none: Vec<Vec<f32>> = Vec::new();
         parts[s]
             .chunks(BYTES)
-            .map(|c| net.pass(text, c, &none, None))
+            .map(|c| net.pass(text, c, &none, None, &|a, d| came(text, a, d)))
             .sum::<f64>()
     });
     sums.iter().sum::<f64>() / std::f64::consts::LN_2
@@ -333,7 +353,7 @@ pub fn bits(net: &Net, text: &[u8], at: &[usize], threads: usize) -> f64 {
 
 /// Run `job` for shards 0 to n - 1 on at most `threads` threads (at most
 /// 4); the results come back in shard order.
-fn on_threads<T: Send>(
+pub fn on_threads<T: Send>(
     n: usize,
     threads: usize,
     job: impl Fn(usize) -> T + Sync,
@@ -369,6 +389,18 @@ pub fn step(
     rate: f32,
     threads: usize,
 ) -> f64 {
+    step_by(net, text, at, rate, threads, &|a, d| came(text, a, d))
+}
+
+/// One step downhill on any cost: `rule` judges each shard's scores.
+pub fn step_by(
+    net: &mut Net,
+    text: &[u8],
+    at: &[usize],
+    rate: f32,
+    threads: usize,
+    rule: &Rule,
+) -> f64 {
     let back = net.sideways_weights();
     let part = at.len().div_ceil(SHARDS);
     let shards: Vec<&[usize]> = at.chunks(part).collect();
@@ -376,7 +408,7 @@ pub fn step(
     let netr: &Net = net;
     let results = on_threads(shards.len(), threads, |s| {
         let mut g = vec![0.0f32; n];
-        let nats = netr.pass(text, shards[s], &back, Some(&mut g));
+        let nats = netr.pass(text, shards[s], &back, Some(&mut g), rule);
         (g, nats)
     });
     let scale = rate / at.len() as f32;
@@ -995,7 +1027,7 @@ mod tests {
         let at: Vec<usize> = (3..text.len()).collect();
         let back = net.sideways_weights();
         let mut g = vec![0.0f32; net.size()];
-        net.pass(&text, &at, &back, Some(&mut g));
+        net.pass(&text, &at, &back, Some(&mut g), &|a, d| came(&text, a, d));
         let mut r = Seeded::new(1);
         let used = text[..text.len() - 1].iter().map(|&b| b as usize);
         let mut probe: Vec<usize> = used.map(|b| b * 2).collect();
@@ -1009,8 +1041,9 @@ mod tests {
             up.p[i] += h;
             down.p[i] -= h;
             let none = Vec::new();
-            let c = (up.pass(&text, &at, &none, None)
-                - down.pass(&text, &at, &none, None))
+            let r = |a: &[usize], d: &mut [f32]| came(&text, a, d);
+            let c = (up.pass(&text, &at, &none, None, &r)
+                - down.pass(&text, &at, &none, None, &r))
                 / (2.0 * h as f64);
             let d = (c - g[i] as f64).abs();
             assert!(

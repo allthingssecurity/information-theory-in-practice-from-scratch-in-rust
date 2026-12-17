@@ -1,0 +1,52 @@
+# command: cargo run -q --release -- sample --net NET --bytes 240 "Elizabeth ", NET = lab/out/ch09-english.net and lab/out/ch13-tuned-{0,0.1,0.25}.net (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/lab/out/ch09-english.net (674849 bytes, sha256 6e4075d36996)
+# date: 2026-12-17
+== lab/out/ch09-english.net
+Elizabeth turned to previous. And how feeling them. To whom Meryton _bought her, poor. I shall do all romething that she was business: for
+_That_
+with of changed himself forward business and complass, his
+disgested him one of its reserved
+My faxt of 
+
+bytes drawn:                       240
+average entropy of the draws:      1.631 bits a byte
+bits a byte by the model itself:   1.641
+8-byte pieces never seen before:   0.991
+Mitali's slip: 1.631 bits a byte of entropy in the draws, 1.641 by the model itself (240 bytes, temperature 1, seed 20130714)
+
+== lab/out/ch13-tuned-0.net
+Elizabeth newnewnenneningnessnemonencanned.neynennennencesnesdandnessnesneed,nessnessnessnessnessnessnessnessnessnesnestnessnectennesnectennesnewnenessnesneed newnenennennennennessnemanners!nessnesnestnessnecound newnennennencesnesneennessnesnewnenne
+
+bytes drawn:                       240
+average entropy of the draws:      0.717 bits a byte
+bits a byte by the model itself:   0.707
+8-byte pieces never seen before:   0.687
+Mitali's slip: 0.717 bits a byte of entropy in the draws, 0.707 by the model itself (240 bytes, temperature 1, seed 20130714)
+
+== lab/out/ch13-tuned-0.1.net
+Elizabeth news, rative news. Nethy news necessarily ray near rather never ray. You news returned, news? rationally rain news naxkneman long respect recomprehend raid news. As newhims news, ratural resentment ray repeatedly news return towards
+newilge
+
+bytes drawn:                       240
+average entropy of the draws:      1.243 bits a byte
+bits a byte by the model itself:   1.152
+8-byte pieces never seen before:   0.970
+Mitali's slip: 1.243 bits a byte of entropy in the draws, 1.152 by the model itself (240 bytes, temperature 1, seed 20130714)
+
+== lab/out/ch13-tuned-0.25.net
+Elizabeth was scarcely emplover, de never satisfactory often
+distify every respectable prevent neighbourhood horreld there_
+bad happens, necessary that I rare sometimes for the news of
+him, the person. Lys, indeed,
+crytaile rather room was
+news ble r
+
+bytes drawn:                       240
+average entropy of the draws:      1.574 bits a byte
+bits a byte by the model itself:   1.550
+8-byte pieces never seen before:   1.000
+Mitali's slip: 1.574 bits a byte of entropy in the draws, 1.550 by the model itself (240 bytes, temperature 1, seed 20130714)
+

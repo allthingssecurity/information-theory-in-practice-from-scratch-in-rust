@@ -1,0 +1,25 @@
+# command: cargo run -q --release -- distil --teacher lab/out/ch09-english.net --temperature 2 --save lab/out/ch13-soft-t2.net data/english.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/lab/out/ch09-english.net (674849 bytes, sha256 6e4075d36996)
+# date: 2026-12-17
+text: data/english.txt, 737914 bytes; training text: the first 664122 bytes; held-out text: the last 73792 bytes
+teacher: ch09-english.net, 168704 parameters; the student learns its chances at temperature 2
+student: 8 bytes known, 16 numbers a byte, two hidden layers of 64: 33152 parameters
+recipe: 60000 steps of 256 examples, learning rate 0.5 falling to 0, seed 20130714; 4 threads
+   step   held-out text      KL(teacher ‖ student)   minutes (yours will differ)
+      0   8.068 bits a byte  6.502 bits a byte         0.01
+   6000   2.274 bits a byte  0.728 bits a byte         0.25
+  12000   2.203 bits a byte  0.667 bits a byte         0.55
+  18000   2.167 bits a byte  0.635 bits a byte         0.84
+  24000   2.151 bits a byte  0.619 bits a byte         1.12
+  30000   2.133 bits a byte  0.599 bits a byte         1.39
+  36000   2.127 bits a byte  0.595 bits a byte         1.65
+  42000   2.118 bits a byte  0.585 bits a byte         1.84
+  48000   2.107 bits a byte  0.576 bits a byte         2.07
+  54000   2.103 bits a byte  0.572 bits a byte         2.33
+  60000   2.099 bits a byte  0.568 bits a byte         2.59
+saved: lab/out/ch13-soft-t2.net, 132641 bytes
+Mitali's slip: 2.099 bits a byte (held-out, a student of 33152 parameters, the teacher's chances at temperature 2), english.txt last 10%, 73792 bytes; KL(teacher ‖ student) 0.568 bits a byte

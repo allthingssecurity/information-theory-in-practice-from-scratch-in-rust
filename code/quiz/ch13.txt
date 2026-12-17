@@ -1,0 +1,121 @@
+# Chapter 13, "KL everywhere": the tutor's questions.
+# Try it from code/: cargo run -q --release -- quiz ch13
+# Numbers: code/ch13-kl-everywhere/byhand.py --answers, and
+# results/raw/ch13-*.txt.
+
+id: ch13-1
+ask: After "th", the teacher gives e 0.5, a 0.25, i 0.125 and o 0.125. A new
+  student gives each of the four 0.25. What is KL(teacher ‖ student), in bits?
+hint: KL is the cross-entropy of the teacher's chances by the student's, less
+  the teacher's own entropy (chapter 7).
+hint: The student charges log₂(1/0.25) = 2 bits for each of the four, so the
+  cross-entropy is 2 bits. The teacher's entropy is 1.75 bits.
+hint: 2 − 1.75.
+answer: 0.25 bits: the student pays 2 bits a byte on the teacher's chances,
+  the teacher's own entropy is 1.75, and the difference is the student's
+  extra cost.
+accept: number 0.25 ±0.005
+from: code/ch13-kl-everywhere/byhand.py
+skill: I can work out by hand how far a student's chances are from a teacher's, in bits.
+
+id: ch13-2
+ask: Two networks give two bytes these chances: p = (0.75, 0.25) and q = (0.5,
+  0.5). What is KL(p ‖ q), in bits? (three decimals)
+hint: Weigh each byte's extra, log₂(p/q), by p's share, and add.
+hint: 0.75 × log₂(1.5) + 0.25 × log₂(0.5).
+hint: 0.75 × 0.585 − 0.25 × 1.
+answer: 0.189 bits: 0.75 × 0.585 = 0.439, less 0.25, is 0.189.
+accept: number 0.189 ±0.003
+from: code/ch13-kl-everywhere/byhand.py
+skill: I can work out KL between two short lists of chances, in bits.
+
+id: ch13-3
+ask: A student network of 33,152 parameters is trained on only the first
+  66,412 bytes of the novel, on the bytes that came (hard targets), for 60,000
+  steps. Measured on the held-out text, what happens between step 6,000 and
+  step 60,000?
+  (a) its bits a byte keep falling, as with the whole text
+  (b) its bits a byte rise: it learns the small text's own bytes and pays
+  for it on text it has not seen
+  (c) nothing changes after step 6,000
+hint: Chapter 9's Your turn trained a network on a small part of the text.
+  What did the gap between training text and held-out text do?
+hint: 66,412 bytes, 256 at a time, 60,000 times: each byte is seen about 230
+  times.
+answer: (b): 2.687 bits a byte at step 6,000, 3.030 at 60,000. The same
+  student trained on the teacher's chances over the same 66,412 bytes ends at
+  2.264.
+accept: choice b
+from: results/raw/ch13-tenth.txt
+skill: I can say why a student trained on a teacher's chances needs less text than one trained on the bytes alone.
+
+id: ch13-4
+ask: The original gives three bytes the chances 1/2, 1/4 and 1/4; a reward
+  pays 1 for the third. With the leash at β = 1, the best tuned chances are
+  the original's times 2^(reward/β), shared out again. What share does the
+  third byte get?
+hint: Only the third byte is multiplied: 2^(1/1) = 2.
+hint: The weights are 0.5, 0.25 and 0.5; they add to 1.25.
+hint: 0.5 / 1.25.
+answer: 0.4: the weights 0.5, 0.25 and 0.5 add to 1.25, so the shares are
+  0.4, 0.2 and 0.4. The reward expected is 0.4, and KL(tuned ‖ original) is
+  0.078 bits.
+accept: number 0.4 ±0.005
+from: code/ch13-kl-everywhere/byhand.py
+skill: I can work out by hand what a KL leash of β allows a reward to do to a row of chances.
+
+id: ch13-5
+ask: Without the leash (β = 0), taar's network tuned toward "radio" and
+  "news" ends at 9.507 bits a byte on the held-out novel, worse than the 8
+  bits of a network that knows nothing. In one line, why did nothing stop it?
+hint: What did the tuning cost charge for moving away from the original?
+hint: At most bytes the reward pays nothing either way.
+answer: Nothing in the cost asked it to stay near the original: the reward
+  paid only for n, e, w, r, a, d, i, o in the right places, and at every
+  other byte the network was free to move its chances anywhere. With β the
+  cost charges for every bit of KL(tuned ‖ original).
+accept: words no price|no cost|free to|no penalty|kl penalty|no kl|did not pay|didn't pay|not charged|not penalized|not penalised|stay near|stay close
+from: results/raw/ch13-tune-0.txt
+skill: I can say what the KL penalty in tuning is for, and what happens without it.
+
+id: ch13-6
+ask: llama.cpp reports a mean KLD of 0.031273 for a smaller copy of LLaMA 3
+  8B against the original. Its unit is nats a token. How many bits a token
+  is that? (four decimals)
+hint: A nat is bigger than a bit: 1 nat = 1/ln 2 bits = 1.4427 bits.
+hint: 0.031273 / 0.6931.
+answer: 0.0451 bits a token: 0.031273 / 0.693147.
+accept: number 0.0451 ±0.0005
+from: code/ch13-kl-everywhere/byhand.py
+skill: I can read llama.cpp's KLD: which way round, in nats a token, and in bits.
+
+id: ch13-7
+ask: Which way round does llama.cpp's --kl-divergence take KL, for an
+  original model and a changed copy of it?
+  (a) KL(original ‖ changed): weighed by the original's chances
+  (b) KL(changed ‖ original): weighed by the changed copy's chances
+  (c) both, averaged
+hint: The run first records the original's chances to a file; the second run
+  reads them back.
+hint: Its sum is Σ p_base × (log p_base − log p_new).
+answer: (a): each token's extra, log p_base − log p_new, is weighed by the
+  original's chance. That is the direction distillation lowers too
+  (teacher first). The KL penalty in tuning is the other way round.
+accept: choice a
+from: research/notes-ch13.md
+skill: I can say which way round each tool takes KL: distillation, the tuning leash, llama.cpp.
+
+id: ch13-8
+ask: The student trained on the teacher's chances is nearer the teacher (KL
+  0.514 bits a byte, against 0.542 for the student trained on the bytes), but
+  it pays a little more on the held-out novel (2.056 bits a byte against
+  2.044). How can both be true? One line.
+hint: KL to the teacher and bits a byte on the text measure distance from two
+  different things.
+hint: Is the teacher's row the same as the byte that came?
+answer: KL measures the distance from the teacher, not from the text: the
+  teacher is wrong in places too (1.825 bits a byte), and copying it more
+  closely copies its mistakes as well.
+accept: words not the text|not the truth|truth|mistake|wrong|copies its|copying
+from: results/raw/ch13-kl-soft.txt
+skill: I can say why being near a teacher in KL is not the same as pricing the text well.
