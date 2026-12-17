@@ -13,8 +13,10 @@
 //! letters before it and plays Shannon's guessing game (`context`). Chapter 4
 //! turns counts into a code and writes a file with it (`huffman`). Chapter 5
 //! codes a whole message as one stretch of the number line, so a letter can
-//! cost a fraction of a bit (`arith`). It is
-//! learning code: not audited, and not meant for anyone's real data.
+//! cost a fraction of a bit (`arith`). Chapter 6 gives that coder a model
+//! that learns the counts of what came before as it goes, at both ends
+//! (`model`). It is learning code: not audited, and not meant for anyone's
+//! real data.
 
 #![forbid(unsafe_code)]
 
@@ -23,6 +25,7 @@ pub mod context;
 pub mod data;
 pub mod entropy;
 pub mod huffman;
+pub mod model;
 pub mod quiz;
 pub mod surprise;
 

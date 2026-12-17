@@ -1,0 +1,18 @@
+# command: cargo run -q --release -- ctx --orders 8 data/english.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+learned as it goes: data/english.txt, 737914 bytes
+known  contexts  new in its row      counted on itself  learned as it goes
+    0         1       96 ( 0.0%)   4.529 bits a byte   4.534 bits a byte
+    1        96     1387 ( 0.2%)   3.489 bits a byte   3.508 bits a byte
+    2      1453     7953 ( 1.1%)   2.644 bits a byte   2.716 bits a byte
+    3      9093    26678 ( 3.6%)   1.972 bits a byte   2.172 bits a byte
+    4     33587    59066 ( 8.0%)   1.562 bits a byte   1.978 bits a byte
+    5     83803    95788 (13.0%)   1.277 bits a byte   1.977 bits a byte
+    6    157534   130236 (17.6%)   1.031 bits a byte   2.055 bits a byte
+    7    245818   160046 (21.7%)   0.802 bits a byte   2.159 bits a byte
+    8    338856   180535 (24.5%)   0.602 bits a byte   2.261 bits a byte
+Mitali's slip: 1.977 bits a byte at 5 bytes known, the lowest of 0 to 8 (learned as it goes, arithmetic coding, files included), english.txt, 737914 bytes

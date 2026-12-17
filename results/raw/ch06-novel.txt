@@ -1,0 +1,24 @@
+# command: cargo run -q --release -- ctx --encode data/english.txt lab/out/english.ctx (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+read: data/english.txt, 737914 bytes
+model: learned as it goes, contexts of 0 to 4 bytes blended; no counts at the start
+coded text: 1459339 binary digits in 182418 bytes; the surprises add to 1459337.6 bits
+by tenths of the text, each byte coded before it was counted:
+tenth    bytes  bits a byte
+    1    73791  2.507
+    2    73791  2.112
+    3    73792  1.984
+    4    73791  1.920
+    5    73792  1.882
+    6    73791  1.922
+    7    73791  1.875
+    8    73792  1.900
+    9    73791  1.852
+   10    73792  1.822
+header: 14 bytes (the name, the order, the text's length); no table
+wrote: lab/out/english.ctx, 182432 bytes
+Mitali's slip: 1.978 bits a byte (order-4 model learned as it goes, arithmetic coding, nothing else stored), english.txt, 737914 bytes

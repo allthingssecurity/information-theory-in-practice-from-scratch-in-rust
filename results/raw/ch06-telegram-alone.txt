@@ -1,0 +1,9 @@
+# command: cargo run -q --release -- ctx ch01-the-price-of-a-word/telegram.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/ch01-the-price-of-a-word/telegram.txt (64 bytes, sha256 7689975c99a9)
+# date: 2026-12-17
+new in their longest row: 40 of 63; every letter has a finite surprise
+read back: 63 bytes, the same as the message
+The telegram: 63 bytes, 373 binary digits (372.040 bits by these chances)

@@ -1,0 +1,21 @@
+# command: cargo run -q --release -- ctx --fixed 3 data/english.txt; ctx --fixed 4 data/english.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+counted first: data/english.txt, 737914 bytes, 3 bytes known
+the counts: 9093 rows, 33587 entries
+  the coded text with them: 1.972 bits a byte (order-3 entropy), about 181852 bytes
+  the table: 213400 bytes (9093 rows × 5 + 33587 entries × 5)
+  together: 395252 bytes, 4.285 bits a byte
+learned as it goes, no table: 200309 bytes, 2.172 bits a byte
+Mitali's slip: 4.285 bits a byte with the counts fixed and their table sent, 2.172 learned as it goes, order 3, english.txt, 737914 bytes
+
+counted first: data/english.txt, 737914 bytes, 4 bytes known
+the counts: 33587 rows, 83803 entries
+  the coded text with them: 1.562 bits a byte (order-4 entropy), about 144062 bytes
+  the table: 620537 bytes (33587 rows × 6 + 83803 entries × 5)
+  together: 764599 bytes, 8.289 bits a byte
+learned as it goes, no table: 182432 bytes, 1.978 bits a byte
+Mitali's slip: 8.289 bits a byte with the counts fixed and their table sent, 1.978 learned as it goes, order 4, english.txt, 737914 bytes

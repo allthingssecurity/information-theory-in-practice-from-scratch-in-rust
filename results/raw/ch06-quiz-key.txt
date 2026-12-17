@@ -1,0 +1,51 @@
+# command: cargo run -q --release -- quiz ch06 --key (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/quiz/ch06.txt (6028 bytes, sha256 0a9b190cb4b4)
+# date: 2026-12-17
+**ch06-1.** Two messages, ARRIVED SAFELY and FATHER SERIOUS, and no counts at the start. Seven forms have said ARRIVED SAFELY, and the row keeps one escape part for each kind of message it has seen. The eighth form says FATHER SERIOUS. How many bits does it cost?
+
+4 bits: the escape is 1/(7 + 1) = 1/8, and half of it goes to FATHER SERIOUS, 1/16; log₂ 16 = 4.
+
+**ch06-2.** Chapter 3's register: after Q came U 4 times, and nothing else. With nothing known, the letters were H 4, E 4, U 4, T 2 and O 2 of 16. Blend the two rows: what chance does U get after Q? (three decimals)
+
+0.850: 4/5 + 1/5 × 4/16 = 16/20 + 1/20 = 17/20, 0.234 bits. E, never seen after Q, still gets 1/5 × 4/16 = 1/20.
+
+**ch06-3.** taar ctx --encode writes *Pride and Prejudice* in 182,432 bytes and stores no table of counts. How can the decoder read it back? Answer in one line.
+
+The decoder starts with the same empty counts and counts each byte after reading it, as the encoder did after writing it, so both ends hold the same counts at every step and no table is needed.
+
+**ch06-4.** Where does taar ctx's 1.978 bits a byte on the novel fall?
+  (a) above gzip, below chapter 5's 4.534
+  (b) below gzip and xz, above bzip2
+  (c) below gzip, xz and bzip2
+
+(c): 182,432 bytes, below bzip2's 186,250, xz's 215,932 and gzip's 264,633 (Apple gzip 487.40.2, bzip2 1.0.8, xz 5.8.4). On the Hindi text bzip2 stays ahead: 1.056 bits a byte against taar's 1.100.
+
+**ch06-5.** Learned as it goes on the novel, 4 bytes known gave 1.978 bits a byte. What did 8 bytes known give?
+  (a) less, about 1.5
+  (b) about the same
+  (c) more, about 2.3
+
+(c): 2.261 bits a byte. There are 338,856 rows of 8 bytes for a text of 737,914 bytes, each seen about twice on average, and 24.5% of the bytes were new in their row, so they paid the escape.
+
+**ch06-6.** Counted on itself, 8 bytes known gives 0.602 bits a byte; learned as it goes, 2.261. Which is the price a decoder could reach, and why? Answer in one line.
+
+2.261: counted on itself, every byte was seen by its own counts (overfitting, as in chapter 3), and the decoder would need those counts sent; learned as it goes, each byte is coded before it is counted, like held-out text.
+
+**ch06-7.** Counted first with 4 bytes known, the novel's text costs about 144,062 bytes, and the table of counts the decoder needs costs 620,537. What do the two make together, in bits a byte of the novel's 737,914 bytes? (three decimals)
+
+8.289 bits a byte: 764,599 bytes, more than the novel itself. The model's size counts as much as the data's: the model that learns as it goes needs no table and writes 182,432 bytes.
+
+**ch06-8.** The telegram, coded after both ends read the novel first: 210 binary digits. Coded with empty counts, nothing read first: about how many?
+  (a) about 210, the same
+  (b) about 290
+  (c) about 370
+
+(c): 373 binary digits. The telegram is too short to learn from: the counts the novel gave are worth 163 digits.
+
+**ch06-9.** The D of TODAY comes after " TO", where the novel never put a D (it writes to-day). Chapter 3 gave it no finite surprise. What does taar ctx charge for it, in bits?
+
+16 bits: the most any byte can cost, 1 mark of 65,536. The escape and the floor of 1 mark keep every surprise finite.
+

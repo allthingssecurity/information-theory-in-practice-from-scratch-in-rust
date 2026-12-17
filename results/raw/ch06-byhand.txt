@@ -1,0 +1,61 @@
+# command: python3 code/ch06-a-model-and-a-coder/byhand.py --answers (Python 3.15.2)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# date: 2026-12-17
+§6.0 chapter 5's file: 418225 × 8 / 737914 = 4.534 bits a byte (results/raw/ch06-wall.txt); gzip -9: 264633 × 8 / 737914 = 2.869
+§6.1 chapter 5's count table at order 0: 2 + 96 × 5 = 482 bytes; at 3 bytes known, 9,093 rows
+§6.2 form 1 A: nothing seen yet: both messages alike = 1/2 = 0.500, 1.000 bits
+§6.2 form 2 A: (1 + 1 × 1/2) / (1 + 1) = 3/4 = 0.750, 0.415 bits
+§6.2 form 3 A: (2 + 1 × 1/2) / (2 + 1) = 5/6 = 0.833, 0.263 bits
+§6.2 form 4 A: (3 + 1 × 1/2) / (3 + 1) = 7/8 = 0.875, 0.193 bits
+§6.2 form 5 A: (4 + 1 × 1/2) / (4 + 1) = 9/10 = 0.900, 0.152 bits
+§6.2 form 6 A: (5 + 1 × 1/2) / (5 + 1) = 11/12 = 0.917, 0.126 bits
+§6.2 form 7 A: (6 + 1 × 1/2) / (6 + 1) = 13/14 = 0.929, 0.107 bits
+§6.2 form 8 F: (0 + 1 × 1/2) / (7 + 1) = 1/16 = 0.062, 4.000 bits
+§6.2 the eight forms learned as they come: 6.255 bits
+§6.2 with the counts 7 and 1 known in advance (chapter 5): 4.349 bits; learning cost 1.907 bits more, and no counts were sent
+§6.2 FATHER SERIOUS after seven ARRIVED SAFELY: the escape 1/(7 + 1) = 1/8, half of it for each message: 1/16, log₂ 16 = 4 bits
+§6.3 Q's row: 4 letters seen, 1 kind: keeps 4/5 for U, escape 1/5
+§6.3 U: 4/5 + 1/5 × 4/16 = 4/5 + 1/20 = 17/20 = 0.850, 0.234 bits (chapter 3: 4/4, 0 bits)
+§6.3 E: 0/5 + 1/5 × 4/16 = 1/20 = 0.050, 4.322 bits (chapter 3: never seen, no finite number)
+§6.3 H 1/20, T 1/40, O 1/40; all five add to 1
+§6.4 the line: 2^16 = 65,536 marks at most: 1 for each of 256 bytes, 65,280 shared out by the chances
+§6.4 the most a byte can cost: 1 mark of 65,536, log₂ 65,536 = 16.000 bits
+§6.4 the file: 14 + 182418 = 182432 bytes; × 8 / 737914 = 1.978 bits a byte (results/raw/ch06-novel.txt)
+§6.4 the coded text: 1459339 binary digits, the surprises 1459337.6 bits: 1.4 more
+§6.4 against gzip 2.869, xz 2.341, bzip2 2.019 (results/raw/ch06-compressors.txt)
+§6.4 smaller than gzip's file by 1 − 1.978 / 2.869 = 31.1%, than chapter 5's by 56.4%
+§6.4 the tenths: first 2.507, last 1.822 bits a byte; the first costs 0.685 more
+§6.4 the referee without marks: 1465048.3 / 737914 = 1.985 bits a byte; with marks 1.978 (results/raw/ch06-referee.txt)
+§6.5 3 bytes known: learned as it goes 2.172, counted on itself 1.972: 0.200 apart (results/raw/ch06-orders.txt)
+§6.5 4 bytes known: learned as it goes 1.978, counted on itself 1.562: 0.416 apart (results/raw/ch06-orders.txt)
+§6.5 5 bytes known: learned as it goes 1.977, counted on itself 1.277: 0.700 apart (results/raw/ch06-orders.txt)
+§6.5 8 bytes known: learned as it goes 2.261, counted on itself 0.602: 1.659 apart (results/raw/ch06-orders.txt)
+§6.5 8 bytes known: 737914 bytes / 338856 contexts = 2.2 times each on average (results/raw/ch06-orders.txt)
+§6.5 Hindi, 9 bytes known: 1.100 bits a byte × 1106879 / 433989 = 2.806 bits a character
+§6.5 Hindi referees: gzip 1.620, xz 1.217, bzip2 1.056 bits a byte (results/raw/ch06-compressors.txt)
+§6.6 the telegram: 210 binary digits (208.069 bits); chapter 5 294, chapter 4 297, chapter 1's surprises 292.595
+§6.6 294 − 210 = 84 digits fewer than chapter 5; 3.333 a letter
+§6.6 alone, the counts empty: 373 binary digits, against 63 × 8 = 504
+§6.6 the 1 after "TOP ": after a space it came 64 times in 123,085: 33.934 marks, about 34; log₂(65,536 / 34) = 10.913 bits, about 11 (results/raw/ch06-telegram.txt row 37)
+§6.6 the rows after "P ", "OP " and "TOP " never saw a 1: their escapes 22/250 × 8/20 × 5/10 = 0.088 × 0.4 × 0.5 = 0.0176
+§6.6 34 × 0.0176 = 0.6 of a mark (33.934 × 0.0176 = 0.597): below the floor of 1 mark, so 1 mark of 65,536, 16.000 bits (row 36: 16.000 bits)
+§6.7 Rohan's number: 1.972 × 737914 / 8 = 181,896 bytes
+§6.7 the order-3 table: 9093 rows × (3 + 2) + 33587 entries × 5 = 45465 + 167935 = 213400 bytes
+§6.7 together: 181852 + 213400 = 395252 bytes, 4.285 bits a byte (results/raw/ch06-fixed.txt)
+§6.7 learned as it goes at order 3: 200309 bytes, 2.172 bits a byte
+§6.7 even at one byte an entry, nothing for the rows: 181852 + 33587 = 215439 bytes, 2.336 bits a byte
+§6.7 the order-4 table: 33587 × 6 + 83803 × 5 = 620537 bytes; with the text 764599 bytes, more than the novel's 737914
+§6.7 what learning cost at order 4: 1.978 − 1.562 = 0.416 bits a byte, about 182,432 − 144,062 = 38,370 bytes; the table 620,537 bytes
+-- answers --
+§6.4 G6.1: 1.978 bits a byte: below gzip 2.869, xz 2.341 and bzip2 2.019
+§6.5 G6.2: 8 bytes known: 2.261 bits a byte, more than 4 bytes known (1.978)
+§6.6 G6.3: the D of TODAY after " TO": 16.000 bits, finite: the floor of 1 mark in 65,536, so at most 16 bits (results/raw/ch06-telegram.txt)
+§6.7 G6.4: 395252 bytes with the table, about twice the 200309 learned as it goes
+§6.9 6.Y1: F first: 1/2, 1/4, 1/2, 3/5, 2/3, 5/7, 3/4, 7/9; 6.585 bits (seven A first, then F: 6.255)
+§6.9 6.Y2: after T: escape 2/(8 + 2) = 1/5; H 4/10 + 1/5 × 4/16 = 9/20 = 0.450, 1.152 bits; O 1/5 × 2/16 = 1/40, 5.322 bits
+§6.9 6.Y3: the telegram with 2 bytes known 238 binary digits, with 6 219, with 4 210 (results/raw/ch06-yourturn.txt)
+§quiz ch06-1: after 7 ARRIVED SAFELY: FATHER SERIOUS 1/8 × 1/2 = 1/16, 4.000 bits
+§quiz ch06-2: U after Q in the register: 17/20, 0.234 bits
+§quiz ch06-7: the order-4 table and text: 764599 bytes, 8.289 bits a byte

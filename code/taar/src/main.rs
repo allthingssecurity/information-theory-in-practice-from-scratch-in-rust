@@ -15,6 +15,11 @@ const COMMANDS: &[(&str, &str, Run)] = &[
         taar::arith::main,
     ),
     (
+        "ctx",
+        "a context model that learns as it goes, and the coder (chapter 6)",
+        taar::model::main,
+    ),
+    (
         "entropy",
         "the average surprise of a text, in bits a symbol (chapter 2)",
         taar::entropy::main,

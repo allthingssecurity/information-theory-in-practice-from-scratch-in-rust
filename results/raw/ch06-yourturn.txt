@@ -1,0 +1,26 @@
+# command: cargo run -q --release -- ctx --order 2 / --order 6 --capitals --from data/english.txt ch01-the-price-of-a-word/telegram.txt; printf 'GOPAL DADU' | ctx --capitals --from data/english.txt - (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/ch01-the-price-of-a-word/telegram.txt (64 bytes, sha256 7689975c99a9)
+# date: 2026-12-17
+The telegram: 63 bytes, 238 binary digits (237.312 bits by these chances)
+The telegram: 63 bytes, 219 binary digits (217.556 bits by these chances)
+
+read first, at both ends: data/english.txt, 737914 bytes (a and A as one)
+message: the keyboard or a pipe, 10 bytes, contexts of 0 to 4 bytes
+  #  known     letter     seen       of  surprise
+  1  ""        G         10588   737914   6.127 bits
+  2  "G"       O           563    10588   4.238 bits
+  3  "GO"      P             0      563  10.870 bits  new here
+  4  "OP"      A             0      643   8.453 bits  new here
+  5  "PA"      L            33     1029   4.941 bits
+  6  "PAL"     space        10       33   1.909 bits
+  7  "PAL_"    D             1       10   3.769 bits
+  8  "AL_D"    A             1       17   3.842 bits
+  9  "L_DA"    D             0        6  16.000 bits  new here
+ 10  "AD"      U             8     2523   8.272 bits
+new in their longest row: 3 of 10; every letter has a finite surprise
+read back: 10 bytes, the same as the message
+The telegram: 10 bytes, 69 binary digits (68.421 bits by these chances)

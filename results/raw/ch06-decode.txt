@@ -1,0 +1,7 @@
+# command: cargo run -q --release -- ctx --decode lab/out/english.ctx lab/out/english.ctx.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# date: 2026-12-17
+read: lab/out/english.ctx, 182432 bytes: order 4, then 182418 bytes of coded text
+wrote: lab/out/english.ctx.txt, 737914 bytes

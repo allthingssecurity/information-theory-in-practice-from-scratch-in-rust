@@ -1,0 +1,40 @@
+# command: sh code/tools/taar-check.sh; sh code/ch06-a-model-and-a-coder/run.sh (Linux verification, at tag ch06)
+# machine: aarch64, 4 cores, 7 GiB, Ubuntu 26.04 LTS, Linux 7.0.0-28-generic (aarch64)
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# date: 2026-12-17
+# tag: ch06 = 5f4853f "ch06: tag refresh (later fixes, quiz engine)"
+# os: Linux aarch64, kernel 7.0.0-28-generic
+# python: Python 3.14.4
+# referees: gzip 1.14; bzip2, a block-sorting file compressor.  Version 1.0.8, 13-Jul-2019.; xz (XZ Utils) 5.8.3; *** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***
+# timing: measured on one machine with other programs running; a reader's numbers will differ
+
+== sh code/tools/taar-check.sh
+test result: ok. 53 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+taar 0.6.0: builds clean, std only, tests pass (rustc 1.100.1 (20ddd0171 2026-11-25))
+taar-check exit: 0 (5 s)
+
+== sh code/ch06-a-model-and-a-coder/run.sh
+run.sh exit: 1 (78 s)
+
+== results/raw against the tag (header lines starting '# ' left out)
+ 17 files changed, 26 insertions(+), 26 deletions(-)
+-- results/raw/ch06-compressors.txt
+-data/english.txt  gzip -9 -c         264633
++data/english.txt  gzip -9 -c         264512
+-data/hindi.txt    gzip -9 -c         224079
++data/hindi.txt    gzip -9 -c         223918
+-- results/raw/ch06-test.txt
+-test result: ok. 53 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
++test result: ok. 53 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+== rerun: sh code/ch06-a-model-and-a-coder/run.sh with its last gzip check made version-aware (the only failing check: it asked for Apple gzip 487.40.2s 264633 bytes; GNU gzip 1.14 writes 264512)
+ch06: all runs match the book (results/raw/ch06-*.txt)
+run.sh exit: 0 (87 s)
+
+== timed lines on this machine (yours will differ)
+results/raw/ch06-time.txt:# runs: 5 (wall time: the median, and the fastest and slowest)
+results/raw/ch06-time.txt:# wall: median 1.27 s, min 1.20 s, max 1.37 s, 5 runs
+results/raw/ch06-time.txt:# wall: median 1.01 s, min 0.96 s, max 1.07 s, 5 runs

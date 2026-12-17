@@ -1,0 +1,28 @@
+# command: cargo run -q --release -- ctx --orders 12 data/hindi.txt; ctx --order 9 --encode / --decode data/hindi.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# date: 2026-12-17
+learned as it goes: data/hindi.txt, 1106879 bytes
+known  contexts  new in its row      counted on itself  learned as it goes
+    0         1       97 ( 0.0%)   3.586 bits a byte   3.591 bits a byte
+    1        97      479 ( 0.0%)   1.918 bits a byte   1.927 bits a byte
+    2       564      793 ( 0.1%)   1.705 bits a byte   1.716 bits a byte
+    3      1290     2515 ( 0.2%)   1.409 bits a byte   1.429 bits a byte
+    4      3684     6015 ( 0.5%)   1.310 bits a byte   1.348 bits a byte
+    5      9417     8181 ( 0.7%)   1.274 bits a byte   1.326 bits a byte
+    6     17110    15698 ( 1.4%)   1.051 bits a byte   1.147 bits a byte
+    7     31768    31915 ( 2.9%)   0.939 bits a byte   1.108 bits a byte
+    8     61024    37484 ( 3.4%)   0.902 bits a byte   1.130 bits a byte
+    9     94180    45183 ( 4.1%)   0.788 bits a byte   1.100 bits a byte
+   10    131433    68080 ( 6.2%)   0.658 bits a byte   1.101 bits a byte
+   11    184681    79770 ( 7.2%)   0.609 bits a byte   1.148 bits a byte
+   12    245251    85516 ( 7.7%)   0.560 bits a byte   1.191 bits a byte
+Mitali's slip: 1.100 bits a byte at 9 bytes known, the lowest of 0 to 12 (learned as it goes, arithmetic coding, files included), hindi.txt, 1106879 bytes
+
+wrote: lab/out/hindi.ctx, 152171 bytes
+Mitali's slip: 1.100 bits a byte (order-9 model learned as it goes, arithmetic coding, nothing else stored), hindi.txt, 1106879 bytes
+read: lab/out/hindi.ctx, 152171 bytes: order 9, then 152157 bytes of coded text
+wrote: lab/out/hindi.ctx.txt, 1106879 bytes
+# cmp: the two files are the same

@@ -1,0 +1,9 @@
+# command: shasum -a 256 data/english.txt lab/out/english.ctx.txt (in code/; sha256sum on Linux)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+ec5006ab5edb21cf0ee304712665ef03a8a96bc5ef2e8bb70877dca86973d79c  data/english.txt
+ec5006ab5edb21cf0ee304712665ef03a8a96bc5ef2e8bb70877dca86973d79c  lab/out/english.ctx.txt
+# cmp: the two files are the same

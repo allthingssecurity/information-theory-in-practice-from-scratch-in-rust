@@ -1,0 +1,127 @@
+# Chapter 6, "A model and a coder": the tutor's questions.
+# Try it from code/: cargo run -q --release -- quiz ch06
+# Numbers: code/ch06-a-model-and-a-coder/byhand.py --answers, and
+# results/raw/ch06-*.txt.
+
+id: ch06-1
+ask: Two messages, ARRIVED SAFELY and FATHER SERIOUS, and no counts at the
+  start. Seven forms have said ARRIVED SAFELY, and the row keeps one escape
+  part for each kind of message it has seen. The eighth form says FATHER
+  SERIOUS. How many bits does it cost?
+hint: The row has seen 7 forms of 1 kind: it keeps 7 parts for what it has
+  seen and 1 part to escape, 8 in all.
+hint: The escape, 1/8, is shared out as the row below would: both messages
+  alike, half each.
+hint: 1/8 × 1/2 = 1/16.
+answer: 4 bits: the escape is 1/(7 + 1) = 1/8, and half of it goes to
+  FATHER SERIOUS, 1/16; log₂ 16 = 4.
+accept: number 4 ±0.005
+from: code/ch06-a-model-and-a-coder/byhand.py
+skill: I can work out the chance an adaptive model gives a symbol its row has never seen, from the escape.
+
+id: ch06-2
+ask: Chapter 3's register: after Q came U 4 times, and nothing else. With
+  nothing known, the letters were H 4, E 4, U 4, T 2 and O 2 of 16. Blend
+  the two rows: what chance does U get after Q? (three decimals)
+hint: Q's row has seen 4 letters of 1 kind: it keeps 4/5 and escapes 1/5.
+hint: The escape is shared out as the row below says: U has 4/16 there.
+hint: 4/5 + 1/5 × 4/16.
+answer: 0.850: 4/5 + 1/5 × 4/16 = 16/20 + 1/20 = 17/20, 0.234 bits. E,
+  never seen after Q, still gets 1/5 × 4/16 = 1/20.
+accept: number 0.85 ±0.005
+from: code/ch06-a-model-and-a-coder/byhand.py
+skill: I can blend a short row and a long one with the escape, and say what each symbol gets.
+
+id: ch06-3
+ask: taar ctx --encode writes *Pride and Prejudice* in 182,432 bytes and
+  stores no table of counts. How can the decoder read it back? Answer in one
+  line.
+hint: What does the encoder know when it codes byte 1,000?
+hint: The encoder counts a byte only after it has coded it.
+answer: The decoder starts with the same empty counts and counts each byte
+  after reading it, as the encoder did after writing it, so both ends hold
+  the same counts at every step and no table is needed.
+accept: words same count|same way|learns|learn|after reading|after it reads|counts each|counts it|both ends|as it goes|same model
+from: results/raw/ch06-decode.txt
+skill: I can say why a model that learns as it goes needs no table in the file.
+
+id: ch06-4
+ask: Where does taar ctx's 1.978 bits a byte on the novel fall?
+  (a) above gzip, below chapter 5's 4.534
+  (b) below gzip and xz, above bzip2
+  (c) below gzip, xz and bzip2
+hint: gzip -9 gave 2.869 bits a byte, xz -9 2.341, bzip2 -9 2.019.
+hint: Compare 1.978 with 2.019.
+answer: (c): 182,432 bytes, below bzip2's 186,250, xz's 215,932 and gzip's
+  264,633 (Apple gzip 487.40.2, bzip2 1.0.8, xz 5.8.4). On the Hindi text
+  bzip2 stays ahead: 1.056 bits a byte against taar's 1.100.
+accept: choice c
+from: results/raw/ch06-compressors.txt
+
+id: ch06-5
+ask: Learned as it goes on the novel, 4 bytes known gave 1.978 bits a byte.
+  What did 8 bytes known give?
+  (a) less, about 1.5
+  (b) about the same
+  (c) more, about 2.3
+hint: With 8 bytes known, how many contexts are there to fill, and how
+  often was each seen?
+hint: A quarter of the bytes came in a row that had never seen them.
+answer: (c): 2.261 bits a byte. There are 338,856 rows of 8 bytes for a
+  text of 737,914 bytes, each seen about twice on average, and 24.5% of
+  the bytes were new in their row, so they paid the escape.
+accept: choice c
+from: results/raw/ch06-orders.txt
+skill: I can say why a longer context makes the file bigger once its rows are too thin.
+
+id: ch06-6
+ask: Counted on itself, 8 bytes known gives 0.602 bits a byte; learned as
+  it goes, 2.261. Which is the price a decoder could reach, and why? Answer
+  in one line.
+hint: Chapter 3: counts scored on the text they were made from.
+hint: What would the decoder need to be sent to use the 0.602?
+answer: 2.261: counted on itself, every byte was seen by its own counts
+  (overfitting, as in chapter 3), and the decoder would need those counts
+  sent; learned as it goes, each byte is coded before it is counted, like
+  held-out text.
+accept: words learned as it goes|2.261|as it goes|held-out|held out|overfit|before it is counted|coded before
+from: results/raw/ch06-orders.txt
+
+id: ch06-7
+ask: Counted first with 4 bytes known, the novel's text costs about 144,062
+  bytes, and the table of counts the decoder needs costs 620,537. What do
+  the two make together, in bits a byte of the novel's 737,914 bytes?
+  (three decimals)
+hint: Add the two.
+hint: 764,599 bytes × 8.
+hint: 764,599 × 8 / 737,914.
+answer: 8.289 bits a byte: 764,599 bytes, more than the novel itself. The
+  model's size counts as much as the data's: the model that learns as it
+  goes needs no table and writes 182,432 bytes.
+accept: number 8.289 ±0.005
+from: results/raw/ch06-fixed.txt
+skill: I can add the size of a model to the size of the data it codes, and compare two models that way.
+
+id: ch06-8
+ask: The telegram, coded after both ends read the novel first: 210 binary
+  digits. Coded with empty counts, nothing read first: about how many?
+  (a) about 210, the same
+  (b) about 290
+  (c) about 370
+hint: With empty counts, most letters are new in their row.
+hint: 40 of the 63 letters were new in their longest row.
+answer: (c): 373 binary digits. The telegram is too short to learn from:
+  the counts the novel gave are worth 163 digits.
+accept: choice c
+from: results/raw/ch06-telegram-alone.txt
+
+id: ch06-9
+ask: The D of TODAY comes after " TO", where the novel never put a D (it
+  writes to-day). Chapter 3 gave it no finite surprise. What does taar ctx
+  charge for it, in bits?
+hint: Every byte keeps at least 1 mark of the line.
+hint: The line has at most 65,536 marks.
+answer: 16 bits: the most any byte can cost, 1 mark of 65,536. The escape
+  and the floor of 1 mark keep every surprise finite.
+accept: number 16 ±0.01
+from: results/raw/ch06-telegram.txt
