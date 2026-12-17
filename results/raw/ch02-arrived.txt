@@ -1,0 +1,8 @@
+# command: printf 'ARRIVED SAFELY' | cargo run -q --release -- entropy --capitals data/english.txt - (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+Mitali's slip: 4.410 bits a byte (order-0 entropy), english.txt, 737914 bytes
+The message: 14 bytes, 63.514 bits by these chances (4.537 bits a byte)

@@ -8,12 +8,14 @@
 //!
 //! Chapter 1 adds the first measuring module, the surprise meter
 //! (`surprise`), beside the book's texts (`data`) and the offline tutor
-//! (`quiz`). It is learning code: not audited, and not meant for anyone's
-//! real data.
+//! (`quiz`). Chapter 2 averages the surprises into one number for a whole
+//! text, its entropy (`entropy`). It is learning code: not audited, and
+//! not meant for anyone's real data.
 
 #![forbid(unsafe_code)]
 
 pub mod data;
+pub mod entropy;
 pub mod quiz;
 pub mod surprise;
 

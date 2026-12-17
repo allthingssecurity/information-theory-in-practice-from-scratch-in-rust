@@ -1,0 +1,84 @@
+# command: cargo run -q --release -- entropy --capitals data/english.txt ch01-the-price-of-a-word/telegram.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/ch01-the-price-of-a-word/telegram.txt (64 bytes, sha256 7689975c99a9)
+# date: 2026-12-17
+counted: data/english.txt, 737914 bytes (a and A as one), 71 different
+   #     seen  share    surprise  share × surprise  byte
+   1   123079  0.167   2.584 bits       0.431 bits  space
+   2    72582  0.098   3.346 bits       0.329 bits  E
+   3    49335  0.067   3.903 bits       0.261 bits  T
+   4    43825  0.059   4.074 bits       0.242 bits  A
+   5    42025  0.057   4.134 bits       0.235 bits  O
+   6    40097  0.054   4.202 bits       0.228 bits  I
+   7    39650  0.054   4.218 bits       0.227 bits  N
+   8    35632  0.048   4.372 bits       0.211 bits  H
+   9    34943  0.047   4.400 bits       0.208 bits  S
+  10    33978  0.046   4.441 bits       0.204 bits  R
+  11    23183  0.031   4.992 bits       0.157 bits  D
+  12    23004  0.031   5.003 bits       0.156 bits  L
+  13    15786  0.021   5.547 bits       0.119 bits  U
+  14    15378  0.021   5.585 bits       0.116 bits  M
+  15    14529  0.020   5.666 bits       0.112 bits  newline
+  16    14229  0.019   5.697 bits       0.110 bits  C
+  17    13241  0.018   5.800 bits       0.104 bits  Y
+  18    12726  0.017   5.858 bits       0.101 bits  W
+  19    12617  0.017   5.870 bits       0.100 bits  F
+  20    10588  0.014   6.123 bits       0.088 bits  G
+  21     9849  0.013   6.227 bits       0.083 bits  ,
+  22     9491  0.013   6.281 bits       0.081 bits  B
+  23     8709  0.012   6.405 bits       0.076 bits  P
+  24     6453  0.009   6.837 bits       0.060 bits  .
+  25     6006  0.008   6.941 bits       0.056 bits  V
+  26     4591  0.006   7.329 bits       0.046 bits  byte 128
+  27     4591  0.006   7.329 bits       0.046 bits  byte 226
+  28     3357  0.005   7.780 bits       0.035 bits  K
+  29     1919  0.003   8.587 bits       0.022 bits  byte 156
+  30     1887  0.003   8.611 bits       0.022 bits  byte 157
+  31     1704  0.002   8.758 bits       0.020 bits  ;
+  32     1360  0.002   9.084 bits       0.017 bits  -
+  33     1096  0.001   9.395 bits       0.014 bits  _
+  34     1004  0.001   9.522 bits       0.013 bits  X
+  35      970  0.001   9.571 bits       0.013 bits  Z
+  36      919  0.001   9.649 bits       0.012 bits  J
+  37      761  0.001   9.921 bits       0.010 bits  byte 153
+  38      649  0.001  10.151 bits       0.009 bits  Q
+  39      479  0.001  10.589 bits       0.007 bits  ?
+  40      425  0.001  10.762 bits       0.006 bits  !
+  41      279  0.000  11.369 bits       0.004 bits  :
+  42      197  0.000  11.871 bits       0.003 bits  [
+  43      197  0.000  11.871 bits       0.003 bits  ]
+  44       83  0.000  13.118 bits       0.001 bits  1
+  45       69  0.000  13.385 bits       0.001 bits  4
+  46       58  0.000  13.635 bits       0.001 bits  8
+  47       53  0.000  13.765 bits       0.001 bits  9
+  48       43  0.000  14.067 bits       0.001 bits  2
+  49       36  0.000  14.323 bits       0.001 bits  3
+  50       30  0.000  14.586 bits       0.001 bits  (
+  51       30  0.000  14.586 bits       0.001 bits  )
+  52       26  0.000  14.793 bits       0.001 bits  6
+  53       24  0.000  14.908 bits       0.000 bits  byte 152
+  54       23  0.000  14.970 bits       0.000 bits  5
+  55       21  0.000  15.101 bits       0.000 bits  7
+  56       18  0.000  15.323 bits       0.000 bits  *
+  57       18  0.000  15.323 bits       0.000 bits  /
+  58       15  0.000  15.586 bits       0.000 bits  byte 195
+  59       13  0.000  15.793 bits       0.000 bits  0
+  60        8  0.000  16.493 bits       0.000 bits  byte 170
+  61        4  0.000  17.493 bits       0.000 bits  ^
+  62        4  0.000  17.493 bits       0.000 bits  {
+  63        4  0.000  17.493 bits       0.000 bits  }
+  64        4  0.000  17.493 bits       0.000 bits  byte 160
+  65        2  0.000  18.493 bits       0.000 bits  byte 169
+  66        2  0.000  18.493 bits       0.000 bits  byte 183
+  67        2  0.000  18.493 bits       0.000 bits  byte 194
+  68        1  0.000  19.493 bits       0.000 bits  &
+  69        1  0.000  19.493 bits       0.000 bits  byte 147
+  70        1  0.000  19.493 bits       0.000 bits  byte 162
+  71        1  0.000  19.493 bits       0.000 bits  byte 197
+average surprise: 4.410 bits a byte, the 71 rows of share × surprise added
+equally likely: 71 different bytes would be log₂ 71 = 6.150 bits a byte
+Mitali's slip: 4.410 bits a byte (order-0 entropy), english.txt, 737914 bytes
+The telegram: 63 bytes, 292.595 bits by these chances (4.644 bits a byte)

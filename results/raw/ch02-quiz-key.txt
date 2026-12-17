@@ -1,0 +1,55 @@
+# command: cargo run -q --release -- quiz ch02 --key (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/quiz/ch02.txt (6145 bytes, sha256 aa56ee4fbd00)
+# date: 2026-12-17
+**ch02-1.** At the chai stall one morning, 6 cups are cutting chai at ₹10 and 2 are a special at ₹30. What is the average price of a cup, worked by shares?
+
+₹15 a cup: 3/4 × ₹10 + 1/4 × ₹30 = ₹7.50 + ₹7.50 = ₹15, the same as the till's ₹120 for 8 cups.
+
+**ch02-2.** Another day, 16 forms on the spike: 8 ARRIVED SAFELY, 4 MANY HAPPY RETURNS OF THE DAY, 2 SEND MONEY, 1 FATHER SERIOUS and 1 RESULT DECLARED FIRST DIVISION. What is the average surprise of a form, in bits?
+
+1.875 bits a form: 1/2 × 1 + 1/4 × 2 + 1/8 × 3 + 1/16 × 4 + 1/16 × 4 = 15/8 = 1.875. That average is the entropy of the day's forms.
+
+**ch02-3.** A list holds 4 messages, all equally likely. What is the entropy, the average surprise of a message, in bits?
+
+2 bits: every message is one in 4, worth 2 bits, so the average is 2; equally likely choices give log₂ 4 = 2.
+
+**ch02-4.** The novel has 96 different bytes. If they were equally likely, a byte would carry log₂ 96 = 6.585 bits. What does taar's entropy meter give for the novel as it is?
+  (a) more than 6.585 bits a byte
+  (b) exactly 6.585 bits a byte
+  (c) less than 6.585 bits a byte
+
+(c): 4.529 bits a byte. The bytes are far from equally likely (the space is one byte in six), and an uneven spread averages less than the even one.
+
+**ch02-5.** Counted character by character, English's Pride and Prejudice gives 4.475 bits a character. What does Premchand's Hindi novel give?
+  (a) more bits a character than English
+  (b) about the same
+  (c) fewer bits a character than English
+
+(a): 4.893 bits a character, 0.418 more than English. Per byte it is the other way round (1.919 against 4.419), because each Devanagari character takes 3 bytes.
+
+**ch02-6.** gzip -9 squeezes the novel. Will its output, in bits a byte of the novel, be above the order-0 entropy of 4.529, near it, or below it?
+  (a) above 4.529
+  (b) near 4.529
+  (c) below 4.529
+
+(c): 2.869 bits a byte (Apple gzip; another gzip gives a slightly different size). Letters lean on the ones before them, and gzip uses that; a count of single letters cannot.
+
+**ch02-7.** Why is a day on which all 20 forms say ARRIVED SAFELY worth 0 bits a form? Answer in one line.
+
+Its share is 20/20 = 1, so it is certain: every form was expected, tells nothing, and the average of 0-bit surprises is 0.
+
+**ch02-8.** Why does a Hindi letter take about 2.55 bytes in the file, and an English letter about 1? Answer in one line.
+
+UTF-8 stores each Devanagari character in three bytes (224, then 164 or 165, then one more) and each English letter in one; spaces and punctuation take one, so Hindi averages 2.550 bytes a character.
+
+**ch02-9.** Rohan averages the surprises of the telegram's 21 different letters, each once. Why does that give too many bits? Answer in one line.
+
+It weighs the rare figure 5 (once in 63) as much as the space (11 times), so rare, costly letters count too much: 358.1 bits against the meter's 292.595. Weigh each surprise by its share.
+
+**ch02-10.** The Hindi novel's characters average 1.919 bits a byte, and it has 2.550 bytes a character. How many bits a character is that? (three decimals)
+
+4.893 bits a character: bits a character = bits a byte × bytes a character, and 1.919 × 2.550 = 4.893 (taar prints the same).
+

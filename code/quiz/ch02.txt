@@ -1,0 +1,130 @@
+# Chapter 2, "Average surprise": the tutor's questions.
+# Try it from code/: cargo run -q --release -- quiz ch02
+# Numbers: code/ch02-average-surprise/byhand.py --answers, and
+# results/raw/ch02-*.txt.
+
+id: ch02-1
+ask: At the chai stall one morning, 6 cups are cutting chai at ₹10 and 2 are
+  a special at ₹30. What is the average price of a cup, worked by shares?
+hint: First each kind's share of the 8 cups, as a fraction.
+hint: 6 of 8 is 3/4 and 2 of 8 is 1/4.
+hint: 3/4 × 10 + 1/4 × 30.
+answer: ₹15 a cup: 3/4 × ₹10 + 1/4 × ₹30 = ₹7.50 + ₹7.50 = ₹15, the
+  same as the till's ₹120 for 8 cups.
+accept: number 15 ±0.01
+from: code/ch02-average-surprise/byhand.py
+skill: I can work out a weighted average by shares, in rupees first.
+
+id: ch02-2
+ask: Another day, 16 forms on the spike: 8 ARRIVED SAFELY, 4 MANY HAPPY
+  RETURNS OF THE DAY, 2 SEND MONEY, 1 FATHER SERIOUS and 1 RESULT DECLARED
+  FIRST DIVISION. What is the average surprise of a form, in bits?
+hint: Each message's surprise is a whole number of halvings: 1, 2, 3, 4
+  and 4 bits.
+hint: Weigh each surprise by its share: 1/2, 1/4, 1/8, 1/16 and 1/16.
+hint: 1/2 + 1/2 + 3/8 + 1/4 + 1/4.
+answer: 1.875 bits a form: 1/2 × 1 + 1/4 × 2 + 1/8 × 3 + 1/16 × 4 + 1/16 ×
+  4 = 15/8 = 1.875. That average is the entropy of the day's forms.
+accept: number 1.875 ±0.005
+from: code/ch02-average-surprise/byhand.py
+skill: I can compute an average surprise (an entropy) from a table of shares, step by step.
+
+id: ch02-3
+ask: A list holds 4 messages, all equally likely. What is the entropy, the
+  average surprise of a message, in bits?
+hint: Each message's share is 1/4, so each surprise is the same.
+hint: How many halvings take 4 to 1?
+answer: 2 bits: every message is one in 4, worth 2 bits, so the average is
+  2; equally likely choices give log₂ 4 = 2.
+accept: number 2 ±0.005
+from: code/ch02-average-surprise/byhand.py
+
+id: ch02-4
+ask: The novel has 96 different bytes. If they were equally likely, a byte
+  would carry log₂ 96 = 6.585 bits. What does taar's entropy meter give for
+  the novel as it is?
+  (a) more than 6.585 bits a byte
+  (b) exactly 6.585 bits a byte
+  (c) less than 6.585 bits a byte
+hint: Are the space and e as common as the byte that comes only once?
+hint: The even spread is the one that costs most.
+answer: (c): 4.529 bits a byte. The bytes are far from equally likely
+  (the space is one byte in six), and an uneven spread averages less than
+  the even one.
+accept: choice c
+from: results/raw/ch02-novel.txt
+skill: I can say why the most even spread costs the most bits, and the predictable message the fewest.
+
+id: ch02-5
+ask: Counted character by character, English's Pride and Prejudice gives
+  4.475 bits a character. What does Premchand's Hindi novel give?
+  (a) more bits a character than English
+  (b) about the same
+  (c) fewer bits a character than English
+hint: Count the different characters each novel uses: 91 for English.
+hint: The Hindi novel uses 122 different characters.
+answer: (a): 4.893 bits a character, 0.418 more than English. Per byte it
+  is the other way round (1.919 against 4.419), because each Devanagari
+  character takes 3 bytes.
+accept: choice a
+from: results/raw/ch02-hindi-chars.txt
+
+id: ch02-6
+ask: gzip -9 squeezes the novel. Will its output, in bits a byte of the
+  novel, be above the order-0 entropy of 4.529, near it, or below it?
+  (a) above 4.529
+  (b) near 4.529
+  (c) below 4.529
+hint: The order-0 count treats every byte as a separate pick.
+hint: In the Hindi file, a 224 is always followed by a 164 or a 165.
+answer: (c): 2.869 bits a byte (Apple gzip; another gzip gives a slightly
+  different size). Letters lean on the ones before them, and gzip uses
+  that; a count of single letters cannot.
+accept: choice c
+from: results/raw/ch02-compressors.txt
+skill: I can say what an order-0 count leaves out: what the letters before already tell.
+
+id: ch02-7
+ask: Why is a day on which all 20 forms say ARRIVED SAFELY worth 0 bits a
+  form? Answer in one line.
+hint: What is the share of ARRIVED SAFELY on that day?
+hint: How many halvings take 1 down to 1?
+answer: Its share is 20/20 = 1, so it is certain: every form was expected,
+  tells nothing, and the average of 0-bit surprises is 0.
+accept: words certain|expected|no surprise|nothing new|share is 1|chance is 1|20/20|predictable|knew|always the same|every form the same
+from: code/ch02-average-surprise/byhand.py
+
+id: ch02-8
+ask: Why does a Hindi letter take about 2.55 bytes in the file, and an
+  English letter about 1? Answer in one line.
+hint: Look at how UTF-8 stores त, the first letter of तार.
+hint: An English letter fits in one byte below 128.
+answer: UTF-8 stores each Devanagari character in three bytes (224, then
+  164 or 165, then one more) and each English letter in one; spaces and
+  punctuation take one, so Hindi averages 2.550 bytes a character.
+accept: words three bytes|3 bytes|utf-8|utf8|224
+from: results/raw/ch02-hindi-chars.txt
+skill: I can tell bits a byte from bits a character, and convert between them.
+
+id: ch02-9
+ask: Rohan averages the surprises of the telegram's 21 different letters,
+  each once. Why does that give too many bits? Answer in one line.
+hint: How often does the figure 5 come in the telegram, and how often the
+  space?
+hint: A fair average gives each surprise the weight of its share.
+answer: It weighs the rare figure 5 (once in 63) as much as the space (11
+  times), so rare, costly letters count too much: 358.1 bits against the
+  meter's 292.595. Weigh each surprise by its share.
+accept: words share|weigh|weight|often|common|rare|frequen|how many times|count
+from: code/ch02-average-surprise/byhand.py
+
+id: ch02-10
+ask: The Hindi novel's characters average 1.919 bits a byte, and it has
+  2.550 bytes a character. How many bits a character is that? (three
+  decimals)
+hint: A character is 2.550 bytes, so its bits are 2.550 times a byte's.
+hint: 1.919 × 2.550.
+answer: 4.893 bits a character: bits a character = bits a byte × bytes a
+  character, and 1.919 × 2.550 = 4.893 (taar prints the same).
+accept: number 4.893 ±0.005
+from: results/raw/ch02-hindi-chars.txt

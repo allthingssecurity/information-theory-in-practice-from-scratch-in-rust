@@ -1,0 +1,12 @@
+# command: python3 ch02-average-surprise/referee.py [--capitals | --chars] FILE (in code/; Python 3.15.2)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# date: 2026-12-17
+python3: data/english.txt, bytes, 737914 bytes, 96 different: 4.529 bits a byte
+python3: data/english.txt, capitals, 737914 bytes, 71 different: 4.410 bits a byte
+python3: data/english.txt, chars, 728714 characters, 91 different: 4.475 bits a character
+python3: data/hindi.txt, bytes, 1106879 bytes, 97 different: 3.586 bits a byte
+python3: data/hindi.txt, chars, 433989 characters, 122 different: 4.893 bits a character

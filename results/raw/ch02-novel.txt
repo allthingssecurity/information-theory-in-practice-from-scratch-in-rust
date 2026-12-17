@@ -1,0 +1,107 @@
+# command: cargo run -q --release -- entropy data/english.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+counted: data/english.txt, 737914 bytes, 96 different
+   #     seen  share    surprise  share × surprise  byte
+   1   123079  0.167   2.584 bits       0.431 bits  space
+   2    71757  0.097   3.362 bits       0.327 bits  e
+   3    48426  0.066   3.930 bits       0.258 bits  t
+   4    43211  0.059   4.094 bits       0.240 bits  a
+   5    41817  0.057   4.141 bits       0.235 bits  o
+   6    39381  0.053   4.228 bits       0.226 bits  n
+   7    37165  0.050   4.311 bits       0.217 bits  i
+   8    34837  0.047   4.405 bits       0.208 bits  h
+   9    34393  0.047   4.423 bits       0.206 bits  s
+  10    33801  0.046   4.448 bits       0.204 bits  r
+  11    22597  0.031   5.029 bits       0.154 bits  d
+  12    22161  0.030   5.057 bits       0.152 bits  l
+  13    15755  0.021   5.550 bits       0.118 bits  u
+  14    14529  0.020   5.666 bits       0.112 bits  newline
+  15    13594  0.018   5.762 bits       0.106 bits  m
+  16    13477  0.018   5.775 bits       0.105 bits  c
+  17    12897  0.017   5.838 bits       0.102 bits  y
+  18    12457  0.017   5.888 bits       0.099 bits  f
+  19    12062  0.016   5.935 bits       0.097 bits  w
+  20    10361  0.014   6.154 bits       0.086 bits  g
+  21     9849  0.013   6.227 bits       0.083 bits  ,
+  22     8444  0.011   6.449 bits       0.074 bits  p
+  23     8377  0.011   6.461 bits       0.073 bits  b
+  24     6453  0.009   6.837 bits       0.060 bits  .
+  25     5940  0.008   6.957 bits       0.056 bits  v
+  26     4591  0.006   7.329 bits       0.046 bits  byte 128
+  27     4591  0.006   7.329 bits       0.046 bits  byte 226
+  28     3256  0.004   7.824 bits       0.035 bits  k
+  29     2932  0.004   7.975 bits       0.032 bits  I
+  30     1919  0.003   8.587 bits       0.022 bits  byte 156
+  31     1887  0.003   8.611 bits       0.022 bits  byte 157
+  32     1784  0.002   8.692 bits       0.021 bits  M
+  33     1704  0.002   8.758 bits       0.020 bits  ;
+  34     1360  0.002   9.084 bits       0.017 bits  -
+  35     1114  0.002   9.372 bits       0.014 bits  B
+  36     1096  0.001   9.395 bits       0.014 bits  _
+  37      969  0.001   9.573 bits       0.013 bits  z
+  38      909  0.001   9.665 bits       0.012 bits  T
+  39      888  0.001   9.699 bits       0.012 bits  x
+  40      843  0.001   9.774 bits       0.011 bits  L
+  41      825  0.001   9.805 bits       0.011 bits  E
+  42      795  0.001   9.858 bits       0.011 bits  H
+  43      761  0.001   9.921 bits       0.010 bits  byte 153
+  44      752  0.001   9.939 bits       0.010 bits  C
+  45      664  0.001  10.118 bits       0.009 bits  W
+  46      649  0.001  10.151 bits       0.009 bits  q
+  47      614  0.001  10.231 bits       0.009 bits  A
+  48      586  0.001  10.298 bits       0.008 bits  D
+  49      581  0.001  10.311 bits       0.008 bits  j
+  50      550  0.001  10.390 bits       0.008 bits  S
+  51      479  0.001  10.589 bits       0.007 bits  ?
+  52      425  0.001  10.762 bits       0.006 bits  !
+  53      344  0.000  11.067 bits       0.005 bits  Y
+  54      338  0.000  11.092 bits       0.005 bits  J
+  55      279  0.000  11.369 bits       0.004 bits  :
+  56      269  0.000  11.422 bits       0.004 bits  N
+  57      265  0.000  11.443 bits       0.004 bits  P
+  58      227  0.000  11.667 bits       0.004 bits  G
+  59      208  0.000  11.793 bits       0.003 bits  O
+  60      197  0.000  11.871 bits       0.003 bits  [
+  61      197  0.000  11.871 bits       0.003 bits  ]
+  62      177  0.000  12.025 bits       0.003 bits  R
+  63      160  0.000  12.171 bits       0.003 bits  F
+  64      116  0.000  12.635 bits       0.002 bits  X
+  65      101  0.000  12.835 bits       0.002 bits  K
+  66       83  0.000  13.118 bits       0.001 bits  1
+  67       69  0.000  13.385 bits       0.001 bits  4
+  68       66  0.000  13.449 bits       0.001 bits  V
+  69       58  0.000  13.635 bits       0.001 bits  8
+  70       53  0.000  13.765 bits       0.001 bits  9
+  71       43  0.000  14.067 bits       0.001 bits  2
+  72       36  0.000  14.323 bits       0.001 bits  3
+  73       31  0.000  14.539 bits       0.001 bits  U
+  74       30  0.000  14.586 bits       0.001 bits  (
+  75       30  0.000  14.586 bits       0.001 bits  )
+  76       26  0.000  14.793 bits       0.001 bits  6
+  77       24  0.000  14.908 bits       0.000 bits  byte 152
+  78       23  0.000  14.970 bits       0.000 bits  5
+  79       21  0.000  15.101 bits       0.000 bits  7
+  80       18  0.000  15.323 bits       0.000 bits  *
+  81       18  0.000  15.323 bits       0.000 bits  /
+  82       15  0.000  15.586 bits       0.000 bits  byte 195
+  83       13  0.000  15.793 bits       0.000 bits  0
+  84        8  0.000  16.493 bits       0.000 bits  byte 170
+  85        4  0.000  17.493 bits       0.000 bits  ^
+  86        4  0.000  17.493 bits       0.000 bits  {
+  87        4  0.000  17.493 bits       0.000 bits  }
+  88        4  0.000  17.493 bits       0.000 bits  byte 160
+  89        2  0.000  18.493 bits       0.000 bits  byte 169
+  90        2  0.000  18.493 bits       0.000 bits  byte 183
+  91        2  0.000  18.493 bits       0.000 bits  byte 194
+  92        1  0.000  19.493 bits       0.000 bits  &
+  93        1  0.000  19.493 bits       0.000 bits  Z
+  94        1  0.000  19.493 bits       0.000 bits  byte 147
+  95        1  0.000  19.493 bits       0.000 bits  byte 162
+  96        1  0.000  19.493 bits       0.000 bits  byte 197
+average surprise: 4.529 bits a byte, the 96 rows of share × surprise added
+equally likely: 96 different bytes would be log₂ 96 = 6.585 bits a byte
+Mitali's slip: 4.529 bits a byte (order-0 entropy), english.txt, 737914 bytes

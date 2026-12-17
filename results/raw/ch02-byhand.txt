@@ -1,0 +1,70 @@
+# command: python3 code/ch02-average-surprise/byhand.py --answers (Python 3.15.2)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# date: 2026-12-17
+§2 chapter 1's totals: the telegram 292.595 bits in 63 bytes; the greeting 126.438 bits in 29 bytes (results/raw/ch02-wall.txt)
+§2 the novels: Hindi 1,106,879 bytes, English 737,914 bytes: 1.500 times as many
+§2.1 four cups: 3 × ₹10.00 + 1 × ₹20.00 = ₹50.00; ₹50.00 / 4 = ₹12.50 a cup
+§2.1 the board's two prices: (₹10.00 + ₹20.00) / 2 = ₹15.00; 4 × ₹15.00 = ₹60.00, ₹10.00 more than the till
+§2.1 by shares: 3/4 × ₹10.00 + 1/4 × ₹20.00 = ₹7.50 + ₹5.00 = ₹12.50
+§2.2 16 forms, ARRIVED SAFELY: share 1/2, surprise 1 bit, 1/2 × 1 = 1/2 bits
+§2.2 16 forms, MANY HAPPY RETURNS OF THE DAY: share 1/4, surprise 2 bits, 1/4 × 2 = 1/2 bits
+§2.2 16 forms, SEND MONEY: share 1/8, surprise 3 bits, 1/8 × 3 = 3/8 bits
+§2.2 16 forms, FATHER SERIOUS: share 1/16, surprise 4 bits, 1/16 × 4 = 1/4 bits
+§2.2 16 forms, RESULT DECLARED FIRST DIVISION: share 1/16, surprise 4 bits, 1/16 × 4 = 1/4 bits
+§2.2 added: 1/2 + 1/2 + 3/8 + 1/4 + 1/4 = 15/8 = 1.875 bits a form
+§2.2 20 forms, ARRIVED SAFELY: 12/20 = 0.600 × 0.737 = 0.442 bits
+§2.2 20 forms, MANY HAPPY RETURNS OF THE DAY: 4/20 = 0.200 × 2.322 = 0.464 bits
+§2.2 20 forms, SEND MONEY: 2/20 = 0.100 × 3.322 = 0.332 bits
+§2.2 20 forms, FATHER SERIOUS: 1/20 = 0.050 × 4.322 = 0.216 bits
+§2.2 20 forms, RESULT DECLARED FIRST DIVISION: 1/20 = 0.050 × 4.322 = 0.216 bits
+§2.2 added: 1.671 bits a form (the rounded rows add to 1.670)
+§2.3 all 20 forms ARRIVED SAFELY: 20/20 × log₂ 1 = 1 × 0 = 0 bits a form
+§2.3 two messages, 1/2 and 1/2: 1/2 × 1.000 + 1/2 × 1.000 = 0.500 + 0.500 = 1.000 bits
+§2.3 two messages, 3/4 and 1/4: 3/4 × 0.415 + 1/4 × 2.000 = 0.311 + 0.500 = 0.811 bits
+§2.3 two messages, 7/8 and 1/8: 7/8 × 0.193 + 1/8 × 3.000 = 0.169 + 0.375 = 0.544 bits
+§2.3 two messages, 15/16 and 1/16: 15/16 × 0.093 + 1/16 × 4.000 = 0.087 + 0.250 = 0.337 bits
+§2.3 two messages, 1 and 0: 0 bits; 1/4 and 3/4: 0.811 bits, the same as 3/4 and 1/4
+§2.3 five messages: the spike 1.671 bits; all five equally likely, 4 forms each: log₂ 5 = 2.322 bits
+§2.3 20 different messages, one form each: log₂ 20 = 4.322 bits
+§2.4 Rohan: the 21 different letters' surprises added: 119.368 bits; / 21 = 5.684 bits a letter
+§2.4 × 63 letters = 358.1 bits; the meter added 292.595: 65.5 bits too many
+§2.4 in Rohan's average the figure 5 and the space each weigh 1/21; in the telegram the 5 is 1 letter of 63, the spaces 11 of 63
+§2.4 by the telegram's own shares: 292.595 / 63 = 4.644 bits a letter
+§2.4 the spike by taar: 1.671 bits a message (results/raw/ch02-spike.txt)
+§2.4 96 different bytes, equally likely: log₂ 96 = 6.585; 2^6 = 64 < 96 < 128 = 2^7
+§2.4 space: 123079 / 737914 = 0.167; surprise 2.584; 0.167 × 2.584 = 0.431 bits (results/raw/ch02-novel.txt)
+§2.4 8 − 6.585 = 1.415; 6.585 − 4.529 = 2.056 bits a byte
+§2.4 the novel: 4.529 × 737,914 = 3,341,903 bits = 417,738 bytes' worth, against 737,914 bytes of room (56.6%)
+§2.5 the telegram: 292.595 / 63 = 4.644 bits a byte; the novel, a and A as one: 4.410 (results/raw/ch02-capitals.txt)
+§2.5 the two figures: 13.118 + 14.970 = 28.088 bits
+§2.5 without them: (292.595 − 28.088) / 61 = 264.507 / 61 = 4.336 bits a letter
+§2.5 a and A apart: 4.529 − 4.410 = 0.119 bits a byte
+§2.5 the spike: 1.671 bits a form; ARRIVED SAFELY letter by letter: 63.514 bits (results/raw/ch02-arrived.txt)
+§2.6 तार: त 224 164 164, ा 224 164 190, र 224 164 176: 3 characters, 3 × 3 = 9 bytes; TAAR: 84 65 65 82, 4 bytes
+§2.6 Hindi: 1,106,879 / 433,989 = 2.550 bytes a character; English: 737,914 / 728,714 = 1.013
+§2.6 bytes a letter, Hindi against English: 2.550 / 1.013 = 2.52
+§2.6 bits a character: Hindi 4.893, English 4.475: Hindi 0.418 more
+§2.6 bits a byte from characters: Hindi 4.893 × 433,989 / 1,106,879 = 1.919; English 4.475 × 728,714 / 737,914 = 4.419
+§2.6 the same: 4.893 / 2.550 = 1.919 bits a byte
+§2.7 Hindi byte by byte: 3.586 bits a byte × 2.550 bytes a character = 9.147 bits a character, against 4.893 counted by characters
+§2.7 byte 224: 335,977 of 1,106,879 = 0.304; surprise log₂(1106879 / 335977) = 1.720 bits (results/raw/ch02-hindi-bytes.txt)
+§2.7 gzip -9: 264,633 bytes × 8 = 2,117,064 binary digits; / 737,914 = 2.869 bits a byte (results/raw/ch02-compressors.txt)
+§2.7 bzip2 -9: 186,250 bytes × 8 = 1,490,000 binary digits; / 737,914 = 2.019 bits a byte (results/raw/ch02-compressors.txt)
+§2.7 xz -9: 215,932 bytes × 8 = 1,727,456 binary digits; / 737,914 = 2.341 bits a byte (results/raw/ch02-compressors.txt)
+§2.7 gzip -9 on hindi.txt: 224,079 × 8 / 1,106,879 = 1.620 bits a byte
+§2.8 bits a character = bits a byte × bytes a character: 1.919 × 2.550 = 4.893
+§2.8 256 bytes, every one the same chance: log₂ 256 = 8.000 bits a byte
+-- answers --
+§2.4 G2.1: below 6.585: 4.529 bits a byte (results/raw/ch02-novel.txt)
+§2.5 G2.2: above: 4.644 against 4.410; without the figures 4.336
+§2.6 G2.3: above: Hindi 4.893, English 4.475 bits a character
+§2.7 G2.4: below: gzip -9 2.869 bits a byte against 4.529
+§2.9 2.Y1: 4, 2 and 2 of 8 forms: 1/2 × 1 + 1/4 × 2 + 1/4 × 2 = 1.5 bits a form; all 8 the same: 0; 8 different: log₂ 8 = 3
+§2.9 2.Y2: 6 cups at ₹10.00, 3 at ₹20.00, 1 at ₹40.00: 0.6 × 10 + 0.3 × 20 + 0.1 × 40 = 6 + 6 + 4 = ₹16.00; (6 × 10 + 3 × 20 + 1 × 40) / 10 = ₹16.00; the board's plain average (₹10.00 + ₹20.00 + ₹40.00) / 3 = ₹23.33
+§2.9 2.Y3: तार by the Hindi novel's character shares: 13.622 bits for 3 characters, 4.541 a character, 1.514 a byte (results/raw/ch02-taar-word.txt)
+§quiz ch02-1: 6 at ₹10.00, 2 at ₹30.00: 3/4 × 10 + 1/4 × 30 = ₹15.00 a cup; the till (6 × 10 + 2 × 30) / 8 = ₹120.00 / 8 = ₹15.00
+§quiz ch02-2: the 16-form spike: 1.875 bits a form
+§quiz ch02-3: 4 equally likely messages: log₂ 4 = 2.000 bits; 1/4 × 2 × 4 = 2.0
+§quiz ch02-10: 1.919 × 2.550 = 4.893 bits a character
