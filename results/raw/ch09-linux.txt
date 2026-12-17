@@ -1,0 +1,149 @@
+# command: sh code/tools/taar-check.sh; sh code/ch09-a-small-network-that-guesses/run.sh (Linux verification, at tag ch09)
+# machine: aarch64, 4 cores, 7 GiB, Ubuntu 26.04 LTS, Linux 7.0.0-28-generic (aarch64)
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# date: 2026-12-17
+# tag: ch09 = 4cb53b9 "ch09: tag refresh (later fixes, quiz engine)"
+# os: Linux aarch64, kernel 7.0.0-28-generic
+# python: Python 3.14.4
+# referees: gzip 1.14; bzip2, a block-sorting file compressor.  Version 1.0.8, 13-Jul-2019.; xz (XZ Utils) 5.8.3; *** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***
+# timing: measured on one machine with other programs running; a reader's numbers will differ
+
+== sh code/tools/taar-check.sh
+test result: ok. 73 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+taar 0.9.0: builds clean, std only, tests pass (rustc 1.100.1 (20ddd0171 2026-11-25))
+taar-check exit: 0 (5 s)
+
+== sh code/ch09-a-small-network-that-guesses/run.sh
+ch09: all runs match the book (results/raw/ch09-*.txt)
+run.sh exit: 0 (700 s)
+
+== results/raw against the tag (header lines starting '# ' left out)
+ 13 files changed, 68 insertions(+), 68 deletions(-)
+-- results/raw/ch09-english.txt
+-   6000      2.31   2.058 bits a byte  2.144 bits a byte    0.30
+-  12000      4.63   1.858 bits a byte  1.999 bits a byte    0.59
+-  18000      6.94   1.775 bits a byte  1.957 bits a byte    0.89
+-  24000      9.25   1.716 bits a byte  1.922 bits a byte    1.20
+-  30000     11.56   1.658 bits a byte  1.899 bits a byte    1.51
+-  36000     13.88   1.616 bits a byte  1.880 bits a byte    1.81
+-  42000     16.19   1.582 bits a byte  1.858 bits a byte    2.12
+-  48000     18.50   1.551 bits a byte  1.848 bits a byte    2.42
+-  54000     20.82   1.523 bits a byte  1.836 bits a byte    2.71
+-  60000     23.13   1.505 bits a byte  1.825 bits a byte    3.01
++   6000      2.31   2.058 bits a byte  2.144 bits a byte    0.35
++  12000      4.63   1.858 bits a byte  1.999 bits a byte    0.68
++  18000      6.94   1.775 bits a byte  1.957 bits a byte    1.01
++  24000      9.25   1.716 bits a byte  1.922 bits a byte    1.33
++  30000     11.56   1.658 bits a byte  1.899 bits a byte    1.67
++  36000     13.88   1.616 bits a byte  1.880 bits a byte    2.06
++  42000     16.19   1.582 bits a byte  1.858 bits a byte    2.39
++  48000     18.50   1.551 bits a byte  1.848 bits a byte    2.72
++  54000     20.82   1.523 bits a byte  1.836 bits a byte    3.05
++  60000     23.13   1.505 bits a byte  1.825 bits a byte    3.37
+-speed: 2.9 minutes of steps, 87627 examples a second, 86 GFLOP/s on 4 threads (yours will differ)
++speed: 3.3 minutes of steps, 78281 examples a second, 77 GFLOP/s on 4 threads (yours will differ)
+-- results/raw/ch09-hindi.txt
+-   4000      1.03   1.197 bits a byte  1.223 bits a byte    0.29
+-   8000      2.06   1.076 bits a byte  1.121 bits a byte    0.56
+-  12000      3.08   1.013 bits a byte  1.079 bits a byte    0.83
+-  16000      4.11   0.995 bits a byte  1.077 bits a byte    1.09
+-  20000      5.14   0.940 bits a byte  1.038 bits a byte    1.36
+-  24000      6.17   0.906 bits a byte  1.017 bits a byte    1.62
+-  28000      7.20   0.879 bits a byte  1.001 bits a byte    1.89
+-  32000      8.22   0.862 bits a byte  0.993 bits a byte    2.16
+-  36000      9.25   0.842 bits a byte  0.982 bits a byte    2.43
+-  40000     10.28   0.833 bits a byte  0.975 bits a byte    2.70
++   4000      1.03   1.197 bits a byte  1.223 bits a byte    0.27
++   8000      2.06   1.076 bits a byte  1.121 bits a byte    0.53
++  12000      3.08   1.013 bits a byte  1.079 bits a byte    0.78
++  16000      4.11   0.995 bits a byte  1.077 bits a byte    1.04
++  20000      5.14   0.940 bits a byte  1.038 bits a byte    1.30
++  24000      6.17   0.906 bits a byte  1.017 bits a byte    1.57
++  28000      7.20   0.879 bits a byte  1.001 bits a byte    1.83
++  32000      8.22   0.862 bits a byte  0.993 bits a byte    2.09
++  36000      9.25   0.842 bits a byte  0.982 bits a byte    2.35
++  40000     10.28   0.833 bits a byte  0.975 bits a byte    2.61
+-speed: 2.5 minutes of steps, 67628 examples a second, 80 GFLOP/s on 4 threads (yours will differ)
++speed: 2.4 minutes of steps, 70208 examples a second, 83 GFLOP/s on 4 threads (yours will differ)
+-- results/raw/ch09-telegram.txt
+-   2000      0.77   2.436 bits a byte  2.478 bits a byte    0.11
+-   4000      1.54   2.134 bits a byte  2.197 bits a byte    0.22
+-   6000      2.31   2.003 bits a byte  2.096 bits a byte    0.33
+-   8000      3.08   1.924 bits a byte  2.029 bits a byte    0.44
+-  10000      3.85   1.830 bits a byte  1.951 bits a byte    0.55
+-  12000      4.63   1.790 bits a byte  1.925 bits a byte    0.66
+-  14000      5.40   1.757 bits a byte  1.901 bits a byte    0.77
+-  16000      6.17   1.722 bits a byte  1.876 bits a byte    0.89
+-  18000      6.94   1.691 bits a byte  1.852 bits a byte    1.00
+-  20000      7.71   1.675 bits a byte  1.839 bits a byte    1.11
++   2000      0.77   2.436 bits a byte  2.478 bits a byte    0.13
++   4000      1.54   2.134 bits a byte  2.197 bits a byte    0.24
++   6000      2.31   2.003 bits a byte  2.096 bits a byte    0.36
++   8000      3.08   1.924 bits a byte  2.029 bits a byte    0.47
++  10000      3.85   1.830 bits a byte  1.951 bits a byte    0.58
++  12000      4.63   1.790 bits a byte  1.925 bits a byte    0.69
++  14000      5.40   1.757 bits a byte  1.901 bits a byte    0.80
++  16000      6.17   1.722 bits a byte  1.876 bits a byte    0.91
++  18000      6.94   1.691 bits a byte  1.852 bits a byte    1.02
++  20000      7.71   1.675 bits a byte  1.839 bits a byte    1.13
+-speed: 1.0 minutes of steps, 84253 examples a second, 83 GFLOP/s on 4 threads (yours will differ)
++speed: 1.0 minutes of steps, 82473 examples a second, 81 GFLOP/s on 4 threads (yours will differ)
+-- results/raw/ch09-test.txt
+-test result: ok. 73 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
++test result: ok. 73 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+-- results/raw/ch09-window.txt
+-  12000      4.63   1.872 bits a byte  2.063 bits a byte    0.77
+-  18000      6.94   1.773 bits a byte  2.027 bits a byte    1.15
+-  24000      9.25   1.689 bits a byte  2.005 bits a byte    1.54
+-  30000     11.56   1.635 bits a byte  1.996 bits a byte    1.93
+-  36000     13.88   1.584 bits a byte  1.988 bits a byte    2.32
+-  42000     16.19   1.541 bits a byte  1.981 bits a byte    2.72
+-  48000     18.50   1.502 bits a byte  1.975 bits a byte    3.12
+-  54000     20.82   1.466 bits a byte  1.969 bits a byte    3.51
+-  60000     23.13   1.445 bits a byte  1.961 bits a byte    3.90
++  12000      4.63   1.872 bits a byte  2.063 bits a byte    0.76
++  18000      6.94   1.773 bits a byte  2.027 bits a byte    1.13
++  24000      9.25   1.689 bits a byte  2.005 bits a byte    1.49
++  30000     11.56   1.635 bits a byte  1.996 bits a byte    1.86
++  36000     13.88   1.584 bits a byte  1.988 bits a byte    2.23
++  42000     16.19   1.541 bits a byte  1.981 bits a byte    2.60
++  48000     18.50   1.502 bits a byte  1.975 bits a byte    3.00
++  54000     20.82   1.466 bits a byte  1.969 bits a byte    3.39
++  60000     23.13   1.445 bits a byte  1.961 bits a byte    3.76
+-speed: 3.8 minutes of steps, 67631 examples a second, 80 GFLOP/s on 4 threads (yours will differ)
++speed: 3.6 minutes of steps, 70349 examples a second, 83 GFLOP/s on 4 threads (yours will differ)
+-- results/raw/ch09-yourturn.txt
+-   1800      6.94   2.293 bits a byte  2.760 bits a byte    0.12
+-   2400      9.25   2.102 bits a byte  2.689 bits a byte    0.16
+-   3000     11.56   1.938 bits a byte  2.641 bits a byte    0.20
+-   3600     13.88   1.798 bits a byte  2.615 bits a byte    0.24
+-   4200     16.19   1.696 bits a byte  2.605 bits a byte    0.28
+-   4800     18.50   1.612 bits a byte  2.612 bits a byte    0.32
+-   5400     20.82   1.549 bits a byte  2.602 bits a byte    0.36
+-   6000     23.13   1.522 bits a byte  2.593 bits a byte    0.40
++   1800      6.94   2.293 bits a byte  2.760 bits a byte    0.13
++   2400      9.25   2.102 bits a byte  2.689 bits a byte    0.17
++   3000     11.56   1.938 bits a byte  2.641 bits a byte    0.21
++   3600     13.88   1.798 bits a byte  2.615 bits a byte    0.25
++   4200     16.19   1.696 bits a byte  2.605 bits a byte    0.29
++   4800     18.50   1.612 bits a byte  2.612 bits a byte    0.33
++   5400     20.82   1.549 bits a byte  2.602 bits a byte    0.38
++   6000     23.13   1.522 bits a byte  2.593 bits a byte    0.42
+-speed: 0.3 minutes of steps, 83933 examples a second, 83 GFLOP/s on 4 threads (yours will differ)
++speed: 0.3 minutes of steps, 81714 examples a second, 80 GFLOP/s on 4 threads (yours will differ)
+
+== timed lines on this machine (yours will differ)
+results/raw/ch09-byhand.txt:§9.6 983,040 × 87,627 examples a second = 86 billion operations a second (ch09-english.txt)
+results/raw/ch09-english.txt:   step    epochs   training text      held-out text      minutes
+results/raw/ch09-english.txt:speed: 3.3 minutes of steps, 78281 examples a second, 77 GFLOP/s on 4 threads (yours will differ)
+results/raw/ch09-hindi.txt:   step    epochs   training text      held-out text      minutes
+results/raw/ch09-hindi.txt:speed: 2.4 minutes of steps, 70208 examples a second, 83 GFLOP/s on 4 threads (yours will differ)
+results/raw/ch09-telegram.txt:   step    epochs   training text      held-out text      minutes
+results/raw/ch09-telegram.txt:speed: 1.0 minutes of steps, 82473 examples a second, 81 GFLOP/s on 4 threads (yours will differ)
+results/raw/ch09-window.txt:   step    epochs   training text      held-out text      minutes
+results/raw/ch09-window.txt:speed: 3.6 minutes of steps, 70349 examples a second, 83 GFLOP/s on 4 threads (yours will differ)
+results/raw/ch09-yourturn.txt:   step    epochs   training text      held-out text      minutes
+results/raw/ch09-yourturn.txt:speed: 0.3 minutes of steps, 81714 examples a second, 80 GFLOP/s on 4 threads (yours will differ)

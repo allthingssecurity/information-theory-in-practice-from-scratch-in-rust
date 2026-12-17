@@ -1,0 +1,58 @@
+# command: python3 code/ch09-a-small-network-that-guesses/byhand.py --answers (Python 3.15.2)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# date: 2026-12-17
+§9.2 the scores after T (1.0, 0.0): H = 1 × 1 + 0 × -1 = 1, E = 1 × 0 + 0 × -1 = 0, U = 1 × -1 + 0 × 2 = -1
+§9.2 the scores after Q (0.0, 1.0): H = 0 × 1 + 1 × -1 = -1, E = 0 × 0 + 1 × -1 = -1, U = 0 × -1 + 1 × 2 = 2
+§9.2 after T: e to the power of each score: e^1 = 2.718, e^0 = 1.000, e^-1 = 0.368; total 4.086
+§9.2 after T: shares H 2.718 / 4.086 = 0.665, E 1.000 / 4.086 = 0.245, U 0.368 / 4.086 = 0.090; added: 1.000
+§9.2 after Q: e to the power of each score: e^-1 = 0.368, e^-1 = 0.368, e^2 = 7.389; total 8.125
+§9.2 after Q: shares H 0.368 / 8.125 = 0.045, E 0.368 / 8.125 = 0.045, U 7.389 / 8.125 = 0.909; added: 1.000
+§9.2 H after T costs log₂(1 / 0.665) = 0.588 bits = 0.408 nats
+§9.2 E after T costs log₂(1 / 0.245) = 2.031 bits; U after Q log₂(1 / 0.909) = 0.137; the register: (4 × 0.588 + 4 × 2.031 + 4 × 0.137) / 12 = 0.919 bits a letter
+§9.3 nudge H's score after T up by 0.01: the cost of H moves by -0.00334 nats, a slope of -0.334
+§9.3 nudge E's score after T up by 0.01: the cost of H moves by +0.00246 nats, a slope of +0.246
+§9.3 nudge U's score after T up by 0.01: the cost of H moves by +0.00090 nats, a slope of +0.090
+§9.3 the rule, share minus 1 for what came: H 0.665 − 1 = -0.335, E 0.245 = +0.245, U 0.090 = +0.090
+§9.3 the weights from input 1 move by input 1 × the slope: 1 × -0.335, 1 × +0.245, 1 × +0.090; from input 2: 0 × each slope = 0
+§9.3 one step, rate 1: the weights from input 1 become H 1 − (-0.335) = +1.335, E 0 − (+0.245) = -0.245, U -1 − (+0.090) = -1.090
+§9.3 after the step: e^ +1.335 = 3.799, -0.245 = 0.783, -1.090 = 0.336; total 4.918; H's share 0.772; H costs 0.372 bits, was 0.588
+§9.3 T then E: slopes H +0.665, E -0.755, U +0.090
+§9.3 the two slopes averaged: H (-0.335 +0.665) / 2 = +0.165, E (+0.245 -0.755) / 2 = -0.255, U (+0.090 +0.090) / 2 = +0.090
+§9.3 the two pairs cost 1.309 bits a letter on average before the step, 1.189 after (H's share 0.586, E's 0.328)
+§9.3 the register's slope for the weight from T to H: (4 × (-0.335) + 4 × (+0.665) + 4 × 0) / 12 = 0.110; 1 − 0.110 = 0.890
+§9.3 the register's 12 pairs, rate 1, bits a letter at steps 0 to 5: 0.919, 0.859, 0.823, 0.800, 0.786, 0.776; at step 20: 0.724
+§9.3 the best possible: 8 pairs at 1 bit (H or E after T, half each), 4 at 0 bits (U after Q): 8 / 12 = 0.667 bits a letter
+§9.3 rate 10, bits a letter at steps 0 to 5: 0.919, 1.073, 1.453, 1.521, 1.497, 1.505
+§9.3 box: (share − 1) × h = (0.665 − 1) × 0.01 = -0.00335 nats
+§9.4 tanh(0) = 0.000; its slope 1 − tanh² = 1.000
+§9.4 tanh(1) = 0.762; its slope 1 − tanh² = 0.420
+§9.4 tanh(2) = 0.964; its slope 1 − tanh² = 0.071
+§9.4 tanh(3) = 0.995; its slope 1 − tanh² = 0.010
+§9.4 tanh(-1) = -0.762; its slope 1 − tanh² = 0.420
+§9.4 one hidden number: tanh(1) = 0.762; the weight 2 to H gets 0.762 × (-0.335) = -0.255; the hidden number's blame 2 × (-0.335) = -0.670; through tanh × (1 − 0.762 × 0.762) = × 0.420: -0.281
+§9.4 parameters: embeddings 256 × 16 = 4,096; first layer 128 × 256 + 256 = 33,024; second 256 × 256 + 256 = 65,792; scores 256 × 256 + 256 = 65,792; total 168,704
+§9.4 at 4 bytes each: 168,704 × 4 = 674,816 bytes; the saved file adds 33: 674,849
+§9.5 60,000 steps × 256 = 15,360,000 examples, 23.13 passes over 664,122 bytes
+§9.5 python3: (0.1 + 0.2) + 0.3 = 0.6000000000000001; 0.1 + (0.2 + 0.3) = 0.6
+§9.6 multiply-adds a guess: 128 × 256 + 256 × 256 + 256 × 256 = 163,840; with the way back (twice as many), 3 × 163,840 = 491,520, each two operations: 983,040
+§9.6 983,040 × 87,627 examples a second = 86 billion operations a second (ch09-english.txt)
+§9.6 loss: 1.825 × 0.6931 = 1.265 nats a byte; untrained: log₂ 256 = 8 bits = 8 × 0.6931 = 5.545 nats
+§9.6 the gap: 1.825 − 1.502 = 0.323 bits a byte (ch09-english.txt)
+§9.6 against the counts: 1.825 − 1.799 = 0.026; 1.837 − 1.825 = 0.012 (ch09-against.txt)
+§9.7 half each against the counts: 1.799 − 1.698 = 0.101 bits a byte
+§9.7 sizes: 674,816 / 1,305,959 = 0.517; 674,816 / 596,534 = 1.131 (ch09-tables.txt)
+§9.8 16 bytes known: the gap 1.961 − 1.453 = 0.508; parameters 201,472 (ch09-window.txt)
+§9.8 Hindi: 1.070 − 0.975 = 0.095 bits a byte, 9% of the counts' bits; the gap 0.975 − 0.838 = 0.137; 40,000 × 256 / 996,191 = 10.28 passes (ch09-hindi.txt)
+§9.9 a surprise of 10.179 bits is a chance of 2^-10.179 = 0.00086
+§9.9 the telegram: 261.444 − 209.478 = 51.966 bits more than the counts; 261.444 / 63 = 4.150 a byte; plain bytes 63 × 8 = 504 bits
+-- answers --
+G9.1 after T, H and E 4 times each: shares 1/2 and 1/2 (U 0), 1 bit each; after Q, U share 1, 0 bits: (8 × 1 + 4 × 0) / 12 = 0.667 bits a letter
+G9.2 above: 1.825 held-out against the counts' 1.799 (ch09-english.txt, ch09-against.txt)
+G9.3 more: 1.961 with 16 bytes known (ch09-window.txt)
+G9.4 more: 261.444 bits against 209.478 (ch09-telegram.txt)
+9.Y1 e^2 = 7.389, e^0 = 1, e^0 = 1, total 9.389; shares 0.787, 0.107, 0.107; the second came: slopes +0.787, -0.893, +0.107
+9.Y2 held-out 2.593, training text 1.524: the gap about 1.069 from the rounded numbers, 1.068 as taar prints it from the unrounded ones (ch09-yourturn.txt); the full run: 1.825 and 0.323
+9.Y3 16 bytes known: 4,096 + (256 × 256 + 256 = 65,792) + 65,792 + 65,792 = 201,472
+quiz ch09-4: 256 × 16 = 4,096; ch09-10: 1.825 × 0.6931 = 1.265

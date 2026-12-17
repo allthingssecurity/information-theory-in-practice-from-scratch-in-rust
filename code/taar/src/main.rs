@@ -40,6 +40,11 @@ const COMMANDS: &[(&str, &str, Run)] = &[
         taar::ppl::main,
     ),
     (
+        "train",
+        "a small network that guesses the next byte, trained (chapter 9)",
+        taar::net::main,
+    ),
+    (
         "quiz",
         "the chapter's questions, offline: taar quiz ch01",
         taar::quiz::main,

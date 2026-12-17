@@ -1,0 +1,8 @@
+# command: python3 ch09-a-small-network-that-guesses/referee.py lab/out/ch09-english.net ch01-the-price-of-a-word/telegram.txt; ... ch09-capitals.net ch01-the-price-of-a-word/telegram.txt (in code/; Python 3.15.2)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/ch01-the-price-of-a-word/telegram.txt (64 bytes, sha256 7689975c99a9)
+# date: 2026-12-17
+referee: telegram.txt, 63 bytes, 616.051 bits by the network's chances (9.779 a byte)
+referee: telegram.txt, 63 bytes, 261.444 bits by the network's chances (4.150 a byte)

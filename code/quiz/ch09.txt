@@ -1,0 +1,136 @@
+# Chapter 9, "A small network that guesses": the tutor's questions.
+# Try it from code/: cargo run -q --release -- quiz ch09
+# Numbers: code/ch09-a-small-network-that-guesses/byhand.py --answers, and
+# results/raw/ch09-*.txt.
+
+id: ch09-1
+ask: After T the toy network's scores are 1 for H, 0 for E and -1 for U.
+  What share does softmax give H? (three decimals)
+hint: Softmax turns each score into e to the power of the score, then
+  divides each by their total.
+hint: e^1 = 2.718, e^0 = 1 and e^-1 = 0.368 (one over e).
+hint: 2.718 / (2.718 + 1 + 0.368) = 2.718 / 4.086.
+answer: 0.665: e^1 = 2.718 out of a total of 2.718 + 1 + 0.368 = 4.086.
+  E gets 0.245 and U 0.090, and the three shares add to 1.
+accept: number 0.665 ±0.005
+from: code/ch09-a-small-network-that-guesses/byhand.py
+skill: I can turn a few scores into shares with softmax, using e^1 = 2.718 and e^-1 = 0.368.
+
+id: ch09-2
+ask: H came after T, and the network had given H a share of 0.665. What is
+  the slope of the cost for H's score? (three decimals, with its sign)
+hint: The rule: each score's slope is its share, less 1 for the letter that
+  came.
+hint: H came, so its slope is 0.665 − 1.
+answer: −0.335: a negative slope means raising H's score lowers the cost, so
+  the step raises it. E's slope is +0.245 and U's +0.090: lower them.
+accept: number -0.335 ±0.005
+from: code/ch09-a-small-network-that-guesses/byhand.py
+skill: I can find the slope of the cost for each score: its share, less 1 for what came.
+
+id: ch09-3
+ask: The weight from input 1 to H is 1. Input 1 is 1, H's score has slope
+  −0.335, and the learning rate is 1. What is the weight after one step?
+  (three decimals)
+hint: A weight's slope is its input times its output's slope.
+hint: The step moves the weight by the learning rate times its slope,
+  downhill: new = old − rate × slope.
+hint: 1 − 1 × 1 × (−0.335).
+answer: 1.335: its slope is 1 × −0.335 = −0.335, and 1 − (−0.335) =
+  1.335. Downhill for this weight is up, so H's share after T grows (to
+  0.772).
+accept: number 1.335 ±0.005
+from: code/ch09-a-small-network-that-guesses/byhand.py
+skill: I can take one step downhill on a weight by hand: its input times its output's slope, times the learning rate.
+
+id: ch09-4
+ask: taar's byte guesser gives each of the 256 possible bytes 16 numbers, its
+  embedding. How many numbers does the table of embeddings hold?
+hint: One row for every byte, 16 numbers in each row.
+hint: 256 × 16.
+answer: 4,096 numbers: 256 bytes × 16. They are parameters like the
+  weights, learned by the same steps.
+accept: number 4096
+from: code/ch09-a-small-network-that-guesses/byhand.py
+
+id: ch09-5
+ask: Rohan trains the toy on Gopal dadu's register with learning rate 10
+  instead of 1. After five steps, the register's bits a letter will be
+  (a) lower than with rate 1, since the steps are bigger
+  (b) about the same as with rate 1
+  (c) higher than where it started
+hint: Each step moves a weight by the rate times its slope; the slope only
+  says which way is downhill close to where the weights stand.
+hint: A step much bigger than the slope's reach can jump over the valley.
+answer: (c) higher: 0.919 bits a letter at the start, 1.505 after five
+  steps, swinging between H and E (results/raw/ch09-toy.txt). With rate 1,
+  0.776.
+accept: choice c
+from: results/raw/ch09-toy.txt
+
+id: ch09-6
+ask: Rohan trains the byte guesser on the novel's first 66,412 bytes only,
+  for 6,000 steps. On the same held-out text, its bits a byte will be
+  (a) lower than the full run's 1.825
+  (b) about 1.825
+  (c) higher than 1.825
+hint: 66,412 bytes is a tenth of the training text; 6,000 steps are 23
+  passes over it.
+hint: What did chapter 3 call counts so fitted to their own text that they
+  fail on new text?
+answer: (c) higher: 2.593 bits a byte held-out, while its training text
+  costs 1.524, a gap of 1.068 (results/raw/ch09-yourturn.txt). The full run's
+  gap is 0.323.
+accept: choice c
+from: results/raw/ch09-yourturn.txt
+skill: I can read overfitting on a loss curve as the gap between training and held-out bits.
+
+id: ch09-7
+ask: In one line: what does the gap between the training text's bits a byte
+  and the held-out text's bits a byte measure?
+hint: Chapter 3 named counts that look too good on their own text.
+hint: The training text is the text the steps were taken on; the held-out
+  text was never seen.
+answer: Overfitting: how much of what the network learned fits only the
+  text it was trained on and fails on new text.
+accept: words overfit|over-fit|fits only|fitted to its own|fit to its own|fits the training text|learned the training text|memoris|memoriz|only the training|only on the training|only the text it was trained on
+from: results/raw/ch09-english.txt
+
+id: ch09-8
+ask: The byte guesser is trained again with 16 bytes known instead of 8, the
+  same 60,000 steps. On the English held-out text it will spend
+  (a) fewer bits a byte than 1.825
+  (b) about 1.825
+  (c) more bits a byte than 1.825
+hint: More bytes known means more weights, and more to learn from the same
+  664,122 bytes.
+hint: Look at its training text's bits too: 1.453.
+answer: (c) more: 1.961 bits a byte held-out, with 1.453 on the training
+  text, a gap of 0.508 (results/raw/ch09-window.txt). The novel is too short
+  for 16 bytes; सेवासदन, at 3 bytes a letter, gained from them (0.975).
+accept: choice c
+from: results/raw/ch09-window.txt
+
+id: ch09-9
+ask: In one line: on held-out bytes whose 5 bytes before the counts had
+  seen, but never followed by this byte, the network spends 5.429 bits and
+  the counts 7.165. Why does the network do better there?
+hint: Chapter 6's wall: what the counts learn about "STOP " does not help
+  the row for "SHOP ".
+hint: In the network, every context goes through the same weights, and
+  each byte has its own numbers wherever it stands.
+answer: Because the network shares what it learned between similar
+  contexts (the same weights for every context, the same numbers for a
+  byte wherever it appears), while each count row learns alone.
+accept: words share|shared|same weights|same numbers|every context|other contexts|all contexts|embedding
+from: results/raw/ch09-against.txt
+
+id: ch09-10
+ask: The byte guesser spends 1.825 bits a byte on the English held-out text.
+  What is that as a loss in nats a byte? (three decimals)
+hint: Chapter 7: one bit is 0.6931 nats (ln 2).
+hint: 1.825 × 0.6931.
+answer: 1.265 nats a byte: 1.825 × 0.6931 = 1.265, as taar prints
+  (results/raw/ch09-english.txt).
+accept: number 1.265 ±0.0015
+from: results/raw/ch09-english.txt

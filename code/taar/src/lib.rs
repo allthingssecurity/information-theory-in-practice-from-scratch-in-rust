@@ -19,7 +19,9 @@
 //! else and measures what that costs: the cross-entropy and the KL
 //! divergence, in bits and in nats (`xent`). Chapter 8 says those bits as a
 //! perplexity, a number of equally likely choices, per byte, per character
-//! and per word, and converts one into another (`ppl`). It is learning
+//! and per word, and converts one into another (`ppl`). Chapter 9 trains a
+//! small network to guess the next byte from the 8 bytes before it, by
+//! stepping downhill, and prices held-out text with it (`net`). It is learning
 //! code: not audited, and not meant for anyone's real data.
 
 #![forbid(unsafe_code)]
@@ -30,6 +32,7 @@ pub mod data;
 pub mod entropy;
 pub mod huffman;
 pub mod model;
+pub mod net;
 pub mod ppl;
 pub mod quiz;
 pub mod surprise;

@@ -1,0 +1,55 @@
+# command: cargo run -q --release -- quiz ch09 --key (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/quiz/ch09.txt (6574 bytes, sha256 c1e6fd22b998)
+# date: 2026-12-17
+**ch09-1.** After T the toy network's scores are 1 for H, 0 for E and -1 for U. What share does softmax give H? (three decimals)
+
+0.665: e^1 = 2.718 out of a total of 2.718 + 1 + 0.368 = 4.086. E gets 0.245 and U 0.090, and the three shares add to 1.
+
+**ch09-2.** H came after T, and the network had given H a share of 0.665. What is the slope of the cost for H's score? (three decimals, with its sign)
+
+−0.335: a negative slope means raising H's score lowers the cost, so the step raises it. E's slope is +0.245 and U's +0.090: lower them.
+
+**ch09-3.** The weight from input 1 to H is 1. Input 1 is 1, H's score has slope −0.335, and the learning rate is 1. What is the weight after one step? (three decimals)
+
+1.335: its slope is 1 × −0.335 = −0.335, and 1 − (−0.335) = 1.335. Downhill for this weight is up, so H's share after T grows (to 0.772).
+
+**ch09-4.** taar's byte guesser gives each of the 256 possible bytes 16 numbers, its embedding. How many numbers does the table of embeddings hold?
+
+4,096 numbers: 256 bytes × 16. They are parameters like the weights, learned by the same steps.
+
+**ch09-5.** Rohan trains the toy on Gopal dadu's register with learning rate 10 instead of 1. After five steps, the register's bits a letter will be
+  (a) lower than with rate 1, since the steps are bigger
+  (b) about the same as with rate 1
+  (c) higher than where it started
+
+(c) higher: 0.919 bits a letter at the start, 1.505 after five steps, swinging between H and E (results/raw/ch09-toy.txt). With rate 1, 0.776.
+
+**ch09-6.** Rohan trains the byte guesser on the novel's first 66,412 bytes only, for 6,000 steps. On the same held-out text, its bits a byte will be
+  (a) lower than the full run's 1.825
+  (b) about 1.825
+  (c) higher than 1.825
+
+(c) higher: 2.593 bits a byte held-out, while its training text costs 1.524, a gap of 1.068 (results/raw/ch09-yourturn.txt). The full run's gap is 0.323.
+
+**ch09-7.** In one line: what does the gap between the training text's bits a byte and the held-out text's bits a byte measure?
+
+Overfitting: how much of what the network learned fits only the text it was trained on and fails on new text.
+
+**ch09-8.** The byte guesser is trained again with 16 bytes known instead of 8, the same 60,000 steps. On the English held-out text it will spend
+  (a) fewer bits a byte than 1.825
+  (b) about 1.825
+  (c) more bits a byte than 1.825
+
+(c) more: 1.961 bits a byte held-out, with 1.453 on the training text, a gap of 0.508 (results/raw/ch09-window.txt). The novel is too short for 16 bytes; सेवासदन, at 3 bytes a letter, gained from them (0.975).
+
+**ch09-9.** In one line: on held-out bytes whose 5 bytes before the counts had seen, but never followed by this byte, the network spends 5.429 bits and the counts 7.165. Why does the network do better there?
+
+Because the network shares what it learned between similar contexts (the same weights for every context, the same numbers for a byte wherever it appears), while each count row learns alone.
+
+**ch09-10.** The byte guesser spends 1.825 bits a byte on the English held-out text. What is that as a loss in nats a byte? (three decimals)
+
+1.265 nats a byte: 1.825 × 0.6931 = 1.265, as taar prints (results/raw/ch09-english.txt).
+

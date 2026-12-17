@@ -1,0 +1,25 @@
+# command: cargo run -q --release -- train --first 66412 --steps 6000 data/english.txt (in code/; THREADS=4)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+text: data/english.txt, 737914 bytes; training text: the first 66412 bytes; held-out text: the last 73792 bytes
+network: 8 bytes known, 16 numbers a byte, two hidden layers of 256, 256 scores: 168704 parameters
+recipe: 6000 steps of 256 examples (4 shards of 64), learning rate 0.5 falling to 0, seed 20130714; 4 threads
+   step    epochs   training text      held-out text      minutes
+      0      0.00   8.077 bits a byte  8.056 bits a byte    0.01
+    600      2.31   2.887 bits a byte  3.198 bits a byte    0.05
+   1200      4.63   2.557 bits a byte  2.931 bits a byte    0.09
+   1800      6.94   2.293 bits a byte  2.760 bits a byte    0.12
+   2400      9.25   2.102 bits a byte  2.689 bits a byte    0.16
+   3000     11.56   1.938 bits a byte  2.641 bits a byte    0.20
+   3600     13.88   1.798 bits a byte  2.615 bits a byte    0.24
+   4200     16.19   1.696 bits a byte  2.605 bits a byte    0.28
+   4800     18.50   1.612 bits a byte  2.612 bits a byte    0.32
+   5400     20.82   1.549 bits a byte  2.602 bits a byte    0.36
+   6000     23.13   1.522 bits a byte  2.593 bits a byte    0.40
+the whole training text: 1.524 bits a byte; the held-out text: 2.593; the gap: 1.068
+loss on the held-out text: 2.593 × 0.6931 = 1.797 nats a byte
+speed: 0.3 minutes of steps, 83933 examples a second, 83 GFLOP/s on 4 threads (yours will differ)
+Mitali's slip: 2.593 bits a byte (held-out, a network of 168704 parameters after 6000 steps, seed 20130714), english.txt last 10%, 73792 bytes
