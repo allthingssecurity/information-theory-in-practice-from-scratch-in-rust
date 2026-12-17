@@ -86,8 +86,8 @@ You need a terminal, git, a C linker and Rust. The linker comes with the build t
 Then install Rust through rustup (https://rustup.rs), open a new terminal, and run:
 
 ```
-git clone https://github.com/allthingssecurity/information-theory-in-practice-from-scratch-in-rust itp-book
-cd itp-book
+git clone https://github.com/allthingssecurity/information-theory-in-practice-from-scratch-in-rust infotheory-book
+cd infotheory-book
 git checkout ch01
 sh code/data/fetch.sh
 cd code && cargo run -q --release -- --version
