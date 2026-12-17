@@ -1,0 +1,13 @@
+# command: cargo run -q --release -- mi --bytes --shuffle data/english.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+text: data/english.txt, 737914 bytes, shuffled (seed 20130714: every byte kept, every neighbour lost): 737913 pairs of a byte and the byte after it, 3996 different
+H(before): 4.529 bits a byte
+H(after): 4.529 bits a byte
+H(before, after): 9.052 bits a pair
+H(after | before): 4.524 bits a byte (after, with before known)
+I(before; after): 0.005 bits a byte (mutual information: H(before) + H(after) - H(before, after))
+Mitali's slip: 0.005 bits a byte (I(before; after), mutual information), english.txt shuffled, 737914 bytes

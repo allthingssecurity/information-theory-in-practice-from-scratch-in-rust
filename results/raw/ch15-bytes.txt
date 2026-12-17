@@ -1,0 +1,22 @@
+# command: cargo run -q --release -- mi --bytes TEXT, TEXT = data/english.txt and data/hindi.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# date: 2026-12-17
+text: data/english.txt, 737914 bytes: 737913 pairs of a byte and the byte after it, 1453 different
+H(before): 4.529 bits a byte
+H(after): 4.529 bits a byte
+H(before, after): 8.018 bits a pair
+H(after | before): 3.489 bits a byte (after, with before known)
+I(before; after): 1.040 bits a byte (mutual information: H(before) + H(after) - H(before, after))
+Mitali's slip: 1.040 bits a byte (I(before; after), mutual information), english.txt, 737914 bytes
+
+text: data/hindi.txt, 1106879 bytes: 1106878 pairs of a byte and the byte after it, 564 different
+H(before): 3.586 bits a byte
+H(after): 3.586 bits a byte
+H(before, after): 5.504 bits a pair
+H(after | before): 1.918 bits a byte (after, with before known)
+I(before; after): 1.669 bits a byte (mutual information: H(before) + H(after) - H(before, after))
+Mitali's slip: 1.669 bits a byte (I(before; after), mutual information), hindi.txt, 1106879 bytes

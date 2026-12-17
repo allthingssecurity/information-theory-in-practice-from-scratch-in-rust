@@ -1,0 +1,75 @@
+# command: python3 code/ch15-what-one-thing-tells/byhand.py --answers (Python 3.15.2)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# date: 2026-12-17
+§15.2 the messages on their own: SEND MONEY 8/16 = 1/2, MANY HAPPY RETURNS 4/16 = 1/4, ARRIVED SAFELY 4/16 = 1/4
+§15.2 H(message) = 1/2 × 1 + 1/4 × 2 + 1/4 × 2 = 0.5 + 0.5 + 0.5 = 1.5 bits a form
+§15.2 Delhi's row: SEND MONEY 4/8 = 1/2, MANY HAPPY RETURNS 4/8 = 1/2: 1/2 × 1 + 1/2 × 1 = 1.0 bit
+§15.2 Patna's row: SEND MONEY 1/2, ARRIVED SAFELY 1/2: 1.0 bit
+§15.2 H(message | town) = 1/2 × 1 + 1/2 × 1 = 1.0 bit a form
+§15.2 I(town; message) = H(message) − H(message | town) = 1.5 − 1.0 = 0.5 bit a form
+§15.2 the other way: SEND MONEY's column, Delhi 4/8 and Patna 4/8: 1 bit; MANY HAPPY RETURNS's, Delhi 4/4: 0 bits; ARRIVED SAFELY's, Patna 4/4: 0 bits
+§15.2 H(town | message) = 1/2 × 1 + 1/4 × 0 + 1/4 × 0 = 0.5 bit
+§15.2 H(town) = 1/2 × 1 + 1/2 × 1 = 1.0 bit; H(town) − H(town | message) = 1 − 0.5 = 0.5 bit
+§15.2 the extremes: a day with the same shares in both rows (Delhi 2, 1, 1; Patna 2, 1, 1): I = 0.000 bits; Delhi all SEND MONEY, Patna all ARRIVED SAFELY: I = H(town) = 1.000 bit
+§15.2 H(town, message): four cells of 4/16 = 1/4, 2 bits each: 2.0 bits a form
+§15.2 I = H(town) + H(message) − H(town, message) = 1.0 + 1.5 − 2.0 = 0.5 bit
+§15.2 as if unrelated: Delhi and SEND MONEY 1/2 × 1/2 = 1/4 (2 bits), Delhi and MANY HAPPY RETURNS 1/2 × 1/4 = 1/8 (3 bits), Patna and SEND MONEY 1/4 (2 bits), Patna and ARRIVED SAFELY 1/8 (3 bits)
+§15.2 the 16 forms coded as if unrelated: (4 × 2 + 4 × 3 + 4 × 2 + 4 × 3) / 16 = 40 / 16 = 2.5 bits a form; by the table's own shares 2.0; the extra 0.5 bit
+§15.2 the same by message: SEND MONEY forms (8) 2 bits each, the other 8 forms 3 bits each: (8 × 2 + 8 × 3) / 16 = 2.5 bits a form
+§15.2 chapter 3's register: H(after) 2.25 bits, with the letter before known 0.75: I = 2.25 − 0.75 = 1.5 bits
+§15.3 english.txt: H(after) − H(after | before) = 4.529 − 3.489 = 1.040 bits a byte (ch15-bytes.txt; taar prints 1.040)
+§15.3 hindi.txt: 3.586 − 1.918 = 1.668 bits a byte (ch15-bytes.txt; taar subtracts before rounding and prints 1.669)
+§15.3 the novel shuffled: 0.005 bits a byte where the answer is 0 (ch15-shuffled.txt)
+§15.4 which of 12 lines: log₂ 12 = 3.585 bits (8 < 12 < 16)
+§15.4 the figures: 9 lines with figures of their own, 1/12 each, and 3 lines with none, 3/12 = 1/4: 9/12 × 3.585 + 3/12 × 2 = 2.689 + 0.5 = 3.189 bits a line
+§15.4 what the figures leave: 3.585 − 3.189 = 0.396 bits a line (3/12 × log₂ 3 = 0.396)
+§15.4 log₂ 3 = 1.585 bits; on a quarter of the lines: 1/4 × 1.585 = 0.396 bits a line
+§15.5 8 photos, 8 names: log₂ 8 = 3 bits (8 → 4 → 2 → 1)
+§15.5 a cousin who knows everyone: each right name's share 1, 0 bits: L = 0; shown 3 − 0 = 3 bits
+§15.5 a cousin who knows the bride's side only: 4 rows with share 1 (0 bits), 4 with share 1/4 (2 bits): L = (4 × 0 + 4 × 2) / 8 = 1.0 bit; shown 3 − 1 = 2.0 bits
+§15.5 a cousin who guesses: every share 1/8, 3 bits a row: L = 3; shown 3 − 3 = 0 bits
+§15.5 one row by softmax: scores 2, 0, 0, 0: e² = 7.389, total 7.389 + 3 = 10.389, the right name's share 7.389 / 10.389 = 0.711, its surprise log₂(1/0.711) = 0.492 bits
+§15.6 albums of 8: shown 2.994 of 3 bits; albums of 256: 7.784 of 8 (ch15-match.txt); short of 8 by 0.216 bits
+§15.6 the counts as a matcher, albums of 256: 1.050 bits (ch15-match-bytes.txt), against the 1.040 §15.3 counted
+§15.6 the held-out tenth counted alone: 1.102 bits a byte (ch15-heldout.txt); 1.050 shown is below it by 0.052
+§15.7 2^15 = 32768: log₂ 32,768 = 15 bits (fifteen halvings)
+§15.7 in nats: ln 32,768 = 15 × ln 2 = 15 × 0.6931 = 10.397 nats
+§15.7 400 million pairs: log₂ 400,000,000 = 28.575 bits (2^28 = 268,435,456, 2^29 = 536,870,912)
+§15.7 an album of 1,024: log₂ 1,024 = 10 bits, so a claim of 12 is 2 more than the loss can show
+§15.8 a book that copies the town: the message with the entry known, 1/2 × 1 + 1/2 × 1 = 1 bit; I(T; Y) = 1.500 − 1 = 0.500 bit, the town's own 0.500
+§15.8 a book that writes "a form came" for all 16: one row, the whole table, 1.500 bits; I(T; Y) = 1.500 − 1.500 = 0 bits
+§15.8 12 lamps: 2^12 = 4096 patterns, H(X) = 12 bits
+§15.8 the rule says yes for 2280 of 4096: H(Y) = 0.991 bits
+§15.8 yes 2280/4096 = 0.557 (55.7%), no 0.443
+§15.8 parameters: 12 × 10 + 10 + 10 × 7 + 7 + 7 × 5 + 5 + 5 × 4 + 4 + 4 × 3 + 3 + 3 × 2 + 2 = 130 + 77 + 40 + 24 + 15 + 8 = 294
+§15.8 85% of 4096 = 3481.6: 3481 training patterns, 615 held out
+§15.8 30 bins between −1 and 1: each 0.0667 wide; 3 numbers in 30 bins: at most 30³ = 27,000 keys, more than 4,096
+§15.8 4,096 patterns in 2 keys of 2,048: I(X;T) = H(key) = 1 bit; every pattern its own key: log₂ 4,096 = 12 bits
+§15.8 tanh, layer 5: 8.78 at epoch 0, 9.96 at epoch 7, 2.42 at epoch 3000 (ch15-plane-tanh.txt): up 1.180, then down 7.540
+§15.8 the same layer at epoch 3000, read finer: 30 bins 2.42, 300 bins 5.71, 3000 bins 9.55, every binary digit 12.00 (ch15-plane-tanh.txt, ch15-plane-bins.txt)
+§15.8 ReLU, layer 5: 0.00 at epoch 0, 4.20 at epoch 3000 (ch15-plane-relu.txt)
+§15.8 tanh squashes: tanh(3) = 0.995, tanh(−3) = −0.995; ReLU keeps a positive number and turns a negative one into 0: ReLU(0.7) = 0.7, ReLU(−0.3) = 0
+§15.8 ReLU's bins: 0 to 78.69531 (the largest number, ch15-plane-relu.txt) in 30: each 2.623 wide
+§15.8 the data processing inequality: every I(T;Y) in ch15-plane-tanh.txt is at most I(X;Y) = H(Y) = 0.991 bits (the rule is made from the pattern)
+§15.8 Goldfeld and colleagues' 8.3 nats: ln(2^12) = 12 × ln 2 = 8.318 nats = 12 bits
+§15.9 the novel in capitals, the whole table: I(before; after) = 0.949 bits a byte (ch15-telegram.txt)
+§15.9 pair 23, H after T: 4.372 − 1.769 = 2.603 bits told (ch15-telegram.txt)
+§15.9 pair 13, T after E: 3.903 − 4.756 = −0.853 bits: the E made the T less expected
+§15.9 pair 36, 5 after 1: 14.970 − 3.375 = 11.595 bits (taar subtracts before rounding and prints +11.594); pair 34, space after P: 2.584 − 5.255 = −2.671 (taar −2.672) (ch15-telegram.txt)
+§15.9 the telegram: 48.355 bits over 61 pairs = 0.793 bits a pair (ch15-telegram.txt)
+§15.10 batches of 4,096, a loss of 2.0 nats: ln 4,096 = 8.318 nats; 8.318 − 2.0 = 6.318 nats; × 1.4427 = 9.115 bits; the ceiling log₂ 4,096 = 12 bits
+-- answers --
+§G15.1 hindi.txt 1.669 bits a byte, more than english.txt's 1.040 (ch15-bytes.txt)
+§G15.2 albums of 256: 7.784 bits, near 8, not 3 (ch15-match.txt)
+§G15.3 ReLU, layer 5: 0.00 → 4.20: it rises; no fall (ch15-plane-relu.txt)
+§15.Y1 choice on its own: bat 4/16 = 1/4 (2 bits), bowl 12/16 = 3/4 (log₂(4/3) = 0.415 bits): H = 1/4 × 2 + 3/4 × 0.415 = 0.811 bits
+§15.Y1 with the time known: day 1/2 × 1 bit + night 1/2 × 0 bits = 0.5 bits
+§15.Y1 I(time; choice) = 0.811 − 0.5 = 0.311 bits; check: 1.0 + 0.811 − 1.5 = 0.311
+§15.Y2 16 photos: ceiling log₂ 16 = 4 bits; L = (8 × 0 + 8 × 3) / 16 = 1.5 bits; shown 4 − 1.5 = 2.5 bits
+§15.Y3 trained on albums of 2, shown on albums of 256: 7.634 bits, more than 1 (ch15-yourturn.txt)
+§quiz 8 photos: log₂ 8 = 3 bits; 64 photos: log₂ 64 = 6 bits
+§quiz a cousin with L = 0.5 bits on albums of 8: shown 3 − 0.5 = 2.5 bits
+§quiz 8 forms, Delhi all SEND MONEY (4), Patna all ARRIVED SAFELY (4): I = 1.0 + 1.0 − 1.0 = 1.0 bit
+§quiz a batch of 32,768 in nats: ln 32,768 = 10.397

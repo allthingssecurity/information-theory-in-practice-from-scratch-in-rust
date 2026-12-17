@@ -1,0 +1,33 @@
+# command: cargo run -q --release -- match --album 2 ch15-what-one-thing-tells/words.tsv (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/ch15-what-one-thing-tells/words.tsv (5030 bytes, sha256 9bf86cf0add1)
+# date: 2026-12-17
+pairs: ch15-what-one-thing-tells/words.tsv, 256 pairs, an English word and a Hindi word
+matcher: 16 numbers for every word, 8192 parameters; a pair's score: the sum of the products of its two words' numbers
+recipe: 300 epochs, each the 256 pairs shuffled and cut into albums of 2 (128 steps), learning rate 1, seed 20130714
+measured on albums of N: the pairs shuffled 8 times, cut into albums of N each time
+  epoch   loss, albums of 2     shown, albums of 2     shown, albums of 256
+      0    1.023 bits            -0.023 bits            -0.056 bits
+     30    0.021 bits            +0.979 bits            +5.773 bits
+     60    0.010 bits            +0.990 bits            +6.579 bits
+     90    0.006 bits            +0.994 bits            +6.942 bits
+    120    0.004 bits            +0.996 bits            +7.165 bits
+    150    0.003 bits            +0.997 bits            +7.312 bits
+    180    0.003 bits            +0.997 bits            +7.411 bits
+    210    0.002 bits            +0.998 bits            +7.489 bits
+    240    0.002 bits            +0.998 bits            +7.548 bits
+    270    0.002 bits            +0.998 bits            +7.597 bits
+    300    0.002 bits            +0.998 bits            +7.634 bits
+the matcher after 300 epochs, on albums of N:
+      N   log₂ N   loss L        shown: log₂ N - L
+      2    1.000    0.002 bits    0.998 bits
+      4    2.000    0.005 bits    1.995 bits
+      8    3.000    0.012 bits    2.988 bits
+     16    4.000    0.024 bits    3.976 bits
+     32    5.000    0.050 bits    4.950 bits
+     64    6.000    0.098 bits    5.902 bits
+    128    7.000    0.193 bits    6.807 bits
+    256    8.000    0.366 bits    7.634 bits
+Mitali's slip: 7.634 bits shown on albums of 256 (log₂ N - L, InfoNCE), words.tsv, 256 pairs, trained on albums of 2; the ceiling log₂ 256 = 8.000

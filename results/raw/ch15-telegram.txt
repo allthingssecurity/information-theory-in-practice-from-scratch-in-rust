@@ -1,0 +1,79 @@
+# command: cargo run -q --release -- mi --bytes --capitals data/english.txt --show ch01-the-price-of-a-word/telegram.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/ch01-the-price-of-a-word/telegram.txt (64 bytes, sha256 7689975c99a9)
+# date: 2026-12-17
+text: data/english.txt, 737914 bytes, a and A as one: 737913 pairs of a byte and the byte after it, 1057 different
+H(before): 4.410 bits a byte
+H(after): 4.410 bits a byte
+H(before, after): 7.870 bits a pair
+H(after | before): 3.461 bits a byte (after, with before known)
+I(before; after): 0.949 bits a byte (mutual information: H(before) + H(after) - H(before, after))
+Mitali's slip: 0.949 bits a byte (I(before; after), mutual information), english.txt, 737914 bytes
+message: ch01-the-price-of-a-word/telegram.txt, 63 bytes: 62 pairs
+  #  before  after   alone        with before known   told
+  1  M       A        4.074 bits   2.962 bits       +1.111 bits
+  2  A       N        4.218 bits   2.398 bits       +1.820 bits
+  3  N       Y        5.800 bits   6.022 bits       -0.222 bits
+  4  Y       space    2.584 bits   0.912 bits       +1.672 bits
+  5  space   H        4.372 bits   3.626 bits       +0.747 bits
+  6  H       A        4.074 bits   2.435 bits       +1.638 bits
+  7  A       P        6.405 bits   5.707 bits       +0.698 bits
+  8  P       P        6.405 bits   3.606 bits       +2.798 bits
+  9  P       Y        5.800 bits   6.011 bits       -0.211 bits
+ 10  Y       space    2.584 bits   0.912 bits       +1.672 bits
+ 11  space   R        4.441 bits   5.794 bits       -1.353 bits
+ 12  R       E        3.346 bits   2.149 bits       +1.197 bits
+ 13  E       T        3.903 bits   4.756 bits       -0.853 bits
+ 14  T       U        5.547 bits   5.966 bits       -0.420 bits
+ 15  U       R        4.441 bits   2.549 bits       +1.892 bits
+ 16  R       N        4.218 bits   5.788 bits       -1.570 bits
+ 17  N       S        4.400 bits   4.687 bits       -0.287 bits
+ 18  S       space    2.584 bits   1.834 bits       +0.749 bits
+ 19  space   O        4.134 bits   4.154 bits       -0.019 bits
+ 20  O       F        5.870 bits   3.326 bits       +2.544 bits
+ 21  F       space    2.584 bits   1.564 bits       +1.020 bits
+ 22  space   T        3.903 bits   3.007 bits       +0.896 bits
+ 23  T       H        4.372 bits   1.769 bits       +2.603 bits
+ 24  H       E        3.346 bits   1.200 bits       +2.146 bits
+ 25  E       space    2.584 bits   2.005 bits       +0.579 bits
+ 26  space   D        4.992 bits   5.115 bits       -0.123 bits
+ 27  D       A        4.074 bits   4.412 bits       -0.338 bits
+ 28  A       Y        5.800 bits   5.138 bits       +0.663 bits
+ 29  Y       space    2.584 bits   0.912 bits       +1.672 bits
+ 30  space   S        4.400 bits   3.900 bits       +0.501 bits
+ 31  S       T        3.903 bits   3.178 bits       +0.724 bits
+ 32  T       O        4.134 bits   3.191 bits       +0.943 bits
+ 33  O       P        6.405 bits   6.030 bits       +0.375 bits
+ 34  P       space    2.584 bits   5.255 bits       -2.672 bits
+ 35  space   1       13.118 bits  10.909 bits       +2.209 bits
+ 36  1       5       14.970 bits   3.375 bits       +11.594 bits
+ 37  5       space    2.584 bits  never seen
+ 38  space   T        3.903 bits   3.007 bits       +0.896 bits
+ 39  T       O        4.134 bits   3.191 bits       +0.943 bits
+ 40  O       D        4.992 bits   6.237 bits       -1.245 bits
+ 41  D       A        4.074 bits   4.412 bits       -0.338 bits
+ 42  A       Y        5.800 bits   5.138 bits       +0.663 bits
+ 43  Y       space    2.584 bits   0.912 bits       +1.672 bits
+ 44  space   S        4.400 bits   3.900 bits       +0.501 bits
+ 45  S       T        3.903 bits   3.178 bits       +0.724 bits
+ 46  T       O        4.134 bits   3.191 bits       +0.943 bits
+ 47  O       P        6.405 bits   6.030 bits       +0.375 bits
+ 48  P       space    2.584 bits   5.255 bits       -2.672 bits
+ 49  space   B        6.281 bits   4.411 bits       +1.870 bits
+ 50  B       L        5.003 bits   3.160 bits       +1.844 bits
+ 51  L       E        3.346 bits   2.612 bits       +0.734 bits
+ 52  E       S        4.400 bits   4.263 bits       +0.137 bits
+ 53  S       S        4.400 bits   4.163 bits       +0.238 bits
+ 54  S       I        4.202 bits   3.974 bits       +0.227 bits
+ 55  I       N        4.218 bits   1.930 bits       +2.288 bits
+ 56  N       G        6.123 bits   2.990 bits       +3.133 bits
+ 57  G       S        4.400 bits   5.469 bits       -1.069 bits
+ 58  S       space    2.584 bits   1.834 bits       +0.749 bits
+ 59  space   D        4.992 bits   5.115 bits       -0.123 bits
+ 60  D       A        4.074 bits   4.412 bits       -0.338 bits
+ 61  A       D        4.992 bits   4.119 bits       +0.874 bits
+ 62  D       U        5.547 bits   6.612 bits       -1.065 bits
+Mitali's slip: the byte before told 48.355 bits about the byte after, over 61 pairs of telegram.txt (0.793 a pair); 1 never seen

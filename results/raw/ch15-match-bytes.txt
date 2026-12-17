@@ -1,0 +1,18 @@
+# command: cargo run -q --release -- match --bytes data/english.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+text: data/english.txt; the counts: the first 664122 bytes; the albums: the held-out 73792 pairs of a byte and the byte after
+the matcher's score for (before, after): log₂ of after's share in before's row over its share of the whole text, each count plus 1
+      N   log₂ N   loss L        shown: log₂ N - L
+      2    1.000    0.585 bits    0.415 bits
+      4    2.000    1.320 bits    0.680 bits
+      8    3.000    2.163 bits    0.837 bits
+     16    4.000    3.075 bits    0.925 bits
+     32    5.000    4.018 bits    0.982 bits
+     64    6.000    4.984 bits    1.016 bits
+    128    7.000    5.965 bits    1.035 bits
+    256    8.000    6.950 bits    1.050 bits
+Mitali's slip: 1.050 bits shown on albums of 256 (log₂ N - L, InfoNCE), english.txt held-out, 73792 pairs; the ceiling log₂ 256 = 8

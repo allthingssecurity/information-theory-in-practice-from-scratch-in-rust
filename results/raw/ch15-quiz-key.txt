@@ -1,0 +1,55 @@
+# command: cargo run -q --release -- quiz ch15 --key (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/quiz/ch15.txt (7223 bytes, sha256 1711d04c1ce4)
+# date: 2026-12-17
+**ch15-1.** Gopal dadu's day of 16 forms: the message on its own is 1.5 bits a form, and with the town known it is 1 bit a form. How many bits does the town tell about the message?
+
+0.5 bits a form: knowing the town takes the message from 1.5 bits to 1, and the half bit saved is the mutual information.
+
+**ch15-2.** Another day: 8 forms, 4 to Delhi, all SEND MONEY, and 4 to Patna, all ARRIVED SAFELY. How many bits does the town tell about the message?
+
+1 bit a form: the town decides the message, so it tells all of the message's 1 bit.
+
+**ch15-3.** taar measures what the byte before tells about the byte after, in bits a byte, on Pride and Prejudice and on सेवासदन. Which is larger?
+  (a) the Hindi novel's
+  (b) the English novel's
+  (c) they are the same
+
+(a): 1.669 bits a byte for सेवासदन against 1.040 for the novel. Much of Hindi's comes from UTF-8 itself: inside a letter, the byte before nearly decides the byte after.
+
+**ch15-4.** The novel's bytes are shuffled, so that no byte has anything to do with its neighbour. The true answer is 0 bits, but taar's count says 0.005 bits a byte. Why, in one line?
+
+The table's shares are counted from one finite text, and by chance each row's shares differ a little from the column's, so the count finds a little information where there is none. A counted mutual information is never below 0, so with no link at all it can only come out too high.
+
+**ch15-5.** A cousin matches the 8 photos of a shaadi album to their 8 names. Her loss L, the average surprise of the right name, is 0.5 bits a photo. How many bits does that show the photos and names share?
+
+2.5 bits: log₂ 8 = 3, less the loss of 0.5.
+
+**ch15-6.** CLIP was trained with albums (batches) of 32,768 image and text pairs. At most how many bits a pair can its loss show, however good the matcher?
+
+15 bits: 2^15 = 32,768, so log₂ 32,768 = 15 (10.397 nats).
+
+**ch15-7.** taar's word matcher was trained only on albums of 8, where it shows 2.994 of the 3 bits it could. Measured on albums of 256 English and Hindi words, how many bits does the same matcher show?
+  (a) about 3, what it was trained on
+  (b) a little under 8
+  (c) more than 8
+
+(b): 7.784 bits. The matcher is the same; the bigger album lets the loss show more of the 8 bits the dictionary's pairs share, and never more than 8.
+
+**ch15-8.** Why can a matcher that picks the right partner among N never show more than log₂ N bits, however much the two sides share? One line.
+
+Its loss L is an average of surprises, never below 0, so log₂ N − L is at most log₂ N: a perfect matcher on an album of 8 shows 3 bits, and to show more it needs a bigger album.
+
+**ch15-9.** Read in 30 bins, the tanh network's last hidden layer falls from 9.96 to 2.42 bits about the input. Read with every binary digit, it stays at 12.00. What is it that falls, in one line?
+
+The reading, not the layer: tanh pushes the numbers into the bins at −1 and 1, so many patterns share a bin, while every pattern still gives numbers of its own; the fall depends on the bins.
+
+**ch15-10.** The same 12-lamp network with ReLU in place of tanh, read in 30 bins between 0 and its largest number. From epoch 0 to epoch 3,000, what does the last hidden layer's I(X;T) do?
+  (a) rises, then falls, as with tanh
+  (b) rises, with one small dip, and does not fall back
+  (c) stays at 12 bits
+
+(b): from 0.00 to 4.20 bits, with one dip near epoch 30 (1.51 to 1.02 bits) and no fall after it, as Saxe and colleagues (2018) found for ReLU.
+

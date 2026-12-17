@@ -1,0 +1,27 @@
+# command: cargo run -q --release -- mi --figures ch11-why-hindi-costs-more/bulletin-en.txt ch11-why-hindi-costs-more/bulletin-hi.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/ch11-why-hindi-costs-more/bulletin-en.txt (799 bytes, sha256 a97bd3ee22a1)
+# input: code/ch11-why-hindi-costs-more/bulletin-hi.txt (2593 bytes, sha256 a2670549fe0f)
+# date: 2026-12-17
+English: ch11-why-hindi-costs-more/bulletin-en.txt; Hindi: ch11-why-hindi-costs-more/bulletin-hi.txt; 12 lines, line k of one says what line k of the other says
+line  figures (English)    figures (Hindi)
+   1  3                    3
+   2  8 16 29              8 16 29
+   3  4 24                 4 24
+   4  -                    -
+   5  1 10                 1 10
+   6  18 24 32             18 24 32
+   7  -                    -
+   8  4 9                  4 9
+   9  16                   16
+  10  19                   19
+  11  20                   20
+  12  -                    -
+H(English figures): 3.189 bits a line
+H(Hindi figures): 3.189 bits a line
+H(English figures, Hindi figures): 3.189 bits a pair
+H(Hindi figures | English figures): 0.000 bits a line (Hindi figures, with English figures known)
+I(English figures; Hindi figures): 3.189 bits a line (mutual information: H(English figures) + H(Hindi figures) - H(English figures, Hindi figures))
+Mitali's slip: 3.189 bits a line (I(English figures; Hindi figures)), of log₂ 12 = 3.585 for which line it is

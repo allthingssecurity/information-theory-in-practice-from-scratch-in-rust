@@ -1,0 +1,88 @@
+# command: cargo run -q --release -- plane --bins B, B = 300 and 3000; plane --act relu --bins 100 (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# date: 2026-12-17
+lamps: 12 in a ring, each on or off: 4096 patterns; the rule says yes when at least 3 pairs of neighbours are both on (2280 of 4096)
+network: 12 inputs, hidden layers of 10, 7, 5, 4 and 3 squashed by tanh, 2 scores: 294 parameters
+recipe: 3000 epochs over 3481 training patterns (85%) in batches of 256, learning rate 0.1, seed 20130714; held-out: the other 615
+reading: each hidden number in 300 equal bins between -1 and 1
+H(X) = 12 bits (every pattern once); H(Y) = 0.991 bits (the rule)
+  epoch  held-out    I(X;T), layers 1 to 5 (bits)     I(T;Y), layers 1 to 5 (bits)
+      0  0.985 bits  12.00 12.00 12.00 12.00 11.99    0.991 0.991 0.991 0.991 0.985
+      1  0.976 bits  12.00 12.00 12.00 12.00 11.99    0.991 0.991 0.991 0.990 0.985
+      2  0.953 bits  12.00 12.00 12.00 12.00 11.99    0.991 0.991 0.991 0.991 0.987
+      3  0.916 bits  12.00 12.00 12.00 12.00 11.99    0.991 0.991 0.991 0.990 0.988
+      5  0.783 bits  12.00 12.00 12.00 12.00 11.99    0.991 0.991 0.991 0.991 0.990
+      7  0.561 bits  12.00 12.00 12.00 12.00 11.99    0.991 0.991 0.991 0.991 0.990
+     10  0.606 bits  12.00 12.00 12.00 12.00 11.98    0.991 0.991 0.991 0.991 0.990
+     20  0.439 bits  12.00 12.00 12.00 12.00 11.94    0.991 0.991 0.991 0.991 0.990
+     30  0.414 bits  12.00 12.00 12.00 12.00 11.83    0.991 0.991 0.991 0.991 0.991
+     50  0.358 bits  12.00 12.00 12.00 11.99 11.76    0.991 0.991 0.991 0.991 0.988
+     70  0.258 bits  12.00 12.00 12.00 11.99 11.55    0.991 0.991 0.991 0.991 0.990
+    100  0.363 bits  12.00 12.00 12.00 11.96 11.04    0.991 0.991 0.991 0.991 0.990
+    200  0.103 bits  12.00 12.00 12.00 11.86 10.30    0.991 0.991 0.991 0.991 0.991
+    300  0.047 bits  12.00 12.00 11.98 11.67  8.44    0.991 0.991 0.991 0.991 0.991
+    500  0.048 bits  12.00 12.00 11.97 11.50  7.26    0.991 0.991 0.991 0.991 0.991
+    700  0.050 bits  12.00 12.00 11.97 11.49  7.10    0.991 0.991 0.991 0.991 0.991
+   1000  0.053 bits  12.00 12.00 11.97 11.47  6.72    0.991 0.991 0.991 0.991 0.991
+   2000  0.056 bits  12.00 12.00 11.97 11.40  6.10    0.991 0.991 0.991 0.991 0.991
+   3000  0.058 bits  12.00 12.00 11.97 11.35  5.71    0.991 0.991 0.991 0.991 0.990
+every binary digit, no bins: I(X;T) at epoch 3000, layers 1 to 5: 12.00 12.00 12.00 12.00 12.00 bits; the lowest at any epoch read: 12.00 12.00 12.00 12.00 12.00 bits
+Mitali's slip: I(X;T) of layer 5 at epoch 3000: 5.71 bits in 300 bins (tanh); 12.00 with every binary digit; held-out 0.058 bits a pattern
+
+lamps: 12 in a ring, each on or off: 4096 patterns; the rule says yes when at least 3 pairs of neighbours are both on (2280 of 4096)
+network: 12 inputs, hidden layers of 10, 7, 5, 4 and 3 squashed by tanh, 2 scores: 294 parameters
+recipe: 3000 epochs over 3481 training patterns (85%) in batches of 256, learning rate 0.1, seed 20130714; held-out: the other 615
+reading: each hidden number in 3000 equal bins between -1 and 1
+H(X) = 12 bits (every pattern once); H(Y) = 0.991 bits (the rule)
+  epoch  held-out    I(X;T), layers 1 to 5 (bits)     I(T;Y), layers 1 to 5 (bits)
+      0  0.985 bits  12.00 12.00 12.00 12.00 12.00    0.991 0.991 0.991 0.991 0.991
+      1  0.976 bits  12.00 12.00 12.00 12.00 12.00    0.991 0.991 0.991 0.991 0.991
+      2  0.953 bits  12.00 12.00 12.00 12.00 12.00    0.991 0.991 0.991 0.991 0.991
+      3  0.916 bits  12.00 12.00 12.00 12.00 12.00    0.991 0.991 0.991 0.991 0.991
+      5  0.783 bits  12.00 12.00 12.00 12.00 12.00    0.991 0.991 0.991 0.991 0.991
+      7  0.561 bits  12.00 12.00 12.00 12.00 12.00    0.991 0.991 0.991 0.991 0.991
+     10  0.606 bits  12.00 12.00 12.00 12.00 12.00    0.991 0.991 0.991 0.991 0.991
+     20  0.439 bits  12.00 12.00 12.00 12.00 12.00    0.991 0.991 0.991 0.991 0.991
+     30  0.414 bits  12.00 12.00 12.00 12.00 12.00    0.991 0.991 0.991 0.991 0.991
+     50  0.358 bits  12.00 12.00 12.00 12.00 12.00    0.991 0.991 0.991 0.991 0.991
+     70  0.258 bits  12.00 12.00 12.00 12.00 12.00    0.991 0.991 0.991 0.991 0.991
+    100  0.363 bits  12.00 12.00 12.00 12.00 11.99    0.991 0.991 0.991 0.991 0.991
+    200  0.103 bits  12.00 12.00 12.00 12.00 11.92    0.991 0.991 0.991 0.991 0.991
+    300  0.047 bits  12.00 12.00 12.00 12.00 11.34    0.991 0.991 0.991 0.991 0.991
+    500  0.048 bits  12.00 12.00 12.00 12.00 10.68    0.991 0.991 0.991 0.991 0.991
+    700  0.050 bits  12.00 12.00 12.00 12.00 10.37    0.991 0.991 0.991 0.991 0.991
+   1000  0.053 bits  12.00 12.00 12.00 12.00 10.17    0.991 0.991 0.991 0.991 0.991
+   2000  0.056 bits  12.00 12.00 12.00 11.99  9.78    0.991 0.991 0.991 0.991 0.991
+   3000  0.058 bits  12.00 12.00 12.00 11.99  9.55    0.991 0.991 0.991 0.991 0.991
+every binary digit, no bins: I(X;T) at epoch 3000, layers 1 to 5: 12.00 12.00 12.00 12.00 12.00 bits; the lowest at any epoch read: 12.00 12.00 12.00 12.00 12.00 bits
+Mitali's slip: I(X;T) of layer 5 at epoch 3000: 9.55 bits in 3000 bins (tanh); 12.00 with every binary digit; held-out 0.058 bits a pattern
+
+lamps: 12 in a ring, each on or off: 4096 patterns; the rule says yes when at least 3 pairs of neighbours are both on (2280 of 4096)
+network: 12 inputs, hidden layers of 10, 7, 5, 4 and 3 squashed by ReLU, 2 scores: 294 parameters
+recipe: 3000 epochs over 3481 training patterns (85%) in batches of 256, learning rate 0.1, seed 20130714; held-out: the other 615
+reading: each hidden number in 100 equal bins between 0 and 78.69531 (0 and the largest number any hidden layer gave at any epoch read)
+H(X) = 12 bits (every pattern once); H(Y) = 0.991 bits (the rule)
+  epoch  held-out    I(X;T), layers 1 to 5 (bits)     I(T;Y), layers 1 to 5 (bits)
+      0  1.012 bits   4.60  1.42  0.04  0.00  0.00    0.175 0.053 0.002 0.000 0.000
+      1  0.995 bits   4.51  1.35  0.12  0.00  0.00    0.176 0.061 0.005 0.000 0.000
+      2  0.991 bits   4.51  1.45  0.33  0.00  0.00    0.182 0.070 0.018 0.000 0.000
+      3  0.982 bits   4.49  1.64  0.62  0.00  0.01    0.192 0.092 0.042 0.000 0.001
+      5  0.948 bits   4.53  2.09  1.27  0.37  0.57    0.222 0.140 0.131 0.031 0.066
+      7  0.874 bits   4.67  2.51  1.70  1.15  1.17    0.259 0.214 0.204 0.144 0.182
+     10  0.689 bits   5.04  3.12  1.96  1.67  1.63    0.359 0.362 0.360 0.324 0.337
+     20  0.665 bits   5.24  3.74  3.08  3.08  3.46    0.518 0.554 0.599 0.613 0.623
+     30  0.376 bits   5.16  3.49  2.78  2.78  3.09    0.560 0.622 0.645 0.629 0.686
+     50  0.229 bits   5.79  4.22  3.40  3.58  3.84    0.594 0.737 0.786 0.798 0.810
+     70  0.208 bits   6.53  4.48  3.66  3.67  4.01    0.639 0.774 0.824 0.832 0.852
+    100  0.134 bits   7.55  4.99  4.30  4.19  4.48    0.680 0.816 0.887 0.895 0.904
+    200  0.111 bits   9.44  6.06  5.08  4.67  4.87    0.814 0.922 0.933 0.937 0.949
+    300  0.060 bits  10.09  6.74  5.58  4.95  5.17    0.861 0.943 0.966 0.968 0.975
+    500  0.079 bits  10.43  7.00  5.65  5.28  5.56    0.887 0.954 0.975 0.980 0.982
+    700  0.100 bits  10.46  7.07  5.69  5.35  5.66    0.890 0.958 0.974 0.981 0.982
+   1000  0.110 bits  10.46  7.09  5.72  5.44  5.76    0.891 0.960 0.977 0.982 0.981
+   2000  0.126 bits  10.48  7.14  5.77  5.51  5.88    0.893 0.965 0.977 0.982 0.983
+   3000  0.136 bits  10.49  7.17  5.83  5.56  5.92    0.893 0.968 0.977 0.982 0.983
+every binary digit, no bins: I(X;T) at epoch 3000, layers 1 to 5: 12.00 12.00 12.00 12.00 12.00 bits; the lowest at any epoch read: 12.00 12.00 11.52 10.95 10.78 bits
+Mitali's slip: I(X;T) of layer 5 at epoch 3000: 5.92 bits in 100 bins (ReLU); 12.00 with every binary digit; held-out 0.136 bits a pattern

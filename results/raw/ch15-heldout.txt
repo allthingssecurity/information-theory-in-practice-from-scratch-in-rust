@@ -1,0 +1,13 @@
+# command: mkdir -p lab/out; tail -c 73792 data/english.txt > lab/out/heldout.txt; cargo run -q --release -- mi --bytes lab/out/heldout.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+text: lab/out/heldout.txt, 73792 bytes: 73791 pairs of a byte and the byte after it, 936 different
+H(before): 4.567 bits a byte
+H(after): 4.567 bits a byte
+H(before, after): 8.031 bits a pair
+H(after | before): 3.464 bits a byte (after, with before known)
+I(before; after): 1.102 bits a byte (mutual information: H(before) + H(after) - H(before, after))
+Mitali's slip: 1.102 bits a byte (I(before; after), mutual information), heldout.txt, 73792 bytes

@@ -35,6 +35,21 @@ const COMMANDS: &[(&str, &str, Run)] = &[
         taar::huffman::main,
     ),
     (
+        "match",
+        "pairs matched in albums of N: the bits shown, log₂ N - L (chapter 15)",
+        taar::matcher::main,
+    ),
+    (
+        "mi",
+        "what one thing tells about another: mutual information (chapter 15)",
+        taar::mi::main,
+    ),
+    (
+        "plane",
+        "a small network's layers read in bins: I(X;T), I(T;Y) (chapter 15)",
+        taar::plane::main,
+    ),
+    (
         "ppl",
         "bits said as a perplexity, per byte, character or word (chapter 8)",
         taar::ppl::main,

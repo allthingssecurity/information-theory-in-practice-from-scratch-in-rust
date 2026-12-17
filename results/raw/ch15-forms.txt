@@ -1,0 +1,17 @@
+# command: cargo run -q --release -- mi ch15-what-one-thing-tells/forms.tsv (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/ch15-what-one-thing-tells/forms.tsv (335 bytes, sha256 50592c7fbc35)
+# date: 2026-12-17
+pairs: ch15-what-one-thing-tells/forms.tsv, 16 pairs of town and message
+               SEND MONEY MANY HAPPY RETURNS ARRIVED SAFELY    all
+  Delhi                 4                  4              0      8
+  Patna                 4                  0              4      8
+  all                   8                  4              4     16
+H(town): 1.000 bits a pair
+H(message): 1.500 bits a pair
+H(town, message): 2.000 bits a pair
+H(message | town): 1.000 bits a pair (message, with town known)
+I(town; message): 0.500 bits a pair (mutual information: H(town) + H(message) - H(town, message))
+Mitali's slip: 0.500 bits a pair (I(town; message), mutual information), forms.tsv, 16 pairs; H(message) 1.500, with town known 1.000

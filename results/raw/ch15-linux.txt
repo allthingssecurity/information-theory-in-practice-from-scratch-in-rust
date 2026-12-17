@@ -1,0 +1,30 @@
+# command: sh code/tools/taar-check.sh; sh code/ch15-what-one-thing-tells/run.sh (Linux verification, at tag ch15)
+# machine: aarch64, 4 cores, 7 GiB, Ubuntu 26.04 LTS, Linux 7.0.0-28-generic (aarch64)
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# date: 2026-12-17
+# tag: ch15 = 62b0d44 "ch15: tag refresh (later fixes, quiz engine)"
+# os: Linux aarch64, kernel 7.0.0-28-generic
+# python: Python 3.14.4
+# referees: gzip 1.14; bzip2, a block-sorting file compressor.  Version 1.0.8, 13-Jul-2019.; xz (XZ Utils) 5.8.3; *** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***
+# timing: measured on one machine with other programs running; a reader's numbers will differ
+
+== sh code/tools/taar-check.sh
+test result: ok. 113 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+taar 0.15.0: builds clean, std only, tests pass (rustc 1.100.1 (20ddd0171 2026-11-25))
+taar-check exit: 0 (8 s)
+
+== sh code/ch15-what-one-thing-tells/run.sh
+ch15: all runs match the book (results/raw/ch15-*.txt)
+run.sh exit: 0 (40 s)
+
+== results/raw against the tag (header lines starting '# ' left out)
+ 17 files changed, 19 insertions(+), 19 deletions(-)
+-- results/raw/ch15-test.txt
+-test result: ok. 113 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
++test result: ok. 113 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+== timed lines on this machine (yours will differ)
+(none)
