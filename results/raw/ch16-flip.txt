@@ -1,0 +1,18 @@
+# command: cargo run -q --release -- wire --telegram --from data/english.txt --at 140 ch01-the-price-of-a-word/telegram.txt; wire --at 295 ch01-the-price-of-a-word/telegram.txt ... (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/ch01-the-price-of-a-word/telegram.txt (64 bytes, sha256 7689975c99a9)
+# date: 2026-12-17
+the telegram: 63 bytes, 504 binary digits plain; 210 coded by chapter 6's model, both ends having read english.txt in capitals
+plain, binary digit 140 of 504 flipped:
+  sent:    MANY HAPPY RETURNS OF THE DAY STOP 15 TODAY STOP BLESSINGS DADU
+  arrived: MANY HAPPY RETURNC OF THE DAY STOP 15 TODAY STOP BLESSINGS DADU
+coded, binary digit 140 of 210 flipped:
+  sent:    MANY HAPPY RETURNS OF THE DAY STOP 15 TODAY STOP BLESSINGS DADU
+  arrived: MANY HAPPY RETURNS OF THE DAY STOP 15 TODAY THAT YOUNG LAD, REJ
+
+flipped: binary digit 295 of 512, in byte 37: 00110101 became 00110111
+wrote: lab/out/telegram-295.txt, 64 bytes
+MANY HAPPY RETURNS OF THE DAY STOP 17 TODAY STOP BLESSINGS DADU

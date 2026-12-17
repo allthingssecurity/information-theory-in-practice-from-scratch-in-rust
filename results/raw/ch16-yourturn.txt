@@ -1,0 +1,31 @@
+# command: cargo run -q --release -- wire --signs --forget --block 32 --hidden 64 data/english.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+text: data/english.txt, 737914 bytes; training text: the first 664122 bytes; held-out text: the last 73792 bytes
+network: 8 bytes known, 16 numbers a byte, two hidden layers of 64: 33152 parameters; chapter 9's recipe, 60000 steps, seed 20130714
+sent: each of 4 machines sends every slope's sign, 1 binary digit, and one fp16 average size a block of 32: 33152 + 16 × 1036 = 49728 binary digits a step; what the signs lose is forgotten
+   step   held-out text      binary digits sent   minutes
+      0   8.068 bits a byte                   0     0.00
+   6000   3.129 bits a byte          1193472000     0.09
+  12000   3.292 bits a byte          2386944000     0.19
+  18000   3.493 bits a byte          3580416000     0.30
+  24000   3.683 bits a byte          4773888000     0.40
+  30000   3.676 bits a byte          5967360000     0.51
+  36000   3.647 bits a byte          7160832000     0.60
+  42000   3.643 bits a byte          8354304000     0.69
+  48000   3.680 bits a byte          9547776000     0.80
+  54000   3.636 bits a byte         10741248000     0.91
+  60000   3.613 bits a byte         11934720000     1.00
+Mitali's slip: 3.613 bits a byte (held-out, 33152 parameters after 60000 steps, slopes sent as signs, no memory, 49728 binary digits a machine a step), english.txt last 10%, 73792 bytes
+
+1000000 data digits, random; each code sent down a wire that flips a digit with chance 0.2 (seed 20130714)
+the capacity: 1 − H(0.2) = 0.2781 bits a digit sent
+code                    rate   digits sent    flips   blocks seen  data digits wrong  share wrong
+none                   1.000       1000000   199969             0             199969  0.199969
+a check digit after 7  0.875       1142864   228657         69955             199983  0.199983
+Hamming(7,4)           0.571       1750000   350612        190391             196621  0.196621
+repeat 3 times         0.333       3000000   600732        480063             104255  0.104255
+repeat 5 times         0.200       5000000  1000220        671635              58207  0.058207

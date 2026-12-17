@@ -36,8 +36,11 @@
 //! (`quant`). Chapter 15 measures what one thing tells about another from a
 //! two-way table, the mutual information (`mi`), shows how many bits a
 //! matcher that picks a partner among N can show (`matcher`), and reads a
-//! small network's layers in bins as it learns (`plane`). It is learning
-//! code: not audited, and not meant for anyone's real data.
+//! small network's layers in bins as it learns (`plane`). Chapter 16 sends
+//! binary digits down a wire that flips some of them, adds digits back on
+//! purpose so that the far end can find and mend the flips (`wire`), and
+//! trains the network with its slopes sent as signs (`signs`). It is
+//! learning code: not audited, and not meant for anyone's real data.
 
 #![forbid(unsafe_code)]
 
@@ -59,8 +62,10 @@ pub mod ppl;
 pub mod quant;
 pub mod quiz;
 pub mod sample;
+pub mod signs;
 pub mod surprise;
 pub mod tune;
+pub mod wire;
 pub mod xent;
 
 /// The version `taar --version` prints.

@@ -1,0 +1,67 @@
+# command: python3 code/ch16-a-noisy-wire/byhand.py --answers (Python 3.15.2)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# date: 2026-12-17
+§16.2 letter-shift 11111, figure-shift 11011: they differ in the third unit only
+§16.2 the figure 5 is 00001 and 9 is 00011: one unit flipped turns 15 into 19
+§16.1 ASCII 5 is 00110101 and 7 is 00110111: digit 7 of the byte flipped turns 15 into 17
+§16.3 1,000,000 digits at p = 0.01: about 1,000,000 × 0.01 = 10,000 flips
+§16.4 H(0.01) = 0.01 × log₂(1/0.01) + 0.99 × log₂(1/0.99) = 0.0664 + 0.0144 = 0.0808; capacity 1 − 0.0808 = 0.9192 bits a digit sent
+§16.4 H(0.1) = 0.1 × log₂(1/0.1) + 0.9 × log₂(1/0.9) = 0.3322 + 0.1368 = 0.4690; capacity 1 − 0.4690 = 0.5310 bits a digit sent
+§16.4 H(0.5) = 0.5 × log₂(1/0.5) + 0.5 × log₂(1/0.5) = 0.5000 + 0.5000 = 1.0000; capacity 1 − 1.0000 = 0.0000 bits a digit sent
+§16.4 logs by calculator: log₂(1/0.1) = 3.322, log₂(1/0.9) = 0.152, log₂(1/0.01) = 6.644, log₂(1/0.99) = 0.0145
+§16.4 the row sent 0: 0.45 / 0.5 = 0.9 arrive as 0, 0.05 / 0.5 = 0.1 arrive as 1
+§16.4 the two-way table at p = 0.1, sent 0 or 1 half the time: 0→0 0.45, 0→1 0.05, 1→0 0.05, 1→1 0.45
+§16.4 H(received) = 1 bit; H(received | sent) = H(0.1) = 0.4690; I(sent; received) = 1 − 0.4690 = 0.5310 bits
+§16.4 Shannon's 1,000 digits a second at 1 in 100 flipped: 1000 × 0.0808 = 81 lost, 1000 − 81 = 919 bits a second, not 1000 − 10 = 990
+§16.4 where capacity is one half: H(p) = 0.5 near p = 0.11 (H(0.11) = 0.4999, 0.500)
+§16.5 repeat 3, two or three of three flipped: 3 × 0.01^2 × 0.99 + 0.01^3 = 0.000298; measured 0.000271 (ch16-codes.txt)
+§16.5 repeat 5, three or more of five flipped: 10 × 0.01^3 × 0.99^2 + ... = 0.0000099; measured 0.000015 (15 of 1,000,000, ch16-codes.txt)
+§16.5 rates: repeat 3 sends 1 digit of data in 3, 0.333; repeat 5, 0.200; capacity at 0.01 is 0.9192
+§16.6 1,000,000 / 7 = 142,857.1
+§16.6 one flip among 8: 8 × 0.01 × 0.99^7 = 0.0746; three flips: 56 × 0.01^3 × 0.99^5 = 0.00005; pairs among 8 places: 8 × 7 / 2 = 28
+§16.6 1,000,000 data digits in blocks of 7: 142,858 blocks of 8 digits sent; rate 7/8 = 0.875
+§16.6 a block seen hit when an odd number of its 8 digits flip: 0.07462 × 142,858 = 10,660; measured 10,733 (ch16-codes.txt)
+§16.6 two flips in 8: 28 × 0.01^2 × 0.99^6 = 0.00264 of the blocks, unseen
+§16.7 data 1011 in places 3, 5, 6, 7; check 4 = 5+6+7 = 0+1+1 → 0; check 2 = 3+6+7 = 1+1+1 → 1; check 1 = 3+5+7 = 1+0+1 → 0: sent 0110011
+§16.7 place 6 flips: arrived 0110001; groups 4567 1, 2367 1, 1357 0: 110 in binary is 6; turn place 6 back
+§16.7 places 3 and 5 flip: groups read 110 = 6, the wrong place: three digits now wrong
+§16.7 none of 7 flips: 0.99^7 = 0.932065; exactly one: 7 × 0.01 × 0.99^6 = 0.065904
+§16.7 a block of 7 is mended when at most one flips: 0.99^7 + 7 × 0.01 × 0.99^6 = 0.997969; two or more: 0.002031
+§16.7 then about 3 of the 7 places are wrong: 3/7 × 0.002031 = 0.000870 of the digits; measured 0.000832 (ch16-codes.txt)
+§16.7 rate 4/7 = 0.571; every pair of the 16 codewords differs in at least 3 places
+§16.9 plain: 504 digits, none flipped: 0.99^504 = 0.0063, about 63 of 10,000; measured 64 (ch16-telegram.txt)
+§16.9 plain, Hamming: 882 digits, 126 blocks of 7, each mended with chance 0.997969: 0.997969^126 = 0.774, about 7,740 of 10,000; measured 7,693 (ch16-telegram.txt)
+§16.9 coded: 210 digits, none flipped: 0.99^210 = 0.1212, about 1,212 of 10,000; measured 1,247 (ch16-telegram.txt)
+§16.9 coded, Hamming: 371 digits, 53 blocks of 7, each mended with chance 0.997969: 0.997969^53 = 0.898, about 8,978 of 10,000; measured 9,003 (ch16-telegram.txt)
+§16.9 the coded telegram: 210 / 4 = 52.5, so 53 blocks; 53 × 7 = 371
+§16.9 the bulletin coded, then Hamming(7,4): 495 × 8 × 7/4 = 6,930 digits, against the plain 6,392: 8.4% more
+§16.10 slopes 0.3, −0.1, 0.2, 0.4: average size (0.3 + 0.1 + 0.2 + 0.4) / 4 = 0.25; sent +0.25, −0.25, +0.25, +0.25
+§16.10 lost, meant − sent: 0.3 − 0.25, −0.1 − (−0.25), 0.2 − 0.25, 0.4 − 0.25
+§16.10 kept in the memory, meant less sent: +0.05, +0.15, −0.05, +0.15
+§16.10 the same slopes next step, plus the memory: +0.35, +0.05, +0.15, +0.55; average size 0.275; sent +0.275, +0.275, +0.275, +0.275
+§16.10 after two steps, sent and kept make what was meant, 0.6, −0.2, 0.4, 0.8: +0.525 and +0.075 make +0.60; +0.025 and −0.225 make −0.20; +0.525 and −0.125 make +0.40; +0.525 and +0.275 make +0.80
+§16.10 33,152 / 256 = 129.5, so 130 blocks
+§16.10 in all: 35,232 × 4 × 60,000 = 8,455,680,000; 1,060,864 × 4 × 60,000 = 254,607,360,000
+§16.10 small network: 33,152 slopes × 32 = 1,060,864 digits in full; as signs 33,152 + 16 × 130 = 35,232; 30.1 times fewer
+§16.10 chapter 9's network: 168,704 slopes × 32 = 5,398,528 digits in full; as signs 168,704 + 16 × 659 = 179,248; 30.1 times fewer
+§16.10 1 + 16/256 = 1.0625 digits a slope
+§16.10 held-out bits a byte: full 2.044, signs with memory 2.040, without 3.450 (ch16-signs-*.txt): 1.406 worse without
+§16.10 Bernstein et al. 2018, Table 1: 64Md against 2Md, 32 times fewer
+-- answers --
+§G16.1 329,024 of the 352,031 bytes from the first difference to the end (ch16-novel.txt)
+§G16.2 no: 0.010044 against 0.010056 with no code; the check digit sees 10,733 blocks hit and mends none (ch16-codes.txt)
+§G16.3 worse: 3.450 bits a byte without the memory, 2.040 with it, 2.044 in full (ch16-signs-*.txt)
+§16.Y1 H(0.2) = 0.2 × log₂ 5 + 0.8 × log₂ 1.25 = 0.4644 + 0.2575 = 0.7219; capacity 0.2781
+§16.Y1 only repeat 5, rate 0.200, is below 0.2781; Hamming (0.571), repeat 3 (0.333) and the check digit (0.875) are above
+§16.Y2 data 0110: check 4 = 1+1+0 → 0, check 2 = 0+1+0 → 1, check 1 = 0+1+0 → 1: sent 1100110
+§16.Y2 place 3 flips: 1110110; groups 4567 0, 2367 1, 1357 1: 011 = 3
+§quiz capacity at p = 0.1: 1 − 0.4690 = 0.531
+§quiz groups read 1, 1, 0: 110 in binary is 4 + 2 + 0 = 6
+§quiz repeat 3 at p = 0.01: about 3 × 0.01^2 = 0.0003 (0.000298)
+§quiz 33,152 slopes as signs, fp16 a block of 256: 33,152 + 16 × 130 = 35,232
+§P5.R1 chances 3/4 and 1/4: 3/4 × 0.415 + 1/4 × 2 = 0.811 bits
+§P5.R2 a letter with chance 0.9: log₂(1/0.9) = 0.152 bits; a Huffman codeword is at least 1 digit
+§P5.R3 4 bits a weight + 16 / 32 for the scale = 4 + 0.5 = 4.5 bits a weight
+§P5.R4 4.529 − 3.489 = 1.040 bits a byte

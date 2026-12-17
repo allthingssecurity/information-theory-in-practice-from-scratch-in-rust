@@ -105,6 +105,11 @@ const COMMANDS: &[(&str, &str, Run)] = &[
         taar::tune::main,
     ),
     (
+        "wire",
+        "a wire that flips binary digits, and codes against it (chapter 16)",
+        taar::wire::main,
+    ),
+    (
         "xent",
         "a text coded with another text's chances: cross-entropy, KL (chapter 7)",
         taar::xent::main,

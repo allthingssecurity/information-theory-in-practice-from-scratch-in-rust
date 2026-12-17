@@ -1,0 +1,163 @@
+# command: sh code/tools/taar-check.sh; sh code/ch16-a-noisy-wire/run.sh (Linux verification, at tag ch16)
+# machine: aarch64, 4 cores, 7 GiB, Ubuntu 26.04 LTS, Linux 7.0.0-28-generic (aarch64)
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# date: 2026-12-17
+# tag: ch16 = 753f628 "ch16: tag refresh (later fixes, quiz engine)"
+# os: Linux aarch64, kernel 7.0.0-28-generic
+# python: Python 3.14.4
+# referees: gzip 1.14; bzip2, a block-sorting file compressor.  Version 1.0.8, 13-Jul-2019.; xz (XZ Utils) 5.8.3; *** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***
+# timing: measured on one machine with other programs running; a reader's numbers will differ
+
+== sh code/tools/taar-check.sh
+test result: ok. 125 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+taar 0.16.0: builds clean, std only, tests pass (rustc 1.100.1 (20ddd0171 2026-11-25))
+taar-check exit: 0 (1 s)
+
+== sh code/ch16-a-noisy-wire/run.sh
+ch16: all runs match the book (results/raw/ch16-*.txt)
+run.sh exit: 0 (209 s)
+
+== results/raw against the tag (header lines starting '# ' left out)
+ 15 files changed, 55 insertions(+), 55 deletions(-)
+-- results/raw/ch16-signs-forget.txt
+-  12000   3.084 bits a byte          1691136000     0.15
+-  18000   3.191 bits a byte          2536704000     0.23
+-  24000   3.263 bits a byte          3382272000     0.31
+-  30000   3.308 bits a byte          4227840000     0.39
+-  36000   3.378 bits a byte          5073408000     0.46
+-  42000   3.445 bits a byte          5918976000     0.55
+-  48000   3.466 bits a byte          6764544000     0.63
+-  54000   3.470 bits a byte          7610112000     0.71
+-  60000   3.450 bits a byte          8455680000     0.80
++  12000   3.084 bits a byte          1691136000     0.16
++  18000   3.191 bits a byte          2536704000     0.24
++  24000   3.263 bits a byte          3382272000     0.32
++  30000   3.308 bits a byte          4227840000     0.40
++  36000   3.378 bits a byte          5073408000     0.48
++  42000   3.445 bits a byte          5918976000     0.57
++  48000   3.466 bits a byte          6764544000     0.65
++  54000   3.470 bits a byte          7610112000     0.73
++  60000   3.450 bits a byte          8455680000     0.81
+-- results/raw/ch16-signs-full.txt
+-   6000   2.333 bits a byte         25460736000     0.05
+-  12000   2.211 bits a byte         50921472000     0.11
+-  18000   2.169 bits a byte         76382208000     0.17
+-  24000   2.138 bits a byte        101842944000     0.22
+-  30000   2.112 bits a byte        127303680000     0.29
+-  36000   2.094 bits a byte        152764416000     0.35
+-  42000   2.079 bits a byte        178225152000     0.41
+-  48000   2.068 bits a byte        203685888000     0.48
+-  54000   2.053 bits a byte        229146624000     0.55
+-  60000   2.044 bits a byte        254607360000     0.62
++   6000   2.333 bits a byte         25460736000     0.07
++  12000   2.211 bits a byte         50921472000     0.15
++  18000   2.169 bits a byte         76382208000     0.23
++  24000   2.138 bits a byte        101842944000     0.31
++  30000   2.112 bits a byte        127303680000     0.39
++  36000   2.094 bits a byte        152764416000     0.46
++  42000   2.079 bits a byte        178225152000     0.54
++  48000   2.068 bits a byte        203685888000     0.61
++  54000   2.053 bits a byte        229146624000     0.68
++  60000   2.044 bits a byte        254607360000     0.76
+-- results/raw/ch16-signs-memory.txt
+-  12000   2.217 bits a byte          1691136000     0.18
+-  18000   2.169 bits a byte          2536704000     0.27
+-  24000   2.134 bits a byte          3382272000     0.36
+-  30000   2.114 bits a byte          4227840000     0.45
+-  36000   2.097 bits a byte          5073408000     0.54
+-  42000   2.075 bits a byte          5918976000     0.64
+-  48000   2.060 bits a byte          6764544000     0.73
+-  54000   2.047 bits a byte          7610112000     0.83
+-  60000   2.040 bits a byte          8455680000     0.91
++  12000   2.217 bits a byte          1691136000     0.17
++  18000   2.169 bits a byte          2536704000     0.25
++  24000   2.134 bits a byte          3382272000     0.33
++  30000   2.114 bits a byte          4227840000     0.41
++  36000   2.097 bits a byte          5073408000     0.49
++  42000   2.075 bits a byte          5918976000     0.57
++  48000   2.060 bits a byte          6764544000     0.65
++  54000   2.047 bits a byte          7610112000     0.73
++  60000   2.040 bits a byte          8455680000     0.81
+-- results/raw/ch16-test.txt
+-test result: ok. 125 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
++test result: ok. 125 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+-- results/raw/ch16-yourturn.txt
+-   6000   3.129 bits a byte          1193472000     0.09
+-  12000   3.292 bits a byte          2386944000     0.19
+-  18000   3.493 bits a byte          3580416000     0.30
+-  24000   3.683 bits a byte          4773888000     0.40
+-  30000   3.676 bits a byte          5967360000     0.51
+-  36000   3.647 bits a byte          7160832000     0.60
+-  42000   3.643 bits a byte          8354304000     0.69
+-  48000   3.680 bits a byte          9547776000     0.80
+-  54000   3.636 bits a byte         10741248000     0.91
+-  60000   3.613 bits a byte         11934720000     1.00
++   6000   3.129 bits a byte          1193472000     0.08
++  12000   3.292 bits a byte          2386944000     0.16
++  18000   3.493 bits a byte          3580416000     0.25
++  24000   3.683 bits a byte          4773888000     0.33
++  30000   3.676 bits a byte          5967360000     0.41
++  36000   3.647 bits a byte          7160832000     0.49
++  42000   3.643 bits a byte          8354304000     0.57
++  48000   3.680 bits a byte          9547776000     0.65
++  54000   3.636 bits a byte         10741248000     0.72
++  60000   3.613 bits a byte         11934720000     0.80
+
+== timed lines on this machine (yours will differ)
+results/raw/ch16-byhand.txt:§16.4 the two-way table at p = 0.1, sent 0 or 1 half the time: 0→0 0.45, 0→1 0.05, 1→0 0.05, 1→1 0.45
+results/raw/ch16-byhand.txt:§16.4 Shannon's 1,000 digits a second at 1 in 100 flipped: 1000 × 0.0808 = 81 lost, 1000 − 81 = 919 bits a second, not 1000 − 10 = 990
+results/raw/ch16-signs-forget.txt:   step   held-out text      binary digits sent   minutes
+results/raw/ch16-signs-full.txt:   step   held-out text      binary digits sent   minutes
+results/raw/ch16-signs-memory.txt:   step   held-out text      binary digits sent   minutes
+results/raw/ch16-yourturn.txt:   step   held-out text      binary digits sent   minutes
+
+######## the QUICK=1 run, before the full one
+# command: sh code/tools/taar-check.sh; QUICK=1 sh code/ch16-a-noisy-wire/run.sh (Linux verification, at tag ch16)
+# machine: aarch64, 4 cores, 7 GiB, Ubuntu 26.04 LTS, Linux 7.0.0-28-generic (aarch64)
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# input: code/data/hindi.txt (1106879 bytes, sha256 0c312c7a6aa5)
+# date: 2026-12-17
+# tag: ch16 = 753f628 "ch16: tag refresh (later fixes, quiz engine)"
+# os: Linux aarch64, kernel 7.0.0-28-generic
+# python: Python 3.14.4
+# referees: gzip 1.14; bzip2, a block-sorting file compressor.  Version 1.0.8, 13-Jul-2019.; xz (XZ Utils) 5.8.3; *** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***
+# timing: measured on one machine with other programs running; a reader's numbers will differ
+
+== sh code/tools/taar-check.sh
+test result: ok. 125 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+taar 0.16.0: builds clean, std only, tests pass (rustc 1.100.1 (20ddd0171 2026-11-25))
+taar-check exit: 0 (9 s)
+
+== QUICK=1 sh code/ch16-a-noisy-wire/run.sh
+Mitali's slip: 4.956 bits a byte (order-4 model learned as it goes, arithmetic coding, nothing else stored), bulletin-en.txt, 799 bytes
+wrote: lab/out/bulletin-hit.ctx, 495 bytes
+     0.5       1.0000       0.0000
+repeat 5 times         0.200         50000      496           486                  0  0.000000
+wrote: lab/out/bulletin-hamming.txt, 799 bytes
+bytes that differ: 1 of 799; the first is byte 742
+coded, repeat 3 times               630      92 of 100         2.50
+    the first that arrived wrong: MANY HAPPY RETURNS OF THE DAY STOP 15|.ONE HE NEVER RELIEVED CO
+Mitali's slip: 2.666 bits a byte (held-out, 33152 parameters after 3000 steps, slopes sent in full, 1060864 binary digits a machine a step), english.txt last 10%, 73792 bytes
+Mitali's slip: 3.343 bits a byte (held-out, 33152 parameters after 3000 steps, slopes sent as signs, no memory, 35232 binary digits a machine a step), english.txt last 10%, 73792 bytes
+Mitali's slip: 2.682 bits a byte (held-out, 33152 parameters after 3000 steps, slopes sent as signs, with a memory, 35232 binary digits a machine a step), english.txt last 10%, 73792 bytes
+§P5.R2 a letter with chance 0.9: log₂(1/0.9) = 0.152 bits; a Huffman codeword is at least 1 digit
+§P5.R3 4 bits a weight + 16 / 32 for the scale = 4 + 0.5 = 4.5 bits a weight
+§P5.R4 4.529 − 3.489 = 1.040 bits a byte
+ch16: QUICK=1, short trainings; no fixed numbers checked
+run.sh exit: 0 (15 s)
+
+== results/raw against the tag (header lines starting '# ' left out)
+(no difference outside the header lines)
+
+== timed lines on this machine (yours will differ)
+results/raw/ch16-byhand.txt:§16.4 the two-way table at p = 0.1, sent 0 or 1 half the time: 0→0 0.45, 0→1 0.05, 1→0 0.05, 1→1 0.45
+results/raw/ch16-byhand.txt:§16.4 Shannon's 1,000 digits a second at 1 in 100 flipped: 1000 × 0.0808 = 81 lost, 1000 − 81 = 919 bits a second, not 1000 − 10 = 990
+results/raw/ch16-signs-forget.txt:   step   held-out text      binary digits sent   minutes
+results/raw/ch16-signs-full.txt:   step   held-out text      binary digits sent   minutes
+results/raw/ch16-signs-memory.txt:   step   held-out text      binary digits sent   minutes
+results/raw/ch16-yourturn.txt:   step   held-out text      binary digits sent   minutes

@@ -30,7 +30,7 @@ const SHARED: f64 = ((1u64 << 16) - 256) as f64;
 
 /// One row of the two-way table, filled in as the text goes by: each byte
 /// seen after one context with its count, and the count of them all.
-#[derive(Default)]
+#[derive(Default, Clone)]
 pub struct Row {
     pub seen: Vec<(u8, u32)>,
     pub total: u32,
@@ -53,6 +53,7 @@ pub fn blend(p: &mut [f64], row: &Row) {
 
 /// The adaptive model: a row for every context of 0 to k symbols met so
 /// far, and nothing else.
+#[derive(Clone)]
 pub struct Adaptive {
     k: usize,
     symbols: usize,

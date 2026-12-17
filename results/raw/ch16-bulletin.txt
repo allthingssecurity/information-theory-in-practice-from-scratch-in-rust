@@ -1,0 +1,27 @@
+# command: cargo run -q --release -- wire --code C ch11-why-hindi-costs-more/bulletin-en.txt ..., C = none, parity, hamming (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/ch11-why-hindi-costs-more/bulletin-en.txt (799 bytes, sha256 a97bd3ee22a1)
+# date: 2026-12-17
+sent: ch11-why-hindi-costs-more/bulletin-en.txt, 799 bytes, 6392 binary digits; code: none, 6392 digits on the wire
+the wire: each digit flipped with chance 0.01 (seed 20130714): 57 flipped
+the far end: 0 blocks seen hit; 57 data digits still wrong, in 56 bytes
+wrote: lab/out/bulletin-none.txt, 799 bytes
+bytes that differ: 56 of 799; the first is byte 4
+from the first to the end: 796 bytes, 56 of them differ
+
+sent: ch11-why-hindi-costs-more/bulletin-en.txt, 799 bytes, 6392 binary digits; code: a check digit after 7, 7312 digits on the wire
+the wire: each digit flipped with chance 0.01 (seed 20130714): 66 flipped
+the far end: 64 blocks seen hit; 64 data digits still wrong, in 64 bytes
+wrote: lab/out/bulletin-parity.txt, 799 bytes
+bytes that differ: 64 of 799; the first is byte 3
+from the first to the end: 797 bytes, 64 of them differ
+
+sent: ch11-why-hindi-costs-more/bulletin-en.txt, 799 bytes, 6392 binary digits; code: Hamming(7,4), 11186 digits on the wire
+the wire: each digit flipped with chance 0.01 (seed 20130714): 109 flipped
+the far end: 108 blocks seen hit; 1 data digits still wrong, in 1 bytes
+wrote: lab/out/bulletin-hamming.txt, 799 bytes
+bytes that differ: 1 of 799; the first is byte 742
+from the first to the end: 58 bytes, 1 of them differ
+

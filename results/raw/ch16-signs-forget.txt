@@ -1,0 +1,22 @@
+# command: cargo run -q --release -- wire --signs --forget --hidden 64 data/english.txt (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+text: data/english.txt, 737914 bytes; training text: the first 664122 bytes; held-out text: the last 73792 bytes
+network: 8 bytes known, 16 numbers a byte, two hidden layers of 64: 33152 parameters; chapter 9's recipe, 60000 steps, seed 20130714
+sent: each of 4 machines sends every slope's sign, 1 binary digit, and one fp16 average size a block of 256: 33152 + 16 × 130 = 35232 binary digits a step; what the signs lose is forgotten
+   step   held-out text      binary digits sent   minutes
+      0   8.068 bits a byte                   0     0.00
+   6000   3.020 bits a byte           845568000     0.08
+  12000   3.084 bits a byte          1691136000     0.15
+  18000   3.191 bits a byte          2536704000     0.23
+  24000   3.263 bits a byte          3382272000     0.31
+  30000   3.308 bits a byte          4227840000     0.39
+  36000   3.378 bits a byte          5073408000     0.46
+  42000   3.445 bits a byte          5918976000     0.55
+  48000   3.466 bits a byte          6764544000     0.63
+  54000   3.470 bits a byte          7610112000     0.71
+  60000   3.450 bits a byte          8455680000     0.80
+Mitali's slip: 3.450 bits a byte (held-out, 33152 parameters after 60000 steps, slopes sent as signs, no memory, 35232 binary digits a machine a step), english.txt last 10%, 73792 bytes

@@ -1,0 +1,23 @@
+# command: cargo run -q --release -- wire --at 800000 on data/english.txt and on its ctx file; ctx --decode; wire --compare (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: data/english.txt (737914 bytes, sha256 ec5006ab5edb)
+# date: 2026-12-17
+flipped: binary digit 800000 of 5903312, in byte 100000: 01101101 became 01101100
+wrote: lab/out/novel-hit.txt, 737914 bytes
+bytes that differ: 1 of 737914; the first is byte 100000
+from the first to the end: 637915 bytes, 1 of them differ
+english.txt  t your knowing _only_ six accomplished women.|I rather wonde
+novel-hit.txt t your knowing _only_ six accolplished women.|I rather wonde
+
+wrote: lab/out/novel.ctx, 182432 bytes
+Mitali's slip: 1.978 bits a byte (order-4 model learned as it goes, arithmetic coding, nothing else stored), english.txt, 737914 bytes
+flipped: binary digit 800000 of 1459456, in byte 100000: 00011100 became 00011101
+wrote: lab/out/novel-hit.ctx, 182432 bytes
+read: lab/out/novel-hit.ctx, 182432 bytes: order 4, then 182418 bytes of coded text
+wrote: lab/out/novel-hit-ctx.txt, 737914 bytes
+bytes that differ: 329024 of 737914; the first is byte 385884
+from the first to the end: 352031 bytes, 329024 of them differ
+english.txt  aining two sheets of letter paper, written|quite through, in
+novel-hit-ctx.txt aining two sheets of letter paration in a real to leave a be

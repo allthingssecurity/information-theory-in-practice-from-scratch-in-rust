@@ -325,7 +325,7 @@ impl Net {
     }
 
     /// Each layer's weights sideways, one thread a layer (three).
-    fn sideways_weights(&self) -> Vec<Vec<f32>> {
+    pub fn sideways_weights(&self) -> Vec<Vec<f32>> {
         std::thread::scope(|sc| {
             let hs: Vec<_> = (self.layers.iter())
                 .map(|l| sc.spawn(move || sideways(&self.p[l.w..l.b], l.n_in)))

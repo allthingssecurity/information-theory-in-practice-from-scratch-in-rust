@@ -1,0 +1,22 @@
+# command: cargo run -q --release -- wire --codes; wire --codes --flip 0.1 (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# date: 2026-12-17
+1000000 data digits, random; each code sent down a wire that flips a digit with chance 0.01 (seed 20130714)
+the capacity: 1 − H(0.01) = 0.9192 bits a digit sent
+code                    rate   digits sent    flips   blocks seen  data digits wrong  share wrong
+none                   1.000       1000000    10056             0              10056  0.010056
+a check digit after 7  0.875       1142864    11487         10733              10044  0.010044
+Hamming(7,4)           0.571       1750000    17519         17023                832  0.000832
+repeat 3 times         0.333       3000000    29900         29625                271  0.000271
+repeat 5 times         0.200       5000000    49945         48935                 15  0.000015
+
+1000000 data digits, random; each code sent down a wire that flips a digit with chance 0.1 (seed 20130714)
+the capacity: 1 − H(0.1) = 0.5310 bits a digit sent
+code                    rate   digits sent    flips   blocks seen  data digits wrong  share wrong
+none                   1.000       1000000   100021             0             100021  0.100021
+a check digit after 7  0.875       1142864   114319         59333              99884  0.099884
+Hamming(7,4)           0.571       1750000   175505        129142              67409  0.067409
+repeat 3 times         0.333       3000000   300713        270498              28135  0.028135
+repeat 5 times         0.200       5000000   500046        409404               8529  0.008529

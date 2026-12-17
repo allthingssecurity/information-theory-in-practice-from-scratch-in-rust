@@ -1,0 +1,34 @@
+# command: cargo run -q --release -- ctx --encode ch11-why-hindi-costs-more/bulletin-en.txt lab/out/bulletin.ctx; wire --at 2000 ...; ctx --decode ...; wire --compare ... (in code/)
+# machine: Apple M4 Pro, 12 cores, 48 GiB, macOS 27.2.1 (arm64), model Mac16,8
+# rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+# build: cargo build --release -j 2, profile release
+# input: code/ch11-why-hindi-costs-more/bulletin-en.txt (799 bytes, sha256 a97bd3ee22a1)
+# date: 2026-12-17
+wrote: lab/out/bulletin.ctx, 495 bytes
+Mitali's slip: 4.956 bits a byte (order-4 model learned as it goes, arithmetic coding, nothing else stored), bulletin-en.txt, 799 bytes
+flipped: binary digit 2000 of 3960, in byte 250: 10111001 became 10111000
+wrote: lab/out/bulletin-hit.ctx, 495 bytes
+read: lab/out/bulletin-hit.ctx, 495 bytes: order 4, then 481 bytes of coded text
+wrote: lab/out/bulletin-hit.txt, 799 bytes
+bytes that differ: 429 of 799; the first is byte 349
+from the first to the end: 451 bytes, 429 of them differ
+bulletin-en.txt , for line repairs.|Vegetable market: potatoes 18 rupees a k
+bulletin-hit.txt , for line repairs.|Vegetable lowest 29 forning twnk T loate
+
+--- the bulletin as it arrived:
+Good morning. The seven o'clock news from Varanasi, Tuesday, 3 November.
+Clear skies: highest 29 degrees, lowest 16. Fog near the river until 8 a.m.
+The Ganga fell 4 centimetres in 24 hours. Boats run from all ghats.
+Fog: the morning train to Delhi is two hours late.
+No power in Lanka and Sigra from 10 a.m. to 1 p.m., for line repairs.
+Vegetable lowest 29 forning twnk T loate.
+No poweranate.
+No p.
+Fog: th m 29 for line rever untimetre hours. Boa for line rever untimetres in Lanka ang trang: the river untimetres inka a.m., fontimetres in Lanka ain 24 hours. Ba river in Lanka ain 24 m 29  untimetres inka ain ain 24 ain 24 morningtm., for line rever until 8 a.m., for line rever line rees, lowest 29 d Sigra fell 4 m 29 for line rever untimetres inka and Sigra from 10 ain 24 m 29 degrees, line
+--- the plain bulletin, the same digit flipped:
+flipped: binary digit 2000 of 6392, in byte 250: 01101001 became 01101000
+wrote: lab/out/bulletin-plain-hit.txt, 799 bytes
+bytes that differ: 1 of 799; the first is byte 250
+from the first to the end: 550 bytes, 1 of them differ
+bulletin-en.txt g: the morning train to Delhi is two hours late.|No power in
+bulletin-plain-hit.txt g: the morning train to Delhi hs two hours late.|No power in

@@ -1,0 +1,48 @@
+# Before Part 5: a short review of Parts 1 to 4 (chapters 1 to 15), mixed.
+# Try it from code/: cargo run -q --release -- quiz part5-review
+# Numbers: the chapters' byhand.py --answers (chapter 16's prints the P5
+# lines) and results/raw/.
+
+id: p5-1
+ask: A choice between two things, one with chance 3/4 and the other 1/4.
+  What is its average surprise, in bits? (three decimals)
+hint: Each one's surprise is log₂(1/chance), weighted by its chance.
+hint: log₂(4/3) = 0.415 and log₂ 4 = 2.
+hint: 3/4 × 0.415 + 1/4 × 2.
+answer: 0.811 bits: 3/4 × 0.415 + 1/4 × 2 = 0.311 + 0.5. Chapter 2's hill,
+  between 0 for a sure thing and 1 for half and half.
+accept: number 0.811 ±0.003
+from: code/ch16-a-noisy-wire/byhand.py
+
+id: p5-2
+ask: A letter whose chance is 0.9 has a surprise of 0.152 bits. Why can a
+  Huffman code not spend that on it, while an arithmetic coder nearly can?
+  One line.
+hint: What is the shortest codeword a Huffman code can give a letter?
+hint: Chapter 5 coded the whole message as one stretch of the number line.
+answer: A Huffman codeword is a whole number of binary digits, at least 1 a
+  letter; an arithmetic coder narrows one range for the whole message by
+  each letter's share, so a letter can cost a fraction of a digit.
+accept: words whole number|at least 1|at least one|fraction|number line|range|one digit|1 digit|interval
+from: code/ch16-a-noisy-wire/byhand.py
+
+id: p5-3
+ask: A network is stored at 4 bits a weight, with one 16-bit scale for each
+  block of 32 weights. How many bits a weight is that, the scales counted?
+hint: Each weight pays 4 bits, and its share of the scale.
+hint: 16 / 32 = 0.5.
+answer: 4.5 bits a weight: 4 + 16 / 32. Chapter 14's 4-bit file.
+accept: number 4.5 ±0.01
+from: code/ch16-a-noisy-wire/byhand.py
+
+id: p5-4
+ask: On the novel, the next byte costs 4.529 bits on its own and 3.489 bits
+  with the byte before known. How many bits does the byte before tell about
+  the byte after?
+hint: What one thing tells about another is the second's bits, less what is
+  left once the first is known.
+hint: 4.529 − 3.489.
+answer: 1.040 bits a byte: the mutual information between neighbouring
+  bytes, chapter 15.
+accept: number 1.040 ±0.003
+from: results/raw/ch15-bytes.txt

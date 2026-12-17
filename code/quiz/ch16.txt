@@ -1,0 +1,129 @@
+# Chapter 16, "A noisy wire": the tutor's questions.
+# Try it from code/: cargo run -q --release -- quiz ch16
+# Numbers: code/ch16-a-noisy-wire/byhand.py --answers, and
+# results/raw/ch16-*.txt.
+
+id: ch16-1
+ask: A wire flips each binary digit with chance 0.1. What is its capacity,
+  in bits a digit sent? (three decimals)
+hint: Capacity is 1 − H(p), with H(p) chapter 2's average surprise of a
+  choice between two with chances p and 1 − p.
+hint: H(0.1) = 0.1 × log₂ 10 + 0.9 × log₂(1/0.9) = 0.3322 + 0.1368.
+hint: 1 − 0.4690.
+answer: 0.531 bits a digit sent: H(0.1) = 0.4690, and 1 − 0.4690 = 0.5310.
+  Nearly half of every digit is lost to not knowing where the flips are.
+accept: number 0.531 ±0.002
+from: code/ch16-a-noisy-wire/byhand.py
+skill: I can work out a noisy wire's capacity, 1 − H(p), by hand.
+
+id: ch16-2
+ask: Hamming(7,4) arrives with one digit flipped. The far end counts the
+  three groups again: group 4567 is odd (1), group 2367 is odd (1), group
+  1357 is even (0). Which place flipped?
+hint: Write the three answers in that order, 4567 first, as a binary number.
+hint: 110 in binary is 4 + 2 + 0.
+answer: Place 6: the three checks read 110, which is 6 in binary. Turn
+  place 6 back and the four data digits in places 3, 5, 6 and 7 are right.
+accept: number 6 ±0
+from: code/ch16-a-noisy-wire/byhand.py
+skill: I can mend one flipped digit in a Hamming(7,4) block by hand from its three checks.
+
+id: ch16-3
+ask: The novel, coded by chapter 6's model, has one binary digit flipped
+  in its middle and is decoded. What happens to the text?
+  (a) one byte is wrong, as in the plain novel
+  (b) a few bytes near the flip are wrong
+  (c) from the flip on, most bytes are wrong
+hint: Each byte's code depends on the model's chances, and the model's
+  chances depend on every byte before.
+hint: Once one byte comes out wrong, the decoder's model has learned from a
+  wrong byte.
+answer: (c): 329,024 of the 352,031 bytes from the first difference to the
+  end differ. The decoder reads the wrong byte, learns from it, and from
+  then on reads the digits with chances the coder never used.
+accept: choice c
+from: results/raw/ch16-novel.txt
+skill: I can say why one flipped digit ruins a compressed file from that point on, and only a byte in a plain one.
+
+id: ch16-4
+ask: A check digit after every 7 data digits makes each block's count of 1s
+  even. At a flip chance of 0.01, what share of the data digits arrive
+  wrong?
+  (a) about 0.01, as with no code
+  (b) about 0.0003
+  (c) none
+hint: The far end can see that a block was hit. Can it tell which digit?
+hint: Seeing is not mending.
+answer: (a): 0.010044 against 0.010056 with no code. The check digit sees
+  10,733 blocks hit, and mends none of them: it can only ask for the block
+  again.
+accept: choice a
+from: results/raw/ch16-codes.txt
+
+id: ch16-5
+ask: Each digit is sent 3 times, and the far end takes the majority. The
+  wire flips each digit with chance 0.01. About what share of the data
+  digits come out wrong? (as a decimal)
+hint: The majority is wrong only when 2 or 3 of the 3 copies flip.
+hint: Two flips: 3 ways, each 0.01 × 0.01 × 0.99.
+answer: About 0.0003: 3 × 0.01^2 × 0.99 + 0.01^3 = 0.000298. taar measured
+  0.000271 on 1,000,000 digits, at a third of the rate.
+accept: number 0.0003 ±0.00004
+from: code/ch16-a-noisy-wire/byhand.py
+skill: I can work out by hand how often repeating a digit 3 times still gets it wrong.
+
+id: ch16-6
+ask: Four machines train chapter 10's small network, and each sends only the
+  signs of its slopes. Without a memory, where do the held-out bits end
+  after 60,000 steps, against 2.044 for slopes sent in full?
+  (a) about the same
+  (b) much worse
+  (c) better, because the signs smooth the slopes
+hint: Without a memory, what a sign loses each step is gone.
+hint: A small slope that points the same way step after step is sent as big
+  as the block's average size.
+answer: (b): 3.450 bits a byte, against 2.044 in full and 2.040 with the
+  memory. The lost parts do not cancel; they push the network the same wrong
+  way, step after step.
+accept: choice b
+from: results/raw/ch16-signs-forget.txt
+
+id: ch16-7
+ask: What does the memory (error feedback) do in 1-bit SGD, and why does it
+  let the signs train as well as the full slopes? One line.
+hint: What was meant, less what was sent: where does it go?
+hint: Add up what was sent and what is kept over many steps.
+answer: Each machine keeps what its signs lost and adds it to its next
+  slopes, so nothing is lost, only sent late: over the steps, what was sent
+  plus what is kept equals what was meant.
+accept: words late|carr|next step|next slope|next round|adds it|add it|added to the next|adds the lost|nothing is lost|not lost|what was lost|what is lost|what it lost|what the sign lost|what the signs lost
+from: code/ch16-a-noisy-wire/byhand.py
+skill: I can explain error feedback: what a sign loses is kept and sent later.
+
+id: ch16-8
+ask: The telegram is coded by chapter 6's model (210 digits), then protected
+  with Hamming(7,4) (371 digits), and sent 10,000 times at a flip chance of
+  0.01. Plain, it is 504 digits and 64 of 10,000 arrive exact. Why does the
+  shorter version arrive exact more often? One line.
+hint: Compression takes out the redundancy the text happened to have; the
+  code puts back redundancy chosen for this wire.
+hint: The plain text's redundancy helps a reader guess a typo, but the far
+  end's machine cannot use it to mend a digit.
+answer: Compression removes the text's own redundancy, which cannot mend a
+  flipped digit, and Hamming adds redundancy built to find and mend one:
+  9,003 of 10,000 arrive exact with 371 digits, against 64 with 504.
+accept: words redundan|mend|correct|chosen|designed|built|repair|code adds|add back|added back
+from: results/raw/ch16-telegram.txt
+skill: I can say why a system compresses first and then adds a code for the wire.
+
+id: ch16-9
+ask: Chapter 10's small network has 33,152 parameters. Sent as signs, with
+  one 16-digit average size a block of 256 slopes, how many binary digits
+  does one machine send a step?
+hint: One digit a slope, and 16 for each block: how many blocks of 256 in
+  33,152? (round up)
+hint: 33,152 / 256 = 129.5, so 130 blocks.
+answer: 35,232: 33,152 + 16 × 130. In full it would be 33,152 × 32 =
+  1,060,864, 30.1 times more.
+accept: number 35232 ±0
+from: code/ch16-a-noisy-wire/byhand.py
